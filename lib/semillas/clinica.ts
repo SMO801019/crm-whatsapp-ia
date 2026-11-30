@@ -28,7 +28,7 @@ const visita = (od: number, hora: string): AnclaSemilla => ({ desde: "visita", o
 const creacion = (od: number, hora: string): AnclaSemilla => ({ desde: "creacion", od, hora });
 const dia = (d: number, hora: string): AnclaSemilla => ({ dia: d, hora });
 
-const OFERTA = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál te va mejor?";
+const OFERTA = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál te queda mejor?";
 const CONFIRMA = "Hecho, cita reservada para el {hueco}. Si prefieres hablar con una persona, dímelo por aquí.";
 const PRIMERA = "¿Es tu primera visita o ya eres paciente?";
 const SEGURO = "¿Tienes seguro dental o mutua?";
@@ -69,7 +69,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       a("Entendido. " + OFERTA),
       c("El primero"),
       a(CONFIRMA),
-      c("Gracias por la primera visita. ¿Me podéis mandar el presupuesto por escrito?", { en: visita(0, "18:40") }),
+      c("Gracias por la primera visita. ¿Me pueden mandar el presupuesto por escrito?", { en: visita(0, "18:40") }),
       tu("¡Claro, Claudia! Te lo enviamos por email esta tarde."),
       c("Me lo hago. ¿Cómo pago la entrada?", { en: visita(3, "12:10") }),
       tu("¡Genial! La entrada son 600 €; la puedes pagar en recepción o por transferencia."),
@@ -139,7 +139,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
     datos: { tratamiento: "Blanqueamiento", primera_visita: "Sí", seguro: "Sin seguro" }, etiquetas: ["blanqueamiento"], elige: 2,
     visita: { desde: "creacion", od: 2, hora: 12 }, cierre: { accion: "no", motivo: "Se lo ha pensado" },
     mensajes: [
-      c("¡Hola! ¿Hacéis blanqueamiento dental?"),
+      c("¡Hola! ¿Hacen blanqueamiento dental?"),
       a("¡Hola! {presentacion}Sí. " + PRIMERA),
       c("Primera"),
       a(SEGURO),
@@ -168,13 +168,13 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       c("Buenas, quería información sobre ortodoncia invisible para mi hija de 15 años"),
       a("¡Hola, {nombre}! Claro. ¿Sería su primera visita o ya es paciente?"),
       c("Primera visita"),
-      a("¿Tenéis seguro dental o mutua?"),
+      a("¿Tienen seguro dental o mutua?"),
       c("DKV"),
       a("Perfecto. " + OFERTA),
       c("El primero"),
       a(CONFIRMA),
       c("Gracias. Hemos pedido otro presupuesto para comparar", { en: visita(1, "17:00") }),
-      tu("Claro, Marc. Si tenéis cualquier duda, por aquí."),
+      tu("Claro, Marc. Si tienen cualquier duda, por aquí."),
       c("Al final lo hacemos en otra clínica más cerca de casa. ¡Gracias!", { en: visita(6, "12:00") }),
       tu("Gracias por avisar, Marc. ¡Mucha suerte!"),
     ],
@@ -218,7 +218,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       a("Perfecto. " + OFERTA),
       c("El primero"),
       a(CONFIRMA),
-      c("Gracias por atenderme. ¿El presupuesto me lo mandáis por aquí?", { en: visita(0, "18:40") }),
+      c("Gracias por atenderme. ¿El presupuesto me lo mandan por aquí?", { en: visita(0, "18:40") }),
       tu("Sí, Luis Miguel. Te lo mandamos por email mañana."),
       c("Perfecto, gracias"),
     ],
@@ -239,7 +239,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       c("Buenas, se me ha partido una muela y me duele mucho"),
       a(URGENCIA, { pase: true }),
       tu("Hola, soy de recepción. Te llamo ahora para verlo."),
-      c("Vale, gracias"),
+      c("Va, gracias"),
     ],
   },
   // Mercedes: pide hablar con una persona; después no contesta.
@@ -268,7 +268,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       c("Hola, ya estuve en la clínica y me disteis presupuesto para un implante. Quería preguntar por la financiación"),
       a("Gracias, {nombre}. Lo de tu presupuesto lo lleva recepción: " + PASE, { pase: true }),
       tu("Hola, Javier, soy de recepción. Se puede pagar en 12 meses sin intereses. ¿Te lo preparamos así?"),
-      c("Me lo pienso y os digo, gracias"),
+      c("Me lo pienso y les digo, gracias"),
       c("Al final lo dejo para más adelante", { en: creacion(4, "18:30") }),
       tu("Entendido, Javier. Cuando quieras retomarlo, escríbenos por aquí."),
     ],
@@ -284,7 +284,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
     mensajes: [
       c("Hola, ¿esto es la clínica?"),
       a("¡Hola! {presentacion}Sí. ¿En qué te puedo ayudar?"),
-      c("Llevo dos días llamando y nadie coge el teléfono. Quiero cambiar mi cita"),
+      c("Llevo dos días llamando y nadie toma el teléfono. Quiero cambiar mi cita"),
       a("Perdona las molestias. Te paso con recepción, que te escribe en cuanto pueda.", { pase: true }),
       tu("Hola, Rocío, soy de recepción. Disculpa, hemos tenido la centralita saturada. ¿Para qué día la tenías?"),
       c("Para el jueves por la tarde, pero no puedo ir"),
@@ -300,7 +300,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
     mensajes: [
       c("Hola, ¿cuánto cuesta una limpieza?"),
       a("¡Hola! {presentacion}Los precios te los explican en la clínica. " + PRIMERA),
-      c("Solo quería el precio. No me escribáis más", { baja: true }),
+      c("Solo quería el precio. No me escriban más", { baja: true }),
       a("{baja}"),
     ],
   },
@@ -319,7 +319,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
     canal: "whatsapp", estado: "conversacion", tipo: "Revisión", variante: 3, nombre: "Alberto", dia: -25, hora: "10:05",
     datos: { tratamiento: "Revisión" },
     mensajes: [
-      c("Buenas, ¿abrís los sábados?"),
+      c("Buenas, ¿abren los sábados?"),
       a("¡Buenas! {presentacion}Abrimos de lunes a viernes, de 9:00 a 14:00 y de 16:00 a 20:00. ¿Qué necesitas, en una frase?"),
       c("Una revisión, pero entre semana no puedo"),
       a("Entendido. Si algún día entre semana te va bien, me escribes por aquí y te busco cita."),
@@ -343,7 +343,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       c("¡Hola! Quería un blanqueamiento antes de una boda en diciembre"),
       a("¡Hola! {presentacion}Claro. " + PRIMERA),
       c("Primera"),
-      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te va mejor?"),
+      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te queda mejor?"),
     ],
   },
   {
@@ -351,7 +351,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
     datos: { tratamiento: "Limpieza", seguro: "Sanitas" },
     mensajes: [
       PLANTILLA,
-      c("Hola, ¿trabajáis con Sanitas?"),
+      c("Hola, ¿trabajan con Sanitas?"),
       a("¡Hola, {nombre}! Trabajamos con las mutuas dentales más habituales; lo revisamos en la primera visita. ¿Qué necesitas, en una frase?"),
       c("Una limpieza"),
       a(PRIMERA),
@@ -364,7 +364,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       c("Buenos días, quería pedir cita para mi hijo de 8 años, una revisión"),
       a("¡Buenos días! {presentacion}Claro. ¿Sería su primera visita o ya es paciente?"),
       c("Primera"),
-      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te va mejor?"),
+      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te queda mejor?"),
       c("Tengo que mirar el horario del cole y te digo"),
       a("Sin problema. Cuando lo sepas, me dices por aquí."),
     ],
@@ -377,14 +377,14 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       c("Hola, quería información de implantes"),
       a("¡Hola, {nombre}! Claro. " + PRIMERA),
       c("Primera, y no tengo mutua"),
-      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te va mejor?"),
+      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te queda mejor?"),
     ],
   },
   {
     canal: "whatsapp", estado: "conversacion", tipo: "Ortodoncia invisible", variante: 4, nombre: "Inés", dia: -5, hora: "19:10",
     datos: { tratamiento: "Ortodoncia invisible", primera_visita: "Sí" },
     mensajes: [
-      c("¡Hola! ¿Hacéis ortodoncia invisible?"),
+      c("¡Hola! ¿Hacen ortodoncia invisible?"),
       a("¡Hola! {presentacion}Sí. " + PRIMERA),
       c("Primera. ¿Se puede financiar?"),
       a("Las formas de pago te las explican en la primera visita. " + SEGURO),
@@ -401,7 +401,7 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
       c("Primera visita"),
       a(SEGURO),
       c("DKV", { en: dia(0, "08:30") }),
-      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te va mejor?"),
+      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te queda mejor?"),
     ],
   },
 
@@ -527,16 +527,16 @@ export const CONVERSACIONES_CLINICA: ConversacionSemilla[] = [
   // Lo para el código (detectarSpam): enlace acortado y ganchos; sin respuesta.
   {
     canal: "whatsapp", estado: "spam", tipo: "spam", variante: 1, nombre: "Promo Dental Pro", dia: -17, hora: "02:50",
-    datos: {}, porRegla: true, motivo: "Enlace raro (tinyurl.com) y publicidad («pincha aqui», «oferta exclusiva»)",
-    mensajes: [c("Oferta exclusiva para clínicas: 30 % de descuento en material. Pincha aquí: tinyurl.com/promo-dental")],
+    datos: {}, porRegla: true, motivo: "Enlace raro (tinyurl.com) y publicidad («clic aqui», «oferta exclusiva»)",
+    mensajes: [c("Oferta exclusiva para clínicas: 30 % de descuento en material. Da clic aquí: tinyurl.com/promo-dental")],
   },
   // Un proveedor: el asistente contesta una vez y lo marca.
   {
     canal: "whatsapp", estado: "spam", tipo: "spam", variante: 2, nombre: "Laboratorio Dental Sur", dia: -9, hora: "10:15",
     datos: {}, motivo: "Proveedor ofreciendo material",
     mensajes: [
-      c("Buenos días, somos un laboratorio dental y trabajamos con clínicas de la zona. ¿Os puedo enviar nuestro catálogo?"),
-      a("¡Hola! {presentacion}Gracias, pero ahora mismo no buscamos proveedores. ¡Que vaya bien!"),
+      c("Buenos días, somos un laboratorio dental y trabajamos con clínicas de la zona. ¿Les puedo enviar nuestro catálogo?"),
+      a("¡Hola! {presentacion}Gracias, pero ahorita no buscamos proveedores. ¡Que vaya bien!"),
     ],
   },
 ];

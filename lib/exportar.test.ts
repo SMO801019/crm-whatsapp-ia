@@ -72,7 +72,7 @@ describe("csvDeLeads", () => {
     expect(cabecera.slice(15)).toEqual(["Resultado", "Importe final", "Motivo"]);
   });
 
-  it("sin opciones, la cabecera es la de reformas en euros", () => {
+  it("sin opciones, la cabecera es la de remodelaciones en euros", () => {
     expect(cabeceraDe(csvDeLeads([]))).toEqual([
       "Creado", "Nombre", "Teléfono", "Perfil", "Llegó por", "Etapa", "Zona", "Email", "Importe (€)", "Cobrado (€)",
       "Visita", "Pendientes", "Notas", "Datos", "Etiquetas", "Resultado", "Importe final", "Motivo",

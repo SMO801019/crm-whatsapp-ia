@@ -28,7 +28,7 @@ export function csvDeLeads(leads: Lead[], o?: { vocabulario?: Vocabulario; zona?
   const moneda = o?.moneda ?? "EUR";
   const f = frases(vocabulario, { simbolo: simboloMoneda(moneda), nombre: MONEDAS[moneda].nombre });
   const etapas = nombresEtapa(vocabulario);
-  const fechaHora = new Intl.DateTimeFormat("es-ES", {
+  const fechaHora = new Intl.DateTimeFormat("es-MX", {
     timeZone: zona,
     day: "2-digit",
     month: "2-digit",

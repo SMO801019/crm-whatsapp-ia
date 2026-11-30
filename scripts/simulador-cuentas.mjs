@@ -18,7 +18,7 @@ const TOKEN_APP = `${APP.id}|${SECRETO}`;
 const APROBAR_TRAS_MS = 1000;
 
 const CUERPO_POR_DEFECTO =
-  "Hola {{1}}, soy el asistente de {{2}}. Acabamos de recibir tu solicitud. Para preparar bien la visita, ¿me cuentas en una frase qué te gustaría reformar?";
+  "Hola {{1}}, soy el asistente de {{2}}. Acabamos de recibir tu solicitud. Para preparar bien la visita, ¿me cuentas en una frase qué te gustaría remodelar?";
 const CUERPO_GENERAL = "Hola {{1}}, soy el asistente virtual de {{2}}. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?";
 const CUERPO_SEGUIMIENTO = "Hola {{1}}, soy de {{2}}. Te escribo por {{3}}. ¿Te viene bien que lo hablemos?";
 const CUERPO_NOMBRADA = "Hola {{nombre}}, tenemos una oferta para ti.";
@@ -51,13 +51,13 @@ function plantillasDePartida(completas) {
   const holaMundo = fila("hello_world", "en_US", "Hello World");
   if (!completas) return [holaMundo];
   return [
-    fila("solicitud_recibida", "es_ES", CUERPO_POR_DEFECTO),
-    fila("solicitud_general", "es_ES", CUERPO_GENERAL),
+    fila("solicitud_recibida", "es_MX", CUERPO_POR_DEFECTO),
+    fila("solicitud_general", "es_MX", CUERPO_GENERAL),
     holaMundo,
     // Para «Retomar la conversación»: una con un dato más que pedir y otra con una variable con nombre,
     // que la app no puede rellenar y no ofrece.
-    fila("seguimiento_presupuesto", "es_ES", CUERPO_SEGUIMIENTO, "MARKETING"),
-    fila("oferta_nombrada", "es_ES", CUERPO_NOMBRADA, "MARKETING"),
+    fila("seguimiento_presupuesto", "es_MX", CUERPO_SEGUIMIENTO, "MARKETING"),
+    fila("oferta_nombrada", "es_MX", CUERPO_NOMBRADA, "MARKETING"),
   ];
 }
 

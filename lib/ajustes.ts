@@ -67,7 +67,7 @@ export function vistaPreviaHuecos(reservas: Reserva[], ahora: Date, reglas: Regl
   } catch {
     huecos = [];
   }
-  if (huecos.length === 0) return "Con este horario no hay huecos en las próximas semanas";
+  if (huecos.length === 0) return "Con este horario no hay espacios en las próximas semanas";
   if (huecos.length === 1) return `${PREFIJO_VISTA_PREVIA}${huecos[0].texto}`;
   return `${PREFIJO_VISTA_PREVIA}${huecos[0].texto} o ${huecos[1].texto}`;
 }

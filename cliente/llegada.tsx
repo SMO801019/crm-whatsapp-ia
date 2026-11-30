@@ -142,7 +142,7 @@ export function useLlegadas(bd: Bd): { porLead: Record<string, EstadoLlegada>; p
   return { porLead, provisionales };
 }
 
-const SEGUNDOS = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const SEGUNDOS = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 function segundos(ms: number): string {
   return `${SEGUNDOS.format(Math.max(0, ms) / 1000)} s`;

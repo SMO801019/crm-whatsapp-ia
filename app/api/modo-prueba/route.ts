@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 const ACCIONES = ["activar", "preparar", "permitidos", "desvincular", "oficial"] as const;
 type Accion = (typeof ACCIONES)[number];
 
-const SOLO_LOCAL = "El modo prueba solo funciona con el CRM abierto en este ordenador";
+const SOLO_LOCAL = "El modo prueba solo funciona con el CRM abierto en esta computadora";
 const LOCALES = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 function errorApi(status: number, error: string, extra: Omit<ErrorApi, "ok" | "error"> = {}): Response {
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
       guardarPermitidos(revisados.numeros);
     } else if (accion === "desvincular") {
       await desvincularPuente();
-      log("Modo prueba: móvil desvinculado y sesión borrada");
+      log("Modo prueba: celular desvinculado y sesión borrada");
     } else {
       await desvincularPuente();
       borrarModoPrueba();

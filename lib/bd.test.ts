@@ -152,7 +152,7 @@ describe("mutaciones", () => {
     expect(lead?.actualizadoEn).toBe(5);
   });
 
-  it("guarda los huecos ofrecidos", async () => {
+  it("guarda los espacios ofrecidos", async () => {
     await guardarMutaciones([
       { t: "lead", lead: base },
       { t: "huecos", leadId: base.id, huecos: [h1, h2] },
@@ -252,7 +252,7 @@ describe("ficha editada a mano", () => {
 });
 
 describe("visitas", () => {
-  it("cambiar de visita libera el hueco anterior", async () => {
+  it("cambiar de visita libera el espacio anterior", async () => {
     await guardarMutaciones([
       { t: "lead", lead: base },
       { t: "reserva", reserva: reserva(h1.id), hueco: h1, ts: 3 },
@@ -278,7 +278,7 @@ describe("citas a mano", () => {
     expect(await historial()).toEqual(["Pasado a persona: Lo llevas tú desde el panel", "Devuelto a tu asistente", `Visita reservada: ${h1.texto}`]);
   });
 
-  it("anular deja el hueco libre y vuelve a conversación o a nuevo", async () => {
+  it("anular deja el espacio libre y vuelve a conversación o a nuevo", async () => {
     await conVisita();
     await guardarMutaciones([
       { t: "cancelar", leadId: base.id, ts: 5 },
@@ -307,7 +307,7 @@ describe("citas a mano", () => {
     expect(await historial(otro.id)).toEqual(["Estado: Visita reservada", `Visita reservada: ${h2.texto}`, `Visita anulada: ${h2.texto}`, "Estado: Nuevo"]);
   });
 
-  it("un hueco de otro cliente hace fallar la transacción entera", async () => {
+  it("un espacio de otro cliente hace fallar la transacción entera", async () => {
     const otro = crearLead({ telefono: "34699999999", perfilId: "p", perfilNombre: "P", nombre: "Otro", origen: "whatsapp" });
     await guardarMutaciones([
       { t: "lead", lead: base },
@@ -402,7 +402,7 @@ describe("reiniciar", () => {
     expect(await registrarMensaje("w1")).toBe(true);
   });
 
-  it("con el ajuste encendido recarga los leads de ejemplo, que ocupan su hueco", async () => {
+  it("con el ajuste encendido recarga los leads de ejemplo, que ocupan su espacio", async () => {
     await guardarAjustes({ leadsPrueba: true });
     await guardarMutaciones([{ t: "lead", lead: base }]);
     await reiniciarBd();
@@ -457,12 +457,12 @@ describe("proyectos", () => {
     expect((await leerBd()).proyectos).toEqual([]);
     const c = await crudo();
     await c.ejecutar(
-      "INSERT INTO proyectos (id, foto, tipo, barrio, estado, avance, descripcion) VALUES ('obra-1', 1, 'Reforma cocina', 'Gràcia', 'En obra', 62, 'Cocina abierta')",
+      "INSERT INTO proyectos (id, foto, tipo, barrio, estado, avance, descripcion) VALUES ('obra-1', 1, 'Remodelación cocina', 'Gràcia', 'En obra', 62, 'Cocina abierta')",
     );
     await guardarMutaciones([{ t: "lead", lead: base }]);
     expect(await editarProyecto("obra-1", { estado: "Acabados", avance: 90, leadId: base.id })).toBe(true);
     expect((await leerBd()).proyectos).toEqual([
-      { id: "obra-1", foto: 1, tipo: "Reforma cocina", barrio: "Gràcia", estado: "Acabados", avance: 90, descripcion: "Cocina abierta", leadId: base.id },
+      { id: "obra-1", foto: 1, tipo: "Remodelación cocina", barrio: "Gràcia", estado: "Acabados", avance: 90, descripcion: "Cocina abierta", leadId: base.id },
     ]);
     expect(await editarProyecto("obra-1", { leadId: null })).toBe(true);
     expect((await leerBd()).proyectos[0].leadId).toBeUndefined();
@@ -505,7 +505,7 @@ describe("esquema", () => {
       vi.stubEnv("BD_LOCAL", carpeta);
       g.__bd = undefined;
       const primera = await contarLeads();
-      expect(primera).toBe(Object.keys(crearSemilla("Estudio de reformas", new Date()).leads).length);
+      expect(primera).toBe(Object.keys(crearSemilla("Estudio de remodelaciones", new Date()).leads).length);
       await (await abierta()).cerrar();
       g.__bd = undefined;
       expect(await contarLeads()).toBe(primera);
@@ -524,7 +524,7 @@ describe("esquema", () => {
     expect(sin).toEqual([]);
   });
 
-  it("una base de antes de la v1.0 con ejemplos los da por reformas", async () => {
+  it("una base de antes de la v1.0 con ejemplos los da por remodelaciones", async () => {
     await guardarMutaciones([{ t: "lead", lead: { ...base, ejemplo: true } }]);
     expect((await leerBd()).ajustes).toEqual({ leadsPrueba: false, ejemplosDe: "reformas" });
     await reiniciarBd();
@@ -542,7 +542,7 @@ describe("campos nuevos del lead y del mensaje", () => {
       origen: "manual",
       creadoEn: 10,
       silenciadoEn: 20,
-      fuente: { tipo: "anuncio", plataforma: "Instagram", campana: "otono", anuncio: "Reforma tu baño" },
+      fuente: { tipo: "anuncio", plataforma: "Instagram", campana: "otono", anuncio: "Remodela tu baño" },
       msPrimeraRespuesta: 4200,
       cierre: "no",
       cierreEn: 30,
@@ -635,7 +635,7 @@ describe("cierre", () => {
     expect(await historial()).toContain("No sigue · Se lo ha pensado");
   });
 
-  it("«no» anulando la cita libera el hueco y vuelve a la conversación", async () => {
+  it("«no» anulando la cita libera el espacio y vuelve a la conversación", async () => {
     await conVisita();
     await guardarMutaciones([{ t: "cierre", leadId: base.id, ts: 20, accion: "no", motivo: "Precio", anularCita: true }]);
     const lead = await leerLead(base.id);
@@ -736,7 +736,7 @@ describe("etapa a mano", () => {
     expect((await historial()).slice(-2)).toEqual(["Marcado como spam: Lo has marcado tú como publicidad", "No es publicidad"]);
   });
 
-  it("publicidad anulando la cita: hueco libre y línea de anulada, sin línea de etapa", async () => {
+  it("publicidad anulando la cita: espacio libre y línea de anulada, sin línea de etapa", async () => {
     await conVisita();
     await guardarMutaciones([{ t: "etapa", leadId: base.id, ts: 5, a: "spam", motivo: "Vende cursos", anularCita: true }]);
     expect(await leerReservas()).toEqual([]);
@@ -760,7 +760,7 @@ describe("etapa a mano", () => {
 });
 
 describe("borrar un cliente", () => {
-  it("no deja nada suyo, libera el hueco y el registro no lleva ni nombre ni teléfono", async () => {
+  it("no deja nada suyo, libera el espacio y el registro no lleva ni nombre ni teléfono", async () => {
     const ahora = new Date("2026-11-11T09:00:00Z");
     const [primero] = verHuecos([], ahora);
     await guardarMutaciones([
@@ -862,7 +862,7 @@ describe("configuración guardada", () => {
   const guardada: ConfiguracionGuardada = {
     version: 1,
     rev: 3,
-    perfiles: { "reformas-ana": { negocio: { nombre: "Reformas Ana", lema: "Bien hecho" } } },
+    perfiles: { "reformas-ana": { negocio: { nombre: "Remodelaciones Ana", lema: "Bien hecho" } } },
     sistema: {},
   };
 
@@ -910,7 +910,7 @@ describe("configuración guardada", () => {
   });
 
   it("las copias de las instrucciones se guardan, se leen y se quitan; más de 12.000 caracteres no", async () => {
-    const copia: CopiaInstrucciones = { texto: "Eres el asistente de Reformas Ana.", hash: "abc", origen: null, guardadaEn: 5 };
+    const copia: CopiaInstrucciones = { texto: "Eres el asistente de Remodelaciones Ana.", hash: "abc", origen: null, guardadaEn: 5 };
     await guardarCopiaInstrucciones("reformas-ana", copia);
     await guardarCopiaInstrucciones("otro", { ...copia, origen: "reformas" });
     expect(await leerCopiasInstrucciones()).toEqual({ "reformas-ana": copia, otro: { ...copia, origen: "reformas" } });
@@ -1037,7 +1037,7 @@ describe("inserción de los ejemplos por tablas", () => {
       visita: { id: hueco, texto: huecoTexto },
       mensajes: [
         { id: "f1-0", de: "agente", texto: "Hola Lucía", ts: 1000, plantilla: true, nombrePlantilla: "solicitud_general", entrega: "leido" },
-        { id: "f1-1", de: "cliente", texto: "Quiero reformar el baño", ts: 1100 },
+        { id: "f1-1", de: "cliente", texto: "Quiero remodelar el baño", ts: 1100 },
       ],
       notas: [{ id: "f1-nota", texto: "Paga en dos plazos", ts: 2000 }],
       tareas: [{ id: "f1-tarea", texto: "Llamar", vence: "2030-01-07", hecha: false, ts: 2000 }],
@@ -1077,7 +1077,7 @@ describe("inserción de los ejemplos por tablas", () => {
       motivoPersona: "Quiere hablar con alguien",
       creadoEn: 1004,
       msPrimeraRespuesta: 4200,
-      fuente: { tipo: "anuncio", plataforma: "Instagram", anuncio: "Reforma tu cocina" },
+      fuente: { tipo: "anuncio", plataforma: "Instagram", anuncio: "Remodela tu cocina" },
       mensajes: [
         { id: "f5-0", de: "cliente", texto: "Audio", ts: 1004, audio: true },
         { id: "f5-1", de: "agente", texto: "Te leo", ts: 1005, entrega: "fallido", fallo: "Fuera de las 24 horas" },

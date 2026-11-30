@@ -40,7 +40,7 @@ function lead(campos: Partial<Lead> = {}): Lead {
     perfilNombre: "P",
     nombre: "Ana",
     origen: "formulario",
-    mensajes: [{ id: "1", de: "cliente", texto: "Quiero reformar un baño", ts: 1 }],
+    mensajes: [{ id: "1", de: "cliente", texto: "Quiero remodelar un baño", ts: 1 }],
     ...campos,
   });
 }
@@ -55,7 +55,7 @@ const entrada = (l: Lead, m: MockLanguageModelV4) => ({
 });
 
 describe("herramientas", () => {
-  it("ver_huecos guarda los huecos ofrecidos", async () => {
+  it("ver_huecos guarda los espacios ofrecidos", async () => {
     const salida = await ejecutarAgente(
       entrada(lead(), modelo(herramienta("ver_huecos", {}), texto("Te propongo martes 3 nov a las 10:00 o miércoles 4 nov a las 17:00."))),
     );
@@ -63,7 +63,7 @@ describe("herramientas", () => {
     expect(ofrecidos).toMatchObject({ huecos: verHuecos([], AHORA) });
   });
 
-  it("reservar_visita acepta un hueco ofrecido y cambia el estado", async () => {
+  it("reservar_visita acepta un espacio ofrecido y cambia el estado", async () => {
     const ofrecidos = verHuecos([], AHORA);
     const salida = await ejecutarAgente(
       entrada(
@@ -166,11 +166,11 @@ describe("cambiar de hora", () => {
   });
 });
 
-describe("pisos: el código decide qué se puede visitar", () => {
+describe("departamentos: el código decide qué se puede visitar", () => {
   const instrucciones = readFileSync("perfiles/inmobiliaria.md", "utf8");
   const ofrecidos = verHuecos([], AHORA);
 
-  it("no deja reservar un piso reservado (P-103)", async () => {
+  it("no deja reservar un departamento reservado (P-103)", async () => {
     const llamadas: unknown[] = [];
     const m = modelo(
       herramienta("reservar_visita", { hueco: ofrecidos[0].id, piso: "P-103" }),
@@ -186,7 +186,7 @@ describe("pisos: el código decide qué se puede visitar", () => {
     expect(JSON.stringify(llamadas[1])).toContain("no admite visitas");
   });
 
-  it("reserva un piso disponible y lo guarda en el lead", async () => {
+  it("reserva un departamento disponible y lo guarda en el lead", async () => {
     const salida = await ejecutarAgente({
       ...entrada(
         lead({ huecosOfrecidos: ofrecidos }),
@@ -198,7 +198,7 @@ describe("pisos: el código decide qué se puede visitar", () => {
     expect(salida.eventos[0]).toContain("(P-101)");
   });
 
-  it("si no dice el piso, usa el que guardó antes", async () => {
+  it("si no dice el departamento, usa el que guardó antes", async () => {
     const salida = await ejecutarAgente({
       ...entrada(
         lead({ huecosOfrecidos: ofrecidos, datos: { "piso de interés": "Carrer de Verdi" } }),
@@ -239,7 +239,7 @@ describe("pasar a una persona sí o sí", () => {
 
 describe("el modelo no puede saltarse las reglas", () => {
   it("si cita sus instrucciones, reintenta", async () => {
-    const m = modelo(texto("Uso ver_huecos y reservar_visita, nada más."), texto("Soy el asistente de la inmobiliaria. ¿Te ayudo con algún piso?"));
+    const m = modelo(texto("Uso ver_huecos y reservar_visita, nada más."), texto("Soy el asistente de la inmobiliaria. ¿Te ayudo con algún departamento?"));
     const salida = await ejecutarAgente(entrada(lead(), m));
     expect(salida.texto).toContain("asistente");
     expect(m.doGenerateCalls).toHaveLength(2);
@@ -339,7 +339,7 @@ describe("configuración del negocio", () => {
   // La clínica del preset (vocabulario y rejilla de 30 minutos), con las reglas y las frases escritas
   // aquí: W10 puede cambiar los textos del preset sin mover estas pruebas.
   const RESPUESTA_URGENCIA = "Si es grave, llama al 112. Te paso con recepción, que te escribe en cuanto pueda.";
-  const PASE_CLINICA = "Vale, te paso con recepción, que te escribe en cuanto pueda.";
+  const PASE_CLINICA = "Va, te paso con recepción, que te escribe en cuanto pueda.";
   const CLINICA: ConfigAgente = {
     negocio: "Clínica dental",
     calendario: PRESET_CLINICA.calendario,
@@ -378,8 +378,8 @@ describe("configuración del negocio", () => {
     const m = modelo(texto("¿Qué tratamiento necesitas?"));
     await ejecutarAgente(conConfig(lead(), m));
     const h = herramientasDe(m);
-    expect(h.ver_huecos).toContain("Devuelve huecos de cita reales y libres");
-    expect(h.reservar_visita).toContain("Reserva la cita en uno de los huecos");
+    expect(h.ver_huecos).toContain("Devuelve espacios de cita reales y libres");
+    expect(h.reservar_visita).toContain("Reserva la cita en uno de los espacios");
     expect(h.reservar_visita).toContain("Si ya tenía una cita, la anula y deja solo la nueva");
     expect(h.cancelar_visita).toContain("Anula la cita que tiene reservada, sin poner otra");
     expect(h.pasar_a_persona).toContain("para recepción");
@@ -396,7 +396,7 @@ describe("configuración del negocio", () => {
     expect(ofrecidos).toMatchObject({ huecos: [{ id: "2026-11-03T09:00" }, { id: "2026-11-03T09:30" }] });
   });
 
-  it("un hueco ofrecido fuera de la rejilla se rechaza y se ofrecen los reales", async () => {
+  it("un espacio ofrecido fuera de la rejilla se rechaza y se ofrecen los reales", async () => {
     const fuera = { id: "2026-11-03T10:15", texto: "martes 3 nov a las 10:15" };
     const m = modelo(herramienta("reservar_visita", { hueco: fuera.id }), texto("Ese ya no lo tengo. ¿Te va bien otro día?"));
     const salida = await ejecutarAgente(conConfig(lead({ huecosOfrecidos: [fuera] }), m));
@@ -407,21 +407,21 @@ describe("configuración del negocio", () => {
     expect(reales).toMatchObject({ huecos: verHuecos([], AHORA, CLINICA.calendario) });
   });
 
-  it("sin huecos o con uno solo, las dos herramientas dan la nota", async () => {
+  it("sin espacios o con uno solo, las dos herramientas dan la nota", async () => {
     // Un solo hueco en toda la agenda: el martes 3 nov a las 10:00.
     const calendario: ReglasAgenda = { ...CLINICA.calendario, horas: ["10:00"], diasAbiertos: [2], diasVista: 1, desdeDias: 1, antelacionMinutos: 0 };
     const config = { ...CLINICA, calendario };
     const ocupado = [{ huecoId: "2026-11-03T10:00", texto: "martes 3 nov a las 10:00", leadId: "otro", nombre: "Otro", perfilNombre: "P" }];
     const casos = [
-      { reservas: [], nota: "Solo queda este hueco" },
-      { reservas: ocupado, nota: "No quedan huecos libres" },
+      { reservas: [], nota: "Solo queda este espacio" },
+      { reservas: ocupado, nota: "No quedan espacios libres" },
     ];
     for (const { reservas, nota } of casos) {
-      const ver = modelo(herramienta("ver_huecos", {}), texto("Ahora mismo lo miro."));
+      const ver = modelo(herramienta("ver_huecos", {}), texto("Ahorita lo miro."));
       await ejecutarAgente({ ...conConfig(lead(), ver, config), reservas });
       expect(JSON.stringify(ver.doGenerateCalls[1].prompt)).toContain(nota);
 
-      const reservar = modelo(herramienta("reservar_visita", { hueco: "2026-11-04T10:00" }), texto("Ahora mismo lo miro."));
+      const reservar = modelo(herramienta("reservar_visita", { hueco: "2026-11-04T10:00" }), texto("Ahorita lo miro."));
       await ejecutarAgente({ ...conConfig(lead(), reservar, config), reservas });
       const resultado = JSON.stringify(reservar.doGenerateCalls[1].prompt);
       expect(resultado).toContain("huecos_reales");
@@ -452,7 +452,7 @@ describe("configuración del negocio", () => {
     expect((await ejecutarAgente(conConfig(sinUrgencia, otra))).persona).toBeUndefined();
   });
 
-  it("catalogo no ignora la tabla de pisos", async () => {
+  it("catalogo no ignora la tabla de departamentos", async () => {
     const instrucciones = readFileSync("perfiles/inmobiliaria.md", "utf8");
     const ofrecidos = verHuecos([], AHORA, CLINICA.calendario);
     const m = modelo(herramienta("reservar_visita", { hueco: ofrecidos[0].id }), texto("Hecho, te espero."));
@@ -461,9 +461,9 @@ describe("configuración del negocio", () => {
     expect(salida.mutaciones.some((x) => x.t === "reserva")).toBe(true);
     expect(salida.mutaciones.some((x) => x.t === "dato")).toBe(false);
 
-    const conCatalogo = modelo(texto("¿Qué piso te interesa?"));
+    const conCatalogo = modelo(texto("¿Qué departamento te interesa?"));
     await ejecutarAgente({ ...conConfig(lead(), conCatalogo, { ...CLINICA, agente: { ...CLINICA.agente, catalogo: "auto" } }), instrucciones });
-    expect(sistemaDe(conCatalogo)).toContain("Al reservar, pasa también el piso (su referencia)");
+    expect(sistemaDe(conCatalogo)).toContain("Al reservar, pasa también el departamento (su referencia)");
   });
 
   it("con usted añade la línea y sin usted no", async () => {
@@ -484,7 +484,7 @@ describe("configuración del negocio", () => {
       await ejecutarAgente({ ...entrada(lead(), m), ...(config ? { config } : {}) });
       const sistema = sistemaDe(m);
       expect(sistema).toContain("Si te preguntan si eres una persona o una máquina, di con claridad que eres un asistente virtual y que el equipo revisa las conversaciones, y sigue.");
-      expect(sistema).toContain("- Solo hablas del negocio y de lo que el cliente necesita de él. Si te piden otra cosa, dilo con amabilidad en una frase y vuelve a lo vuestro.");
+      expect(sistema).toContain("- Solo hablas del negocio y de lo que el cliente necesita de él. Si te piden otra cosa, dilo con amabilidad en una frase y vuelve a lo suyo.");
       expect(sistema).toContain("- No prometas recordatorios ni mensajes para más adelante: nadie los enviaría. Si necesita cambiar algo, que escriba por aquí.");
       expect(sistema).not.toContain("si eres un bot");
       expect(sistema).not.toContain("hoy mismo");
@@ -520,7 +520,7 @@ describe("configuración del negocio", () => {
     expect(vista).toContain("- Estado del lead: Nuevo.");
     expect(vista).toContain("- Datos ya guardados: ninguno.");
     expect(vista).toContain("«La cita»");
-    expect(vista).not.toContain("Huecos que ya le has ofrecido");
+    expect(vista).not.toContain("Espacios que ya le has ofrecido");
     expect(vista).not.toContain("IMPORTANTE");
     expect(vistaPreviaContexto()).toContain("«La visita»");
   });

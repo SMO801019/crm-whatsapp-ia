@@ -134,7 +134,7 @@ function tomarCerrojo(carpeta: string): string {
     }
     const pid = pidDelCerrojo(archivo);
     if (pid !== null && pid !== process.pid && procesoVivo(pid)) {
-      logAviso(`Ya hay un CRM abierto con estos datos en este ordenador (carpeta ${carpeta}, proceso ${pid}). Ciérralo antes de abrir otro.`);
+      logAviso(`Ya hay un CRM abierto con estos datos en esta computadora (carpeta ${carpeta}, proceso ${pid}). Ciérralo antes de abrir otro.`);
       throw new ErrorCrm("bd.ocupada");
     }
     // Un proceso que ya no existe, este mismo proceso (Next recarga el módulo) o un archivo roto: se coge.

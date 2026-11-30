@@ -24,7 +24,7 @@ function m(de: Mensaje["de"], ts: number, texto = "hola"): Mensaje {
 }
 
 function lead(campos: Partial<Lead> = {}): Lead {
-  return crearLead({ telefono: "34612345678", perfilId: "estudio-de-reformas", perfilNombre: "Estudio de reformas", nombre: "Laura", origen: "whatsapp", ...campos });
+  return crearLead({ telefono: "34612345678", perfilId: "estudio-de-remodelaciones", perfilNombre: "Estudio de remodelaciones", nombre: "Laura", origen: "whatsapp", ...campos });
 }
 
 describe("ultimoMensaje, sinResponder y esperaDesde", () => {

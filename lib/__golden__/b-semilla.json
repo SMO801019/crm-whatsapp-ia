@@ -48,7 +48,7 @@
         "licencia"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -61,7 +61,7 @@
           "id": "34600021050-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Andrés, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Andrés, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1792698900000
         },
         {
@@ -123,7 +123,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600021050-10",
-          "texto": "¡Qué bien! Cuando sepáis qué día podéis venir los dos al local, me lo dices por aquí y te propongo un par de huecos para verlo.",
+          "texto": "¡Qué bien! Cuando sepan qué día pueden venir los dos al local, me lo dices por aquí y te propongo un par de espacios para verlo.",
           "ts": 1793007609212
         }
       ],
@@ -138,7 +138,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600021050",
       "zona": "Sants"
@@ -176,28 +176,28 @@
         {
           "de": "cliente",
           "id": "34600036015-1",
-          "texto": "Buenas. Es un piso de 85 m² y queremos reformarlo entero",
+          "texto": "Buenas. Es un departamento de 85 m² y queremos remodelarlo entero",
           "ts": 1794334800000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600036015-2",
-          "texto": "¡Buenas! Soy el asistente virtual de Estudio de reformas. ¿Para cuándo os gustaría empezar?",
+          "texto": "¡Buenas! Soy el asistente virtual de Estudio de remodelaciones. ¿Para cuándo les gustaría empezar?",
           "ts": 1794334808000
         },
         {
           "audio": true,
           "de": "cliente",
           "id": "34600036015-3",
-          "texto": "Pues mira, lo antes posible, porque nos casamos en junio y querríamos entrar a vivir antes del verano. Tenemos los planos, por si os sirven.",
+          "texto": "Mira, lo antes posible, porque nos casamos en junio y querríamos entrar a vivir antes del verano. Tenemos los planos, por si les sirven.",
           "ts": 1794336000000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600036015-4",
-          "texto": "¡Enhorabuena! Los planos enséñaselos al técnico en la visita. Para ver el piso os propongo el miércoles 11 nov a las 10:00 o el viernes 13 nov a las 17:00. ¿Cuál os va mejor?",
+          "texto": "¡Felicidades! Los planos enséñaselos al técnico en la visita. Para ver el departamento les propongo el miércoles 11 nov a las 10:00 o el viernes 13 nov a las 17:00. ¿Cuál les queda mejor?",
           "ts": 1794336009000
         }
       ],
@@ -206,7 +206,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600036015"
     },
@@ -317,7 +317,7 @@
           "id": "34600075562-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola David, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola David, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1792062900000
         },
         {
@@ -356,7 +356,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600075562-7",
-          "texto": "Entendido. Un técnico puede pasar a verlo el miércoles 21 oct a las 10:00 o el jueves 22 oct a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Entendido. Un técnico puede pasar a verlo el miércoles 21 oct a las 10:00 o el jueves 22 oct a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1792063245711
         },
         {
@@ -383,7 +383,7 @@
           "entrega": "leido",
           "id": "34600075562-11",
           "manual": true,
-          "texto": "¡Genial, David! Te paso por email el contrato. Con la señal del 30 % reservamos la fecha de inicio.",
+          "texto": "¡Genial, David! Te paso por email el contrato. Con el anticipo del 30 % reservamos la fecha de inicio.",
           "ts": 1793292173420
         },
         {
@@ -405,7 +405,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 10460,
       "tareas": [
         {
@@ -443,7 +443,7 @@
         },
         {
           "id": "estado-34600076869:ejemplo-1794222771000",
-          "texto": "Pasado a persona: Reforma con licencia de actividad",
+          "texto": "Pasado a persona: Remodelación con licencia de actividad",
           "ts": 1794222771000
         },
         {
@@ -489,7 +489,7 @@
           "id": "34600076869-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Marc, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Marc, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1794222600000
         },
         {
@@ -508,7 +508,7 @@
         {
           "de": "cliente",
           "id": "34600076869-4",
-          "texto": "Unos 80. También necesito que me ayudéis con la licencia de actividad, que todavía no la he pedido",
+          "texto": "Unos 80. También necesito que me ayuden con la licencia de actividad, que todavía no la he pedido",
           "ts": 1794222762000
         },
         {
@@ -533,7 +533,7 @@
           "ts": 1794224640000
         }
       ],
-      "motivoPersona": "Reforma con licencia de actividad",
+      "motivoPersona": "Remodelación con licencia de actividad",
       "msPrimerWhatsApp": 2073,
       "nombre": "Marc Roca",
       "notas": [
@@ -545,7 +545,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 72000,
       "tareas": [
         {
@@ -600,7 +600,7 @@
         "vivienda entera"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -613,20 +613,20 @@
           "id": "34600096648-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Miquel, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Miquel, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793736600000
         },
         {
           "de": "cliente",
           "id": "34600096648-2",
-          "texto": "¡Hola! Queremos reformar el piso entero y abrir la cocina al salón",
+          "texto": "¡Hola! Queremos remodelar el departamento entero y abrir la cocina al salón",
           "ts": 1793737023285
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600096648-3",
-          "texto": "¡Hola, Miquel! ¿Cuántos metros tiene el piso, más o menos?",
+          "texto": "¡Hola, Miquel! ¿Cuántos metros tiene el departamento, más o menos?",
           "ts": 1793737032273
         },
         {
@@ -672,7 +672,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [
         {
           "hecha": false,
@@ -742,7 +742,7 @@
         "baño"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -764,13 +764,13 @@
           "id": "34600107155-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Thomas, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Thomas, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793693100000
         },
         {
           "de": "cliente",
           "id": "34600107155-2",
-          "texto": "¡Hola! Perdona mi español. Quiero reformar el baño principal",
+          "texto": "¡Hola! Perdona mi español. Quiero remodelar el baño principal",
           "ts": 1793693165185
         },
         {
@@ -803,7 +803,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600107155-7",
-          "texto": "Genial. Para verlo te propongo el lunes 9 nov a las 12:30 o el martes 10 nov a las 12:30. ¿Cuál te va mejor?",
+          "texto": "Genial. Para verlo te propongo el lunes 9 nov a las 12:30 o el martes 10 nov a las 12:30. ¿Cuál te queda mejor?",
           "ts": 1793693422595
         },
         {
@@ -822,7 +822,7 @@
         {
           "de": "cliente",
           "id": "34600107155-10",
-          "texto": "Thank you for the visit! ¿Me enviáis el presupuesto por email?",
+          "texto": "Thank you for the visit! ¿Me envían el presupuesto por email?",
           "ts": 1794327600000
         },
         {
@@ -840,7 +840,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 12500,
       "tareas": [
         {
@@ -965,13 +965,13 @@
           "id": "34600159384-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Cristina, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Cristina, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1791920400000
         },
         {
           "de": "cliente",
           "id": "34600159384-2",
-          "texto": "¡Hola! La cocina, que es de los años 80 y está fatal 😅",
+          "texto": "¡Hola! La cocina, que es de los años 80 y está muy mal 😅",
           "ts": 1791920537714
         },
         {
@@ -1004,7 +1004,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600159384-7",
-          "texto": "Genial. Para verla en persona te propongo el viernes 16 oct a las 10:00 o el lunes 19 oct a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Genial. Para verla en persona te propongo el viernes 16 oct a las 10:00 o el lunes 19 oct a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1791920783040
         },
         {
@@ -1037,7 +1037,7 @@
         {
           "de": "cliente",
           "id": "34600159384-12",
-          "texto": "¡Hola! Lo hemos estado mirando y nos decidimos: lo hacemos con vosotros 😊 ¿Cómo hacemos la señal?",
+          "texto": "¡Hola! Lo hemos estado mirando y nos decidimos: lo hacemos con ustedes 😊 ¿Cómo damos el anticipo?",
           "ts": 1793122200000
         },
         {
@@ -1045,7 +1045,7 @@
           "entrega": "leido",
           "id": "34600159384-13",
           "manual": true,
-          "texto": "¡Qué buena noticia, Cristina! Te mando por email el contrato y la cuenta para la señal del 30 %.",
+          "texto": "¡Qué buena noticia, Cristina! Te mando por email el contrato y la cuenta para el anticipo del 30 %.",
           "ts": 1793122716711
         },
         {
@@ -1067,7 +1067,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 18640,
       "tareas": [
         {
@@ -1123,7 +1123,7 @@
           "de": "agente",
           "entrega": "entregado",
           "id": "34600185074-2",
-          "texto": "Hola. Soy el asistente virtual de Estudio de reformas. Gracias, pero lo que tenga que ver con la cuenta lo revisamos directamente en WhatsApp.",
+          "texto": "Hola. Soy el asistente virtual de Estudio de remodelaciones. Gracias, pero lo que tenga que ver con la cuenta lo revisamos directamente en WhatsApp.",
           "ts": 1793239926891
         }
       ],
@@ -1133,7 +1133,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600185074"
     },
@@ -1217,7 +1217,7 @@
         "presupuesto enviado"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -1239,20 +1239,20 @@
           "id": "34600192473-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Xavier, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Xavier, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793218800000
         },
         {
           "de": "cliente",
           "id": "34600192473-2",
-          "texto": "¡Hola! Acabamos de comprar un piso y queremos reformarlo entero antes de entrar a vivir",
+          "texto": "¡Hola! Acabamos de comprar un departamento y queremos remodelarlo entero antes de entrar a vivir",
           "ts": 1793223876133
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600192473-3",
-          "texto": "¡Enhorabuena por el piso, Xavier! ¿Cuántos metros tiene, más o menos?",
+          "texto": "¡Felicidades por el departamento, Xavier! ¿Cuántos metros tiene, más o menos?",
           "ts": 1793223884181
         },
         {
@@ -1265,21 +1265,21 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600192473-5",
-          "texto": "Perfecto. ¿Y para cuándo os gustaría empezar?",
+          "texto": "Perfecto. ¿Y para cuándo les gustaría empezar?",
           "ts": 1793224226892
         },
         {
           "audio": true,
           "de": "cliente",
           "id": "34600192473-6",
-          "texto": "Pues mira, nos dan las llaves a final de mes y ahora estamos de alquiler, así que cuanto antes mejor. La idea sería entrar a vivir antes del verano.",
+          "texto": "Mira, nos dan las llaves a final de mes y ahora estamos de alquiler, así que cuanto antes mejor. La idea sería entrar a vivir antes del verano.",
           "ts": 1793224464566
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600192473-7",
-          "texto": "Entendido. Para ver el piso os propongo el martes 3 nov a las 10:00 o el miércoles 4 nov a las 17:00. ¿Cuál os va mejor?",
+          "texto": "Entendido. Para ver el departamento les propongo el martes 3 nov a las 10:00 o el miércoles 4 nov a las 17:00. ¿Cuál les queda mejor?",
           "ts": 1793224470128
         },
         {
@@ -1292,7 +1292,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600192473-9",
-          "texto": "Hecho, visita reservada para el martes 3 nov a las 10:00. Si preferís hablar con una persona, decídmelo por aquí.",
+          "texto": "Hecho, visita reservada para el martes 3 nov a las 10:00. Si prefieren hablar con una persona, díganmelo por aquí.",
           "ts": 1793224743765
         },
         {
@@ -1306,7 +1306,7 @@
           "entrega": "leido",
           "id": "34600192473-11",
           "manual": true,
-          "texto": "Claro, Xavier. Si queréis, lo repasamos juntos y vemos dónde se puede ajustar.",
+          "texto": "Claro, Xavier. Si quieren, lo repasamos juntos y vemos dónde se puede ajustar.",
           "ts": 1793899311722
         },
         {
@@ -1320,7 +1320,7 @@
           "entrega": "leido",
           "id": "34600192473-13",
           "manual": true,
-          "texto": "Entendido, gracias por decírnoslo. Si en algún momento lo retomáis, aquí estamos.",
+          "texto": "Entendido, gracias por decírnoslo. Si en algún momento lo retoman, aquí estamos.",
           "ts": 1793956104814
         },
         {
@@ -1362,7 +1362,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 129380,
       "tareas": [
         {
@@ -1429,7 +1429,7 @@
         "urgente"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -1451,20 +1451,20 @@
           "id": "34600209689-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Albert, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Albert, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1794170100000
         },
         {
           "de": "cliente",
           "id": "34600209689-2",
-          "texto": "¡Hola! Hemos heredado el piso de mi abuela y queremos reformarlo entero para irnos a vivir",
+          "texto": "¡Hola! Hemos heredado el departamento de mi abuela y queremos remodelarlo entero para irnos a vivir",
           "ts": 1794170637322
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600209689-3",
-          "texto": "¡Hola, Albert! ¿Cuántos metros tiene el piso, más o menos?",
+          "texto": "¡Hola, Albert! ¿Cuántos metros tiene el departamento, más o menos?",
           "ts": 1794170649125
         },
         {
@@ -1477,7 +1477,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600209689-5",
-          "texto": "Entendido. ¿Para cuándo os gustaría empezar?",
+          "texto": "Entendido. ¿Para cuándo les gustaría empezar?",
           "ts": 1794170700195
         },
         {
@@ -1490,7 +1490,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600209689-7",
-          "texto": "Perfecto. Para ver el piso os propongo el miércoles 11 nov a las 17:00 o el jueves 12 nov a las 17:00. ¿Cuál os va mejor?",
+          "texto": "Perfecto. Para ver el departamento les propongo el miércoles 11 nov a las 17:00 o el jueves 12 nov a las 17:00. ¿Cuál les queda mejor?",
           "ts": 1794170952472
         },
         {
@@ -1503,7 +1503,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600209689-9",
-          "texto": "Hecho, visita reservada para el jueves 12 nov a las 17:00. Si preferís hablar con una persona, decídmelo por aquí.",
+          "texto": "Hecho, visita reservada para el jueves 12 nov a las 17:00. Si prefieren hablar con una persona, díganmelo por aquí.",
           "ts": 1794171021333
         }
       ],
@@ -1512,7 +1512,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 98000,
       "tareas": [
         {
@@ -1589,7 +1589,7 @@
         "cocina"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -1611,7 +1611,7 @@
           "id": "34600227671-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Paula, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Paula, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1792351800000
         },
         {
@@ -1637,7 +1637,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600227671-5",
-          "texto": "Perfecto. ¿Para cuándo os gustaría empezar?",
+          "texto": "Perfecto. ¿Para cuándo les gustaría empezar?",
           "ts": 1792352092167
         },
         {
@@ -1650,7 +1650,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600227671-7",
-          "texto": "Genial. Para verla os propongo el martes 20 oct a las 17:00 o el miércoles 21 oct a las 17:00. ¿Cuál os va mejor?",
+          "texto": "Genial. Para verla les propongo el martes 20 oct a las 17:00 o el miércoles 21 oct a las 17:00. ¿Cuál les queda mejor?",
           "ts": 1792359214904
         },
         {
@@ -1663,7 +1663,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600227671-9",
-          "texto": "Hecho, visita reservada para el miércoles 21 oct a las 17:00. Si preferís hablar con una persona, decídmelo por aquí.",
+          "texto": "Hecho, visita reservada para el miércoles 21 oct a las 17:00. Si prefieren hablar con una persona, díganmelo por aquí.",
           "ts": 1792359325623
         },
         {
@@ -1691,7 +1691,7 @@
           "entrega": "leido",
           "id": "34600227671-13",
           "manual": true,
-          "texto": "Entendido, Paula, gracias por avisar. Si lo retomáis, aquí estamos.",
+          "texto": "Entendido, Paula, gracias por avisar. Si lo retoman, aquí estamos.",
           "ts": 1793101576507
         }
       ],
@@ -1708,7 +1708,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600227671",
       "visita": {
@@ -1745,7 +1745,7 @@
         "antes de navidad"
       ],
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -1771,7 +1771,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600244718-2",
-          "texto": "¡Buenas noches! Soy el asistente virtual de Estudio de reformas. ¿Para cuándo te gustaría empezar?",
+          "texto": "¡Buenas noches! Soy el asistente virtual de Estudio de remodelaciones. ¿Para cuándo te gustaría empezar?",
           "ts": 1793647806449
         },
         {
@@ -1784,7 +1784,7 @@
           "de": "agente",
           "entrega": "entregado",
           "id": "34600244718-4",
-          "texto": "Perfecto. Para verla te propongo el martes 3 nov a las 12:30 o el miércoles 4 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Perfecto. Para verla te propongo el martes 3 nov a las 12:30 o el miércoles 4 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1793657819932
         }
       ],
@@ -1793,7 +1793,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600244718"
     },
@@ -1816,7 +1816,7 @@
         },
         {
           "id": "tarea-34600263443-tarea-1",
-          "texto": "Tarea añadida: Confirmar fontanero mañana 9:00",
+          "texto": "Tarea añadida: Confirmar plomero mañana 9:00",
           "ts": 1793610241167
         },
         {
@@ -1861,7 +1861,7 @@
         "presupuesto aceptado"
       ],
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -1878,14 +1878,14 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600263443-2",
-          "texto": "¡Buenos días, Carmen! Soy el asistente virtual de Estudio de reformas. ¿En qué te puedo ayudar?",
+          "texto": "¡Buenos días, Carmen! Soy el asistente virtual de Estudio de remodelaciones. ¿En qué te puedo ayudar?",
           "ts": 1793606105059
         },
         {
           "audio": true,
           "de": "cliente",
           "id": "34600263443-3",
-          "texto": "El fontanero tenía que venir esta mañana y no ha aparecido, y los albañiles están esperando para cerrar la pared.",
+          "texto": "El plomero tenía que venir esta mañana y no ha aparecido, y los albañiles están esperando para cerrar la pared.",
           "ts": 1793606240758
         },
         {
@@ -1900,13 +1900,13 @@
           "entrega": "leido",
           "id": "34600263443-5",
           "manual": true,
-          "texto": "Hola, Carmen, perdona el lío. Acabo de hablar con el fontanero: mañana a las 9:00 está allí sin falta.",
+          "texto": "Hola, Carmen, perdona el lío. Acabo de hablar con el plomero: mañana a las 9:00 está allí sin falta.",
           "ts": 1793607776683
         },
         {
           "de": "cliente",
           "id": "34600263443-6",
-          "texto": "Vale, gracias. Y la factura del segundo pago, ¿me la mandáis por email?",
+          "texto": "Va, gracias. Y la factura del segundo pago, ¿me la mandan por email?",
           "ts": 1793608665177
         },
         {
@@ -1930,13 +1930,13 @@
       ],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 11800,
       "tareas": [
         {
           "hecha": true,
           "id": "34600263443-tarea-1",
-          "texto": "Confirmar fontanero mañana 9:00",
+          "texto": "Confirmar plomero mañana 9:00",
           "ts": 1793610241167
         },
         {
@@ -1972,7 +1972,7 @@
           "id": "34600290496-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Pau, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Pau, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1794385500000
         }
       ],
@@ -1981,7 +1981,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600290496",
       "zona": "Gràcia"
@@ -2023,7 +2023,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600376723-2",
-          "texto": "¡Buenas tardes! Soy el asistente virtual de Estudio de reformas. Claro. ¿Para cuándo te gustaría hacerlo?",
+          "texto": "¡Buenas tardes! Soy el asistente virtual de Estudio de remodelaciones. Claro. ¿Para cuándo te gustaría hacerlo?",
           "ts": 1792517411095
         },
         {
@@ -2045,7 +2045,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600376723"
     },
@@ -2085,7 +2085,7 @@
         "baño"
       ],
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -2104,14 +2104,14 @@
         {
           "de": "cliente",
           "id": "34600391414-1",
-          "texto": "Hola, quiero reformar el baño de mi casa",
+          "texto": "Hola, quiero remodelar el baño de mi casa",
           "ts": 1793004600000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600391414-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. ¿Cuántos metros tiene el baño, más o menos?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. ¿Cuántos metros tiene el baño, más o menos?",
           "ts": 1793004609292
         },
         {
@@ -2144,14 +2144,14 @@
         {
           "de": "cliente",
           "id": "34600391414-7",
-          "texto": "¡Hola de nuevo! Me ha dicho tu compañero que por aquí me buscáis día para ver el baño. Son unos 6 m²",
+          "texto": "¡Hola de nuevo! Me ha dicho tu compañero que por aquí me buscan día para ver el baño. Son unos 6 m²",
           "ts": 1793014200000
         },
         {
           "de": "agente",
           "entrega": "entregado",
           "id": "34600391414-8",
-          "texto": "¡Hola, Bea! Para verlo te propongo el martes 27 oct a las 10:00 o el miércoles 28 oct a las 17:00. ¿Cuál te va mejor?",
+          "texto": "¡Hola, Bea! Para verlo te propongo el martes 27 oct a las 10:00 o el miércoles 28 oct a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1793014206655
         }
       ],
@@ -2160,7 +2160,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600391414"
     },
@@ -2193,7 +2193,7 @@
       "ejemplo": true,
       "estado": "visita",
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -2212,14 +2212,14 @@
         {
           "de": "cliente",
           "id": "34600445149-1",
-          "texto": "¡Hola! Quiero reformar el baño, unos 5 m². No tiene ventana y se llena de humedad",
+          "texto": "¡Hola! Quiero remodelar el baño, unos 5 m². No tiene ventana y se llena de humedad",
           "ts": 1794346800000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600445149-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Lo de la humedad lo mira el técnico en la visita. ¿Para cuándo te gustaría empezar?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Lo de la humedad lo mira el técnico en la visita. ¿Para cuándo te gustaría empezar?",
           "ts": 1794346806557
         },
         {
@@ -2232,7 +2232,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600445149-4",
-          "texto": "Perfecto. Para verlo te propongo el jueves 12 nov a las 10:00 o el viernes 13 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Perfecto. Para verlo te propongo el jueves 12 nov a las 10:00 o el viernes 13 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1794381186289
         },
         {
@@ -2267,7 +2267,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600445149",
       "visita": {
@@ -2305,7 +2305,7 @@
       "ejemplo": true,
       "estado": "nuevo",
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -2318,7 +2318,7 @@
           "id": "34600457381-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Sergi, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Sergi, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793861400000
         }
       ],
@@ -2327,7 +2327,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [
         {
           "hecha": true,
@@ -2391,14 +2391,14 @@
         {
           "de": "cliente",
           "id": "34600469280-1",
-          "texto": "Hola, quería información para reformar un piso de 65 m²",
+          "texto": "Hola, quería información para remodelar un departamento de 65 m²",
           "ts": 1792768800000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600469280-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. ¿Para cuándo te gustaría empezar?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. ¿Para cuándo te gustaría empezar?",
           "ts": 1792768811094
         },
         {
@@ -2411,13 +2411,13 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600469280-4",
-          "texto": "Sin problema. Para verlo te propongo el lunes 26 oct a las 10:00 o el martes 27 oct a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Sin problema. Para verlo te propongo el lunes 26 oct a las 10:00 o el martes 27 oct a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1792768887856
         },
         {
           "de": "cliente",
           "id": "34600469280-5",
-          "texto": "No me escribáis más, gracias",
+          "texto": "No me escriban más, gracias",
           "ts": 1792769174945
         },
         {
@@ -2433,7 +2433,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "silenciadoEn": 1792769174945,
       "tareas": [],
       "telefono": "34600469280"
@@ -2478,14 +2478,14 @@
         {
           "de": "cliente",
           "id": "34600500157-1",
-          "texto": "Buenas, ¿cuánto cuesta cambiar el suelo de un piso de 70 metros?",
+          "texto": "Buenas, ¿cuánto cuesta cambiar el suelo de un departamento de 70 metros?",
           "ts": 1792482000000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600500157-2",
-          "texto": "¡Buenas! Soy el asistente virtual de Estudio de reformas. Sin verlo no te puedo dar una cifra fiable, porque depende del suelo que haya ahora y del material. ¿Para cuándo te gustaría hacerlo?",
+          "texto": "¡Buenas! Soy el asistente virtual de Estudio de remodelaciones. Sin verlo no te puedo dar una cifra fiable, porque depende del suelo que haya ahora y del material. ¿Para cuándo te gustaría hacerlo?",
           "ts": 1792482011945
         },
         {
@@ -2498,7 +2498,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600500157-4",
-          "texto": "Te entiendo, pero cualquier cifra sin verlo podría no parecerse al presupuesto real. Para verlo te propongo el miércoles 21 oct a las 12:30 o el jueves 22 oct a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Te entiendo, pero cualquier cifra sin verlo podría no parecerse al presupuesto real. Para verlo te propongo el miércoles 21 oct a las 12:30 o el jueves 22 oct a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1792482250316
         },
         {
@@ -2512,7 +2512,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600500157-6",
-          "texto": "Lo entiendo perfectamente. Si te decides, me dices por aquí y te busco hueco.",
+          "texto": "Lo entiendo perfectamente. Si te decides, me dices por aquí y te busco espacio.",
           "ts": 1792492633918
         }
       ],
@@ -2521,7 +2521,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600500157"
     },
@@ -2581,14 +2581,14 @@
         {
           "de": "cliente",
           "id": "34600517699-1",
-          "texto": "¡Hola! ¿Me pasáis información para reformar un baño?",
+          "texto": "¡Hola! ¿Me pasan información para remodelar un baño?",
           "ts": 1794048000000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600517699-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Claro. ¿Cuántos metros tiene el baño, más o menos?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Claro. ¿Cuántos metros tiene el baño, más o menos?",
           "ts": 1794048011640
         },
         {
@@ -2608,14 +2608,14 @@
           "audio": true,
           "de": "cliente",
           "id": "34600517699-5",
-          "texto": "Pues mira, lo ideal sería en enero, que en diciembre tenemos a toda la familia en casa y no quiero estar de obras",
+          "texto": "Mira, lo ideal sería en enero, que en diciembre tenemos a toda la familia en casa y no quiero estar de obras",
           "ts": 1794048243329
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600517699-6",
-          "texto": "Normal. Para verlo te propongo el lunes 16 nov a las 12:30 o el martes 17 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Normal. Para verlo te propongo el lunes 16 nov a las 12:30 o el martes 17 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1794048252729
         },
         {
@@ -2637,7 +2637,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 11000,
       "tareas": [
         {
@@ -2693,7 +2693,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600619255-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. ¿Para cuándo os gustaría empezar?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. ¿Para cuándo les gustaría empezar?",
           "ts": 1793295906674
         },
         {
@@ -2706,7 +2706,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600619255-4",
-          "texto": "Perfecto. Cuando queráis, me escribís por aquí y os propongo un par de días para verla.",
+          "texto": "Perfecto. Cuando quieran, me escriben por aquí y les propongo un par de días para verla.",
           "ts": 1793295985955
         }
       ],
@@ -2715,7 +2715,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600619255"
     },
@@ -2743,7 +2743,7 @@
       "ejemplo": true,
       "estado": "conversacion",
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -2765,13 +2765,13 @@
           "id": "34600626234-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Laura, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Laura, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1794343620000
         },
         {
           "de": "cliente",
           "id": "34600626234-2",
-          "texto": "¡Hola! Quiero reformar la cocina entera, son unos 12 m²",
+          "texto": "¡Hola! Quiero remodelar la cocina entera, son unos 12 m²",
           "ts": 1794344280000
         },
         {
@@ -2784,14 +2784,14 @@
         {
           "de": "cliente",
           "id": "34600626234-4",
-          "texto": "En enero. Me encanta el cuarzo para la encimera",
+          "texto": "En enero. Me encanta el cuarzo para la cubierta",
           "ts": 1794344580000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600626234-5",
-          "texto": "¡Buena elección! Para verla te propongo el miércoles 11 nov a las 10:00 o el viernes 13 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "¡Buena elección! Para verla te propongo el miércoles 11 nov a las 10:00 o el viernes 13 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1794344590781
         },
         {
@@ -2813,7 +2813,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600626234",
       "zona": "Eixample"
@@ -2844,7 +2844,7 @@
         "baño"
       ],
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -2854,14 +2854,14 @@
         {
           "de": "cliente",
           "id": "34600678708-1",
-          "texto": "Hola, quería pedir presupuesto para reformar el baño",
+          "texto": "Hola, quería pedir presupuesto para remodelar el baño",
           "ts": 1791966000000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600678708-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. ¿Cuántos metros tiene el baño, más o menos?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. ¿Cuántos metros tiene el baño, más o menos?",
           "ts": 1791966008087
         },
         {
@@ -2883,7 +2883,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600678708"
     },
@@ -2912,7 +2912,7 @@
       "ejemplo": true,
       "estado": "nuevo",
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -2925,7 +2925,7 @@
           "id": "34600693761-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Laia, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Laia, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1791921900000
         }
       ],
@@ -2934,7 +2934,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [
         {
           "hecha": true,
@@ -2972,7 +2972,7 @@
         "suelos"
       ],
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -2982,14 +2982,14 @@
         {
           "de": "cliente",
           "id": "34600696521-1",
-          "texto": "¡Hola! Quiero cambiar el parquet de todo el piso, está destrozado por el perro 😅",
+          "texto": "¡Hola! Quiero cambiar el parquet de todo el departamento, está destrozado por el perro 😅",
           "ts": 1793102700000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600696521-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Pasa más de lo que parece. ¿Cuántos metros son, más o menos?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Pasa más de lo que parece. ¿Cuántos metros son, más o menos?",
           "ts": 1793102706371
         },
         {
@@ -3011,7 +3011,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600696521"
     },
@@ -3044,7 +3044,7 @@
         },
         {
           "id": "tarea-34600713054-tarea-1",
-          "texto": "Tarea añadida: Llevar muestras de encimera a la visita",
+          "texto": "Tarea añadida: Llevar muestras de cubierta a la visita",
           "ts": 1794221213327
         }
       ],
@@ -3062,7 +3062,7 @@
         "cocina"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -3084,7 +3084,7 @@
           "id": "34600713054-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Giulia, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Giulia, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1794174600000
         },
         {
@@ -3110,7 +3110,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600713054-5",
-          "texto": "Perfecto. Para verla te propongo el martes 17 nov a las 10:00 o el miércoles 18 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Perfecto. Para verla te propongo el martes 17 nov a las 10:00 o el miércoles 18 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1794213103078
         },
         {
@@ -3145,13 +3145,13 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 14500,
       "tareas": [
         {
           "hecha": false,
           "id": "34600713054-tarea-1",
-          "texto": "Llevar muestras de encimera a la visita",
+          "texto": "Llevar muestras de cubierta a la visita",
           "ts": 1794221213327,
           "vence": "2026-11-17"
         }
@@ -3216,7 +3216,7 @@
         "antes de navidad"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -3238,7 +3238,7 @@
           "id": "34600719270-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Marta, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Marta, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1794251700000
         },
         {
@@ -3264,13 +3264,13 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600719270-5",
-          "texto": "Genial. Para verla te propongo el martes 10 nov a las 10:00 o el miércoles 11 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Genial. Para verla te propongo el martes 10 nov a las 10:00 o el miércoles 11 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1794252747950
         },
         {
           "de": "cliente",
           "id": "34600719270-6",
-          "texto": "¡Buenos días! Me iría mejor a las 12:30, que es cuando salgo a comer. ¿Tenéis algo?",
+          "texto": "¡Buenos días! Me iría mejor a las 12:30, que es cuando salgo a comer. ¿Tienen algo?",
           "ts": 1794298200000
         },
         {
@@ -3305,7 +3305,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 12000,
       "tareas": [
         {
@@ -3350,7 +3350,7 @@
         "cocina"
       ],
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -3369,14 +3369,14 @@
         {
           "de": "cliente",
           "id": "34600759437-1",
-          "texto": "¡Buenas! Queremos cambiar los muebles de la cocina y la encimera. Son unos 10 m²",
+          "texto": "¡Buenas! Queremos cambiar los muebles de la cocina y la cubierta. Son unos 10 m²",
           "ts": 1792082400000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600759437-2",
-          "texto": "¡Buenas! Soy el asistente virtual de Estudio de reformas. ¿Para cuándo os gustaría empezar?",
+          "texto": "¡Buenas! Soy el asistente virtual de Estudio de remodelaciones. ¿Para cuándo les gustaría empezar?",
           "ts": 1792082405363
         },
         {
@@ -3389,7 +3389,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600759437-4",
-          "texto": "Genial. Para verla os propongo el viernes 16 oct a las 12:30 o el lunes 19 oct a las 17:00. ¿Cuál os va mejor?",
+          "texto": "Genial. Para verla les propongo el viernes 16 oct a las 12:30 o el lunes 19 oct a las 17:00. ¿Cuál les queda mejor?",
           "ts": 1792082478666
         },
         {
@@ -3402,7 +3402,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600759437-6",
-          "texto": "Claro, sin problema. Cuando lo sepáis, me decís por aquí.",
+          "texto": "Claro, sin problema. Cuando lo sepan, me dicen por aquí.",
           "ts": 1792082832180
         }
       ],
@@ -3411,7 +3411,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600759437"
     },
@@ -3446,7 +3446,7 @@
         "terraza"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -3459,7 +3459,7 @@
           "id": "34600771447-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Gemma, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Gemma, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1792440900000
         },
         {
@@ -3494,7 +3494,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600771447",
       "zona": "Sant Andreu"
@@ -3530,14 +3530,14 @@
         {
           "de": "cliente",
           "id": "34600773812-1",
-          "texto": "¡Hola! Quiero reformar la cocina, es pequeñita",
+          "texto": "¡Hola! Quiero remodelar la cocina, es pequeñita",
           "ts": 1792579500000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600773812-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. ¿Cuántos metros tiene, más o menos?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. ¿Cuántos metros tiene, más o menos?",
           "ts": 1792579507452
         },
         {
@@ -3559,7 +3559,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600773812"
     },
@@ -3597,7 +3597,7 @@
       ],
       "origen": "manual",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600784447"
     },
@@ -3626,14 +3626,14 @@
         {
           "de": "cliente",
           "id": "34600790671-1",
-          "texto": "Buenas, distribuimos porcelánico de gran formato a precio de fábrica. ¿Os paso el catálogo?",
+          "texto": "Buenas, distribuimos porcelánico de gran formato a precio de fábrica. ¿Les paso el catálogo?",
           "ts": 1793863200000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600790671-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Gracias, pero ahora mismo no buscamos proveedores. ¡Que vaya bien!",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Gracias, pero ahorita no buscamos proveedores. ¡Que vaya bien!",
           "ts": 1793863208685
         }
       ],
@@ -3643,7 +3643,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600790671"
     },
@@ -3703,14 +3703,14 @@
         {
           "de": "cliente",
           "id": "34600794333-1",
-          "texto": "¡Buenas! ¿Hacéis reformas de terrazas?",
+          "texto": "¡Buenas! ¿Hacen remodelaciones de terrazas?",
           "ts": 1793988900000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600794333-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Sí, claro. ¿Cuántos metros tiene la terraza, más o menos?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Sí, claro. ¿Cuántos metros tiene la terraza, más o menos?",
           "ts": 1793988907853
         },
         {
@@ -3736,7 +3736,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600794333-6",
-          "texto": "Genial. Para verla te propongo el viernes 13 nov a las 17:00 o el lunes 16 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Genial. Para verla te propongo el viernes 13 nov a las 17:00 o el lunes 16 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1793988995227
         },
         {
@@ -3758,7 +3758,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 5500,
       "tareas": [
         {
@@ -3850,7 +3850,7 @@
         "presupuesto enviado"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -3872,7 +3872,7 @@
           "id": "34600823933-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Elena, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Elena, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1792964400000
         },
         {
@@ -3898,7 +3898,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600823933-5",
-          "texto": "Perfecto. ¿Para cuándo os gustaría empezar?",
+          "texto": "Perfecto. ¿Para cuándo les gustaría empezar?",
           "ts": 1792997745921
         },
         {
@@ -3911,7 +3911,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600823933-7",
-          "texto": "Genial. Para verla os propongo el miércoles 28 oct a las 17:00 o el jueves 29 oct a las 17:00. ¿Cuál os va mejor?",
+          "texto": "Genial. Para verla les propongo el miércoles 28 oct a las 17:00 o el jueves 29 oct a las 17:00. ¿Cuál les queda mejor?",
           "ts": 1792997807117
         },
         {
@@ -3969,7 +3969,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 16840,
       "tareas": [
         {
@@ -4070,13 +4070,13 @@
           "id": "34600871996-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Teresa, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Teresa, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793363700000
         },
         {
           "de": "cliente",
           "id": "34600871996-2",
-          "texto": "Hola. Cambiar el suelo de todo el piso, ahora hay gres de los 90",
+          "texto": "Hola. Cambiar el suelo de todo el departamento, ahora hay gres de los 90",
           "ts": 1793363790736
         },
         {
@@ -4110,7 +4110,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600871996-7",
-          "texto": "Eso te lo concreta el equipo cuando lo haya visto. Para la visita te propongo el jueves 5 nov a las 12:30 o el viernes 6 nov a las 12:30. ¿Cuál te va mejor?",
+          "texto": "Eso te lo concreta el equipo cuando lo haya visto. Para la visita te propongo el jueves 5 nov a las 12:30 o el viernes 6 nov a las 12:30. ¿Cuál te queda mejor?",
           "ts": 1793363962133
         },
         {
@@ -4159,7 +4159,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 6120,
       "tareas": [
         {
@@ -4203,7 +4203,7 @@
         "vivienda entera"
       ],
       "fuente": {
-        "anuncio": "¿Reformas en casa? Pide tu visita sin compromiso",
+        "anuncio": "¿Remodelaciones en casa? Pide tu visita sin compromiso",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -4222,14 +4222,14 @@
         {
           "de": "cliente",
           "id": "34600924354-1",
-          "texto": "Hola. Tengo un piso de 60 m² para reformar entero. ¿Más o menos cuánto cuesta?",
+          "texto": "Hola. Tengo un departamento de 60 m² para remodelar entero. ¿Más o menos cuánto cuesta?",
           "ts": 1793128200000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600924354-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Sin verlo no te puedo dar una cifra fiable: depende mucho del estado del piso y de los acabados. ¿Para cuándo te gustaría empezar?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Sin verlo no te puedo dar una cifra fiable: depende mucho del estado del departamento y de los acabados. ¿Para cuándo te gustaría empezar?",
           "ts": 1793128209858
         },
         {
@@ -4242,7 +4242,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600924354-4",
-          "texto": "Normal. Si quieres, un técnico lo ve y el equipo te prepara el presupuesto. Te propongo el miércoles 28 oct a las 10:00 o el viernes 30 oct a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Normal. Si quieres, un técnico lo ve y el equipo te prepara el presupuesto. Te propongo el miércoles 28 oct a las 10:00 o el viernes 30 oct a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1793128272701
         }
       ],
@@ -4251,7 +4251,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600924354"
     },
@@ -4292,7 +4292,7 @@
           "id": "34600928577-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola maria, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola maria, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793572800000
         }
       ],
@@ -4301,7 +4301,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [
         {
           "hecha": true,
@@ -4377,7 +4377,7 @@
           "id": "34600931879-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Rosa, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Rosa, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1792176600000
         },
         {
@@ -4412,13 +4412,13 @@
           "entrega": "leido",
           "id": "34600931879-6",
           "manual": true,
-          "texto": "Hola, Rosa, he visto lo de la bajante. Hasta que la comunidad no dé el permiso no podemos mover el baño. ¿Tenéis ya fecha de junta?",
+          "texto": "Hola, Rosa, he visto lo de la bajante. Hasta que la comunidad no dé el permiso no podemos mover el baño. ¿Tienen ya fecha de junta?",
           "ts": 1792405304141
         },
         {
           "de": "cliente",
           "id": "34600931879-7",
-          "texto": "La junta es a final de mes. Cuando lo aprueben, os digo",
+          "texto": "La junta es a final de mes. Cuando lo aprueben, les digo",
           "ts": 1792406294237
         },
         {
@@ -4441,7 +4441,7 @@
       ],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [
         {
           "hecha": false,
@@ -4512,7 +4512,7 @@
         "financiación"
       ],
       "fuente": {
-        "campana": "Reformas Barcelona",
+        "campana": "Remodelaciones Barcelona",
         "plataforma": "Meta",
         "tipo": "anuncio"
       },
@@ -4534,13 +4534,13 @@
           "id": "34600934173-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Montse, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Montse, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793623800000
         },
         {
           "de": "cliente",
           "id": "34600934173-2",
-          "texto": "Hola, reforma integral de un piso de 75 m²",
+          "texto": "Hola, remodelación integral de un departamento de 75 m²",
           "ts": 1793627199747
         },
         {
@@ -4560,7 +4560,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600934173-5",
-          "texto": "Las condiciones de pago las ve el equipo contigo junto con el presupuesto, después de la visita. Para ver el piso te propongo el lunes 9 nov a las 10:00 o el martes 10 nov a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Las condiciones de pago las ve el equipo contigo junto con el presupuesto, después de la visita. Para ver el departamento te propongo el lunes 9 nov a las 10:00 o el martes 10 nov a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1793627481492
         },
         {
@@ -4612,7 +4612,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 74000,
       "tareas": [
         {
@@ -4663,7 +4663,7 @@
           "id": "34600965112-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Anna, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Anna, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1792782900000
         }
       ],
@@ -4672,7 +4672,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [
         {
           "hecha": true,
@@ -4725,14 +4725,14 @@
         {
           "de": "cliente",
           "id": "34600971987-1",
-          "texto": "¡Hola! ¿Cuánto se tarda en reformar un baño de 5 metros?",
+          "texto": "¡Hola! ¿Cuánto se tarda en remodelar un baño de 5 metros?",
           "ts": 1792834200000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600971987-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Depende de lo que haya que hacer, y eso lo concreta el equipo después de ver el baño. ¿Para cuándo te gustaría empezar?",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Depende de lo que haya que hacer, y eso lo concreta el equipo después de ver el baño. ¿Para cuándo te gustaría empezar?",
           "ts": 1792834205214
         },
         {
@@ -4745,7 +4745,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600971987-4",
-          "texto": "Entendido, lo tendrá en cuenta el técnico. Para verlo te propongo el lunes 26 oct a las 10:00 o el martes 27 oct a las 17:00. ¿Cuál te va mejor?",
+          "texto": "Entendido, lo tendrá en cuenta el técnico. Para verlo te propongo el lunes 26 oct a las 10:00 o el martes 27 oct a las 17:00. ¿Cuál te queda mejor?",
           "ts": 1792834298158
         }
       ],
@@ -4754,7 +4754,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600971987"
     },
@@ -4826,13 +4826,13 @@
           "id": "34600980072-1",
           "nombrePlantilla": "solicitud_general",
           "plantilla": true,
-          "texto": "Hola Joan, soy el asistente virtual de Estudio de reformas. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
+          "texto": "Hola Joan, soy el asistente virtual de Estudio de remodelaciones. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?",
           "ts": 1793827800000
         },
         {
           "de": "cliente",
           "id": "34600980072-2",
-          "texto": "¡Buenos días! Queremos reformar la cocina y el baño a la vez",
+          "texto": "¡Buenos días! Queremos remodelar la cocina y el baño a la vez",
           "ts": 1793866860000
         },
         {
@@ -4852,7 +4852,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600980072-5",
-          "texto": "Perfecto. ¿Para cuándo os gustaría empezar?",
+          "texto": "Perfecto. ¿Para cuándo les gustaría empezar?",
           "ts": 1793866933572
         },
         {
@@ -4865,7 +4865,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600980072-7",
-          "texto": "Genial. Para verlos os propongo el viernes 13 nov a las 10:00 o el miércoles 18 nov a las 17:00. ¿Cuál os va mejor?",
+          "texto": "Genial. Para verlos les propongo el viernes 13 nov a las 10:00 o el miércoles 18 nov a las 17:00. ¿Cuál les queda mejor?",
           "ts": 1793867265764
         },
         {
@@ -4878,7 +4878,7 @@
           "de": "agente",
           "entrega": "leido",
           "id": "34600980072-9",
-          "texto": "Hecho, visita reservada para el viernes 13 nov a las 10:00. Si preferís hablar con una persona, decídmelo por aquí.",
+          "texto": "Hecho, visita reservada para el viernes 13 nov a las 10:00. Si prefieren hablar con una persona, díganmelo por aquí.",
           "ts": 1793867359785
         }
       ],
@@ -4887,7 +4887,7 @@
       "notas": [],
       "origen": "formulario",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "presupuesto": 26000,
       "tareas": [
         {
@@ -4930,14 +4930,14 @@
         {
           "de": "cliente",
           "id": "34600980372-1",
-          "texto": "¡Hola! Somos una agencia y conseguimos 30 clientes de reformas al mes con anuncios. ¿Te va bien una llamada de 10 min?",
+          "texto": "¡Hola! Somos una agencia y conseguimos 30 clientes de remodelaciones al mes con anuncios. ¿Te va bien una llamada de 10 min?",
           "ts": 1792400700000
         },
         {
           "de": "agente",
           "entrega": "leido",
           "id": "34600980372-2",
-          "texto": "¡Hola! Soy el asistente virtual de Estudio de reformas. Gracias por escribirnos, pero ahora mismo no nos interesa. ¡Que vaya bien!",
+          "texto": "¡Hola! Soy el asistente virtual de Estudio de remodelaciones. Gracias por escribirnos, pero ahorita no nos interesa. ¡Que vaya bien!",
           "ts": 1792400709209
         }
       ],
@@ -4947,7 +4947,7 @@
       "notas": [],
       "origen": "whatsapp",
       "perfilId": "ejemplo",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "tareas": [],
       "telefono": "34600980372"
     }
@@ -4957,7 +4957,7 @@
       "huecoId": "2026-10-16T10:00",
       "leadId": "34600159384:ejemplo",
       "nombre": "Cristina Navarro",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "viernes 16 oct a las 10:00"
     },
@@ -4965,7 +4965,7 @@
       "huecoId": "2026-10-21T10:00",
       "leadId": "34600075562:ejemplo",
       "nombre": "David Ribas",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "miércoles 21 oct a las 10:00"
     },
@@ -4973,7 +4973,7 @@
       "huecoId": "2026-10-21T17:00",
       "leadId": "34600227671:ejemplo",
       "nombre": "Paula Riera",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "miércoles 21 oct a las 17:00"
     },
@@ -4981,7 +4981,7 @@
       "huecoId": "2026-10-29T17:00",
       "leadId": "34600823933:ejemplo",
       "nombre": "Elena Costa",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "jueves 29 oct a las 17:00"
     },
@@ -4989,7 +4989,7 @@
       "huecoId": "2026-11-03T10:00",
       "leadId": "34600192473:ejemplo",
       "nombre": "Xavier Gil",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "martes 3 nov a las 10:00"
     },
@@ -4997,7 +4997,7 @@
       "huecoId": "2026-11-06T12:30",
       "leadId": "34600871996:ejemplo",
       "nombre": "Teresa Molina",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "viernes 6 nov a las 12:30"
     },
@@ -5005,7 +5005,7 @@
       "huecoId": "2026-11-09T10:00",
       "leadId": "34600934173:ejemplo",
       "nombre": "Montse Ferrer Puig",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "lunes 9 nov a las 10:00"
     },
@@ -5013,7 +5013,7 @@
       "huecoId": "2026-11-10T12:30",
       "leadId": "34600107155:ejemplo",
       "nombre": "Thomas Weber",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "martes 10 nov a las 12:30"
     },
@@ -5021,7 +5021,7 @@
       "huecoId": "2026-11-12T17:00",
       "leadId": "34600209689:ejemplo",
       "nombre": "Albert Serra",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "jueves 12 nov a las 17:00"
     },
@@ -5029,7 +5029,7 @@
       "huecoId": "2026-11-13T10:00",
       "leadId": "34600980072:ejemplo",
       "nombre": "Joan Vila",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "viernes 13 nov a las 10:00"
     },
@@ -5037,7 +5037,7 @@
       "huecoId": "2026-11-13T12:30",
       "leadId": "34600719270:ejemplo",
       "nombre": "Marta Soler",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "viernes 13 nov a las 12:30"
     },
@@ -5045,7 +5045,7 @@
       "huecoId": "2026-11-16T10:00",
       "leadId": "34600445149:ejemplo",
       "nombre": "Núria Vidal",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "lunes 16 nov a las 10:00"
     },
@@ -5053,7 +5053,7 @@
       "huecoId": "2026-11-16T17:00",
       "leadId": "34600794333:ejemplo",
       "nombre": "Biel",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "lunes 16 nov a las 17:00"
     },
@@ -5061,7 +5061,7 @@
       "huecoId": "2026-11-17T10:00",
       "leadId": "34600713054:ejemplo",
       "nombre": "Giulia Ricci",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "martes 17 nov a las 10:00"
     },
@@ -5069,7 +5069,7 @@
       "huecoId": "2026-11-17T17:00",
       "leadId": "34600517699:ejemplo",
       "nombre": "Sílvia Mas",
-      "perfilNombre": "Estudio de reformas",
+      "perfilNombre": "Estudio de remodelaciones",
       "prueba": true,
       "texto": "martes 17 nov a las 17:00"
     }

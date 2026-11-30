@@ -17,7 +17,7 @@ import { arrancarNucleo } from "./nucleo.mjs";
 const VIGILAR_MS = 2_000;
 const e = process.env;
 const log = (texto) => {
-  const hora = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date());
+  const hora = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date());
   console.log(`\x1b[33m${hora}  [modo prueba] ${texto}\x1b[0m`);
 };
 

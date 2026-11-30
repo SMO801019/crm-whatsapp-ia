@@ -50,7 +50,7 @@ export function leerFichas(markdown: string): Ficha[] {
   return fichas;
 }
 
-const PALABRAS_VACIAS = new Set(["calle", "carrer", "avenida", "plaza", "paseo", "piso"]);
+const PALABRAS_VACIAS = new Set(["calle", "carrer", "avenida", "plaza", "paseo", "piso", "departamento", "colonia"]);
 
 /** Por referencia (P-103, 103) o por la calle o el barrio (Sants, calle Mallorca). Si es ambiguo, ninguna. */
 export function buscarFicha(fichas: Ficha[], texto: string): Ficha | undefined {
@@ -259,7 +259,7 @@ export function normalizarHistorial(mensajes: Mensaje[]): MensajeModelo[] {
   }
   if (salida[0]?.role === "assistant") {
     const inicio = recientes[0].plantilla
-      ? "(El cliente acaba de rellenar el formulario web)"
+      ? "(El cliente acaba de llenar el formulario web)"
       : "(Continuación de la conversación)";
     salida.unshift({ role: "user", content: inicio });
   }

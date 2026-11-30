@@ -187,7 +187,7 @@ export function PruebaWhatsApp(): JSX.Element {
       >
         <div className="flex w-[200px] flex-col gap-1.5 max-lg:w-full">
           <label htmlFor={`${id}-movil`} className={ESTILOS_TOQUE.etiqueta}>
-            Tu móvil
+            Tu celular
           </label>
           <input
             id={`${id}-movil`}
@@ -221,7 +221,7 @@ export function PruebaWhatsApp(): JSX.Element {
       {resultado?.ok === true && (
         <div aria-live="polite" className="flex flex-col gap-1">
           <Estado
-            texto={conBoton ? "Enviado. Mira tu móvil." : "Enviado. Mira tu móvil: es el primer WhatsApp que recibe un cliente."}
+            texto={conBoton ? "Enviado. Mira tu celular." : "Enviado. Mira tu celular: es el primer WhatsApp que recibe un cliente."}
             tono="ok"
             className="text-tinta"
           />
@@ -294,7 +294,7 @@ function Fila(p: { fila: FilaConexion; comprobar: (forzar?: boolean) => Promise<
 function FilaNumeroDePrueba(): JSX.Element {
   const { abrir } = usePuesta();
   const texto =
-    "Número de prueba de Meta: solo escribe a los 5 móviles de su lista. Para clientes reales necesitas tu número, un método de pago y la app en modo Live";
+    "Número de prueba de Meta: solo escribe a los 5 celulares de su lista. Para clientes reales necesitas tu número, un método de pago y la app en modo Live";
   return (
     <div className="flex items-start gap-3 rounded-[10px] border border-atencion/30 bg-atencion/10 px-3.5 py-3">
       <span aria-hidden className="mt-[7px] size-2 shrink-0 rounded-full bg-atencion" />

@@ -63,7 +63,7 @@ const FILAS_PISOS = [
   "|-------|------------------------------|-----------|----|------|------------------------------------------|------------|",
   "| P-101 | Calle Mallorca (Eixample)    | 465.000 € | 85 | 3    | Reformado, ascensor, balcón              | Disponible |",
   "| P-102 | Carrer de Verdi (Gràcia)     | 389.000 € | 68 | 2    | Ático con terraza de 15 m², sin ascensor | Disponible |",
-  "| P-103 | Carrer de Sants (Sants)      | 298.000 € | 72 | 3    | Para reformar, con ascensor              | Reservado  |",
+  "| P-103 | Carrer de Sants (Sants)      | 298.000 € | 72 | 3    | Para remodelar, con ascensor              | Reservado  |",
 ];
 const FRASE_RESERVADO = "Si preguntan por uno reservado, dilo y ofrece el que más se le parezca de los disponibles.";
 
@@ -87,7 +87,7 @@ describe("instrucciones", () => {
       expect(r.avisos, id).toEqual([]);
     }
     const reformas = PRESETS.reformas;
-    const legado = { nombre: "solicitud_recibida", idioma: "es_ES", texto: CUERPO_POR_DEFECTO };
+    const legado = { nombre: "solicitud_recibida", idioma: "es_MX", texto: CUERPO_POR_DEFECTO };
     const r = revisarInstrucciones(leer(reformas.archivo), contexto(reformas, legado));
     expect(r.error).toBeUndefined();
     expect(r.avisos).toEqual([]);
@@ -110,7 +110,7 @@ describe("instrucciones", () => {
     }
   });
 
-  it("la tabla de pisos y la frase del reservado no se mueven", () => {
+  it("la tabla de departamentos y la frase del reservado no se mueven", () => {
     const lineas = leer("perfiles/inmobiliaria.md").split("\n");
     const inicio = lineas.indexOf(FILAS_PISOS[0]);
     expect(lineas.slice(inicio, inicio + FILAS_PISOS.length)).toEqual(FILAS_PISOS);
@@ -162,7 +162,7 @@ describe("presets", () => {
     }
   });
 
-  it("plantilla general, agenda que da huecos y trato de tú", () => {
+  it("plantilla general, agenda que da espacios y trato de tú", () => {
     for (const id of SECTORES) {
       const p = PRESETS[id];
       expect(revisarPlantilla(p.plantilla), id).toEqual({ plantilla: PLANTILLA_GENERAL });
@@ -205,10 +205,10 @@ describe("presets", () => {
         urlPrivacidad: null,
         marcado: false,
         boton: "Enviar solicitud",
-        enviado: ["Hecho", "Busca el mensaje de {negocio} en tu móvil"],
+        enviado: ["Hecho", "Busca el mensaje de {negocio} en tu celular"],
       });
       expect(portada.proceso.titular).toBe("Cómo funciona");
-      expect(portada.proceso.boton).toBe("Rellenar el formulario");
+      expect(portada.proceso.boton).toBe("Llenar el formulario");
       expect(portada.proceso.pasos.some((x) => x.detalle.includes("{opciones}")), id).toBe(true);
       expect(portada.proceso.ejemplo.at(-1)?.texto.endsWith("Si prefieres hablar con una persona, dímelo por aquí."), id).toBe(true);
       // Con el botón de WhatsApp: los dos primeros pasos cuentan que escribe el cliente; el resto, los mismos.
@@ -224,7 +224,7 @@ describe("presets", () => {
     }
     // Todos empiezan con el botón de WhatsApp, cada uno con su mensaje.
     expect(Object.fromEntries(SECTORES.map((id) => [id, PRESETS[id].web]))).toEqual({
-      reformas: { entrada: "whatsapp", mensaje: "Hola, quiero pedir presupuesto para una reforma." },
+      reformas: { entrada: "whatsapp", mensaje: "Hola, quiero pedir presupuesto para una remodelación." },
       inmobiliaria: { entrada: "whatsapp", mensaje: "Hola, quiero información sobre un inmueble." },
       clinica: { entrada: "whatsapp", mensaje: "Hola, quiero pedir cita." },
       generico: { entrada: "whatsapp", mensaje: "Hola, quiero más información." },
@@ -246,8 +246,8 @@ describe("presets", () => {
 
   it("las etiquetas de «¿Qué negocio es?»", () => {
     expect(SECTORES.map((id) => [PRESETS[id].etiqueta, PRESETS[id].descripcion, PRESETS[id].negocio.lema])).toEqual([
-      ["Reformas", "Visitas para presupuestar obras", "Reformas integrales · Barcelona centro"],
-      ["Inmobiliaria", "Pisos, visitas y comisiones", "Compra y venta de pisos · Barcelona"],
+      ["Remodelaciones", "Visitas para presupuestar obras", "Remodelaciones integrales · Barcelona centro"],
+      ["Inmobiliaria", "Departamentos, visitas y comisiones", "Compra y venta de departamentos · Barcelona"],
       ["Clínica", "Citas para pacientes", "Odontología general y estética"],
       ["Otro", "Tu negocio, desde cero", ""],
     ]);
@@ -284,7 +284,7 @@ describe("urgencias de la clínica", () => {
 
   it.each([
     "Quiero una limpieza",
-    "No es urgente, cuando podáis",
+    "No es urgente, cuando puedan",
     "sin dolor fuerte, solo es una revisión",
     "nada urgente",
     "no me duele mucho",
@@ -297,8 +297,8 @@ describe("urgencias de la clínica", () => {
 
 describe("resolver con la agenda", () => {
   it("un calendario guardado a medias se normaliza con las reglas de la agenda", () => {
-    const guardada: ConfiguracionGuardada = { version: 1, rev: 0, perfiles: { "estudio-de-reformas": { calendario: { horas: ["9", "17h30"] } } }, sistema: {} };
-    const c = resolver({ perfil: { id: "estudio-de-reformas", nombre: "Estudio de reformas", hash: "" }, guardada, entorno: {} });
+    const guardada: ConfiguracionGuardada = { version: 1, rev: 0, perfiles: { "estudio-de-remodelaciones": { calendario: { horas: ["9", "17h30"] } } }, sistema: {} };
+    const c = resolver({ perfil: { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", hash: "" }, guardada, entorno: {} });
     expect(c.calendario.horas).toEqual(["09:00", "17:30"]);
   });
 });
@@ -332,7 +332,7 @@ const SECTORES_EJEMPLO: Sector[] = [
     manual: 1,
     carga: [3, 6],
     campana: "Inmobiliaria Barcelona",
-    anuncio: "¿Buscas piso en Barcelona? Pide una visita",
+    anuncio: "¿Buscas departamento en Barcelona? Pide una visita",
   },
   {
     nombre: "clínica",
@@ -405,11 +405,11 @@ describe.each(SECTORES_EJEMPLO)("ejemplos de $nombre", (sector) => {
   const huecos = lectorDeHuecos(reglas);
   const momento = (id: string) => momentoEn(id.slice(0, 10), id.slice(11), reglas.zona);
 
-  it("el generador es el del sector y reformas no cambia", () => {
+  it("el generador es el del sector y remodelaciones no cambia", () => {
     expect(config.base).toBe(sector.base);
     expect(generadorDe(sector.base)).toBe(sector.generador);
     expect(generadorDe("reformas")).toBe(generarReformas);
-    expect(crearSemilla("Estudio de reformas", AHORA)).toEqual(generarSector(DATOS_REFORMAS, OPCIONES_POR_DEFECTO, AHORA));
+    expect(crearSemilla("Estudio de remodelaciones", AHORA)).toEqual(generarSector(DATOS_REFORMAS, OPCIONES_POR_DEFECTO, AHORA));
     expect(semilla(AHORA)).toEqual(sector.generador({ ...o }, AHORA));
   });
 
@@ -466,7 +466,7 @@ describe.each(SECTORES_EJEMPLO)("ejemplos de $nombre", (sector) => {
     }
   });
 
-  it("los cierres: la señal solo en los «sí», motivos de la lista, del dueño y con su línea", () => {
+  it("los cierres: el anticipo solo en los «sí», motivos de la lista, del dueño y con su línea", () => {
     for (const ahora of MISMO_DIA) {
       const t = ahora.getTime();
       for (const l of leads(ahora)) {
@@ -521,13 +521,13 @@ describe.each(SECTORES_EJEMPLO)("ejemplos de $nombre", (sector) => {
     }
   });
 
-  it("cada cita: dos huecos de la rejilla, el cliente elige y el asistente confirma ese", () => {
+  it("cada cita: dos espacios de la rejilla, el cliente elige y el asistente confirma ese", () => {
     for (const ahora of MISMO_DIA) {
       for (const l of leads(ahora)) {
         const agente = l.mensajes.map((m, k) => ({ m, k })).filter(({ m }) => m.de === "agente" && !m.manual && !m.plantilla);
         for (const { m } of agente) {
           for (const id of huecos(m.texto)) {
-            expect(id.startsWith("?"), `${l.nombre}: hueco fuera de la rejilla en «${m.texto}»`).toBe(false);
+            expect(id.startsWith("?"), `${l.nombre}: espacio fuera de la rejilla en «${m.texto}»`).toBe(false);
             expect(reglas.diasAbiertos).toContain(new Date(`${id.slice(0, 10)}T00:00:00Z`).getUTCDay());
           }
         }
@@ -666,7 +666,7 @@ describe.each(SECTORES_EJEMPLO)("ejemplos de $nombre", (sector) => {
     }
   });
 
-  it("las citas futuras: únicas, en la rejilla, fuera de los primeros huecos libres y de los ocupados", () => {
+  it("las citas futuras: únicas, en la rejilla, fuera de los primeros espacios libres y de los ocupados", () => {
     for (const ahora of MISMO_DIA) {
       const { leads: todos, reservas } = semilla(ahora);
       const ids = reservas.map((r) => r.huecoId);
@@ -676,7 +676,7 @@ describe.each(SECTORES_EJEMPLO)("ejemplos de $nombre", (sector) => {
         expect(r.prueba).toBe(true);
         expect(reglas.horas).toContain(r.huecoId.slice(11));
         if (momento(r.huecoId) < ahora.getTime()) continue;
-        expect(huecosProtegidos(reservas.filter((x) => x !== r), ahora, reglas).has(r.huecoId), `${r.nombre} ocupa uno de los primeros huecos`).toBe(false);
+        expect(huecosProtegidos(reservas.filter((x) => x !== r), ahora, reglas).has(r.huecoId), `${r.nombre} ocupa uno de los primeros espacios`).toBe(false);
       }
     }
     const futuras = semilla(AHORA).reservas.filter((r) => momento(r.huecoId) > AHORA.getTime()).map((r) => r.huecoId);

@@ -46,7 +46,7 @@ export function revisarVariables(p: PlantillaAprobada, valores: string[]): { val
   for (let n = 1; n <= hasta; n++) {
     const crudo = valores[n - 1];
     const valor = parametroSeguro(typeof crudo === "string" ? crudo : "", LARGO_VARIABLE);
-    if (!valor) return { error: `Rellena ${nombreVariable(n)}`, variable: n };
+    if (!valor) return { error: `Llena ${nombreVariable(n)}`, variable: n };
     limpios.push(valor);
   }
   return { valores: limpios };

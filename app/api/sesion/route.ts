@@ -74,7 +74,7 @@ async function crear(ip: string, codigo: string, clave: unknown): Promise<Respon
     try {
       await borrarClave("CODIGO_ALTA");
     } catch {
-      logAviso("No se ha podido quitar el código de alta del archivo de claves: ya no vale, pero conviene borrarlo a mano");
+      logAviso("No se ha podido quitar el código de alta del archivo de claves: ya no sirve, pero conviene borrarlo a mano");
     }
     // Venga del archivo o del entorno del proceso, el código muere aquí.
     delete process.env.CODIGO_ALTA;

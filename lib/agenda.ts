@@ -5,7 +5,7 @@
 import type { Hueco, ReglasAgenda, Reserva } from "./tipos";
 import { cap, formas, normalizar, VOCABULARIO_REFORMAS, type Sustantivo } from "./vocabulario";
 
-export const ZONA = "Europe/Madrid";
+export const ZONA = (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_CRM_PAIS : undefined) === "MX" ? "America/Mexico_City" : "Europe/Madrid";
 const HORAS = ["10:00", "12:30", "17:00"];
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const DIAS_CORTOS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
@@ -304,7 +304,7 @@ export interface Preferencia {
 }
 
 const MAS_PROXIMOS = "Estos son los más próximos: ofrécelos tal cual.";
-const SOLO_UNO = "Solo queda este hueco: ofrécelo solo a él.";
+const SOLO_UNO = "Solo queda este espacio: ofrécelo solo a él.";
 
 /**
  * Para cuando el cliente pide otro día u otra hora. Devuelve hasta dos huecos libres que cumplan
@@ -322,7 +322,7 @@ export function buscarHuecos(
   if (todos.length === 0) {
     return {
       huecos: [],
-      nota: `No quedan huecos libres en los próximos ${r.diasVista} días. No propongas ninguno: usa pasar_a_persona y dile que un compañero le escribe en cuanto pueda para buscar fecha.`,
+      nota: `No quedan espacios libres en los próximos ${r.diasVista} días. No propongas ninguno: usa pasar_a_persona y dile que un compañero le escribe en cuanto pueda para buscar fecha.`,
     };
   }
   const conAviso = (resultado: { huecos: Hueco[]; nota?: string }): { huecos: Hueco[]; nota?: string } => {
@@ -351,7 +351,7 @@ export function buscarHuecos(
     const motivo =
       horaPedida && !r.horas.includes(horaPedida)
         ? `${cap(formas(cita).los)} ${cita.plural} solo son ${horasTexto}, ${textoDiasAbiertos(r.diasAbiertos)}.`
-        : "No hay ningún hueco libre con lo que pide.";
+        : "No hay ningún espacio libre con lo que pide.";
     return conAviso({ huecos: elegirDos(todos, r), nota: `${motivo} ${MAS_PROXIMOS}` });
   }
   const b = candidatos.find((id) => diaDe(id) > diaDe(a)) ?? candidatos[1];

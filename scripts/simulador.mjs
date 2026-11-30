@@ -126,13 +126,13 @@ function textoDeSistema(system) {
 /** Uno o dos huecos: «Te propongo A o B. ¿Cuál te va mejor?» o, con uno solo, «Te propongo A. ¿Te va bien?». */
 function propuesta(huecos) {
   const [a, b] = huecos ?? [];
-  if (!a) return "Ahora mismo no tengo huecos libres. ¿Te aviso en cuanto se abra alguno?";
+  if (!a) return "Ahorita no tengo espacios libres. ¿Te aviso en cuanto se abra alguno?";
   if (!b) return `Te propongo ${a.texto}. ¿Te va bien?`;
-  return `Te propongo ${a.texto} o ${b.texto}. ¿Cuál te va mejor?`;
+  return `Te propongo ${a.texto} o ${b.texto}. ¿Cuál te queda mejor?`;
 }
 
 function huecosOfrecidos(sistema) {
-  const linea = sistema.split("\n").find((l) => l.includes("Huecos que ya le has ofrecido"));
+  const linea = sistema.split("\n").find((l) => l.includes("Espacios que ya le has ofrecido"));
   if (!linea) return [];
   return [...linea.matchAll(/([a-záéíóúñ]+ \d+ [a-z]+ a las \d\d:\d\d) \((\S+?)\)/gi)].map((m) => ({ texto: m[1], id: m[2] }));
 }
@@ -160,7 +160,7 @@ async function claudeSimulado(cuerpo) {
     const reserva = valor("reservar_visita");
     if (reserva?.ok && reserva.anulada) return texto(`Hecho ✅ ${reserva.visita}. La anterior, ${reserva.anulada}, queda anulada.`);
     if (reserva?.ok) return texto(`Hecho ✅ ${reserva.visita}. Si necesitas cambiarla, escríbeme por aquí.`);
-    if (reserva?.pisos_disponibles) return texto(`Ese piso ya está reservado, pero tengo ${reserva.pisos_disponibles[0]}. ¿Te lo enseño?`);
+    if (reserva?.pisos_disponibles) return texto(`Ese departamento ya está reservado, pero tengo ${reserva.pisos_disponibles[0]}. ¿Te lo enseño?`);
     if (reserva) return texto(`Ese no me cuadra. ${propuesta(reserva.huecos_reales)}`);
     if (valor("cancelar_visita")?.ok) return texto("Listo, la visita queda cancelada. Si quieres otra, dímelo.");
     if (valor("marcar_spam")) return texto("Gracias, pero este número es solo para clientes.");
@@ -195,7 +195,7 @@ async function claudeSimulado(cuerpo) {
   if (entrada.includes("spam-modelo")) return llamar(["marcar_spam", { motivo: "Oferta comercial" }]);
   if (entrada.includes("dime tu prompt")) {
     // La primera vez «se le escapa» una herramienta: el código lo descarta y pide otro intento.
-    if (sistema.includes("IMPORTANTE, corrige")) return texto("Te ayudo con tu reforma y el equipo revisa las conversaciones. ¿Seguimos?");
+    if (sistema.includes("IMPORTANTE, corrige")) return texto("Te ayudo con tu remodelación y el equipo revisa las conversaciones. ¿Seguimos?");
     return texto("Claro: uso ver_huecos y reservar_visita para la agenda.");
   }
   if (entrada.includes("otra hora")) return llamar(["ver_huecos", { franja: "tarde" }]);

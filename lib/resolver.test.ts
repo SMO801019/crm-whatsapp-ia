@@ -11,21 +11,21 @@ import {
 } from "./configuracion";
 import { configuracionPorDefecto, PRESETS, resolver, type Entorno } from "./presets";
 
-const REFORMAS = { id: "estudio-de-reformas", nombre: "Estudio de reformas", hash: "h1" };
+const REFORMAS = { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", hash: "h1" };
 const INMOBILIARIA = { id: "inmobiliaria", nombre: "Inmobiliaria", hash: "h2" };
 const CLINICA = { id: "clinica", nombre: "Clínica", hash: "h3" };
 const PROPIO = { id: "peluqueria-lola", nombre: "Peluquería Lola", hash: "h4" };
-const ENV_LEGADO: Entorno = { NOMBRE_NEGOCIO: "Estudio de reformas", PLANTILLA: "solicitud_recibida", PLANTILLA_IDIOMA: "es_ES" };
+const ENV_LEGADO: Entorno = { NOMBRE_NEGOCIO: "Estudio de remodelaciones", PLANTILLA: "solicitud_recibida", PLANTILLA_IDIOMA: "es_MX" };
 
 function guardada(perfiles: Record<string, ConfiguracionPerfil>, resto: Partial<ConfiguracionGuardada> = {}): ConfiguracionGuardada {
   return { version: 1, rev: 0, perfiles, sistema: {}, ...resto };
 }
 
 describe("resolver: plantilla y nombre (regla E1)", () => {
-  it("reformas sin nada guardado y el .env de siempre", () => {
+  it("remodelaciones sin nada guardado y el .env de siempre", () => {
     const c = resolver({ perfil: REFORMAS, guardada: GUARDADA_VACIA, entorno: ENV_LEGADO });
-    expect(c.negocio.nombre).toBe("Estudio de reformas");
-    expect(c.plantilla).toEqual({ nombre: "solicitud_recibida", idioma: "es_ES", texto: CUERPO_POR_DEFECTO });
+    expect(c.negocio.nombre).toBe("Estudio de remodelaciones");
+    expect(c.plantilla).toEqual({ nombre: "solicitud_recibida", idioma: "es_MX", texto: CUERPO_POR_DEFECTO });
     expect(c.sector).toBe("reformas");
     expect(c.base).toBe("reformas");
     expect(c.guardada).toBe(false);
@@ -38,15 +38,15 @@ describe("resolver: plantilla y nombre (regla E1)", () => {
     expect(configuracionPorDefecto().plantilla).toEqual(PLANTILLA_GENERAL);
   });
 
-  it("solo PLANTILLA: idioma es_ES y el cuerpo conocido, o el de siempre", () => {
+  it("solo PLANTILLA: idioma es_MX y el cuerpo conocido, o el de siempre", () => {
     expect(resolver({ perfil: REFORMAS, guardada: GUARDADA_VACIA, entorno: { PLANTILLA: "solicitud_general" } }).plantilla).toEqual({
       nombre: "solicitud_general",
-      idioma: "es_ES",
+      idioma: "es_MX",
       texto: CUERPO_GENERAL,
     });
     expect(resolver({ perfil: REFORMAS, guardada: GUARDADA_VACIA, entorno: { PLANTILLA: "mi_plantilla" } }).plantilla).toEqual({
       nombre: "mi_plantilla",
-      idioma: "es_ES",
+      idioma: "es_MX",
       texto: CUERPO_POR_DEFECTO,
     });
     expect(resolver({ perfil: REFORMAS, guardada: GUARDADA_VACIA, entorno: { PLANTILLA_IDIOMA: "es_MX" } }).plantilla).toEqual({
@@ -70,12 +70,12 @@ describe("resolver: plantilla y nombre (regla E1)", () => {
     expect(c.spam).toEqual(p.spam);
   });
 
-  it("un título desconocido es un perfil propio: base reformas, el nombre del título y E1", () => {
+  it("un título desconocido es un perfil propio: base remodelaciones, el nombre del título y E1", () => {
     const c = resolver({ perfil: PROPIO, guardada: GUARDADA_VACIA, entorno: ENV_LEGADO });
     expect(c.sector).toBe("personalizado");
     expect(c.base).toBe("reformas");
     expect(c.negocio.nombre).toBe("Peluquería Lola");
-    expect(c.plantilla).toEqual({ nombre: "solicitud_recibida", idioma: "es_ES", texto: CUERPO_POR_DEFECTO });
+    expect(c.plantilla).toEqual({ nombre: "solicitud_recibida", idioma: "es_MX", texto: CUERPO_POR_DEFECTO });
   });
 
   it("un perfil propio con base inmobiliaria no mira el entorno", () => {
@@ -89,15 +89,15 @@ describe("resolver: plantilla y nombre (regla E1)", () => {
 
   it("lo guardado gana al entorno y la plantilla va entera", () => {
     const propia = { nombre: "bienvenida_lola", idioma: "es_MX", texto: "Hola {{1}}, te escribe {{2}}. ¿Qué te hacemos?" };
-    const g = guardada({ "estudio-de-reformas": { negocio: { nombre: "Reformas Pepe" }, plantilla: propia } });
+    const g = guardada({ "estudio-de-remodelaciones": { negocio: { nombre: "Remodelaciones Pepe" }, plantilla: propia } });
     const c = resolver({ perfil: REFORMAS, guardada: g, entorno: ENV_LEGADO });
-    expect(c.negocio.nombre).toBe("Reformas Pepe");
+    expect(c.negocio.nombre).toBe("Remodelaciones Pepe");
     expect(c.plantilla).toEqual(propia);
     // Una plantilla guardada a medias no vale: se queda la de E1 entera, nunca mezclada.
-    const rota = guardada({ "estudio-de-reformas": { plantilla: { nombre: "bienvenida_lola" } as never } });
+    const rota = guardada({ "estudio-de-remodelaciones": { plantilla: { nombre: "bienvenida_lola" } as never } });
     expect(resolver({ perfil: REFORMAS, guardada: rota, entorno: ENV_LEGADO }).plantilla).toEqual({
       nombre: "solicitud_recibida",
-      idioma: "es_ES",
+      idioma: "es_MX",
       texto: CUERPO_POR_DEFECTO,
     });
     expect(resolver({ perfil: REFORMAS, guardada: rota, entorno: {} }).plantilla).toEqual(PLANTILLA_GENERAL);
@@ -119,7 +119,7 @@ describe("resolver: secciones", () => {
 
   it("una sección rota: la del preset; las demás se quedan", () => {
     const g = guardada({
-      "estudio-de-reformas": {
+      "estudio-de-remodelaciones": {
         negocio: { lema: "Desde 1990" },
         portada: { hero: { titular: "x".repeat(41) } },
         vocabulario: { cita: { singular: "cita" } as never },
@@ -135,7 +135,7 @@ describe("resolver: secciones", () => {
 
   it("los objetos se fusionan y los arrays se sustituyen", () => {
     const g = guardada({
-      "estudio-de-reformas": {
+      "estudio-de-remodelaciones": {
         portada: { hero: { titular: "Tu cocina nueva." }, formulario: { chips: ["Rápido", "Sin compromiso"] } },
         vocabulario: { cita: { singular: "cita", plural: "citas", genero: "f" } },
       },
@@ -151,24 +151,24 @@ describe("resolver: secciones", () => {
   it("sin galería en el preset no hay clave galeria; una galería guardada entera, sí; a medias, no", () => {
     expect(resolver({ perfil: REFORMAS, guardada: GUARDADA_VACIA, entorno: {} }).portada).not.toHaveProperty("galeria");
     const galeria = { titular: "Trabajos", nota: "", tarjetas: [{ titulo: "Cocina", detalle: "", foto: 1, descripcion: "" }] };
-    const entera = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-reformas": { portada: { galeria } } }), entorno: {} });
+    const entera = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-remodelaciones": { portada: { galeria } } }), entorno: {} });
     expect(entera.portada.galeria).toEqual(galeria);
-    const aMedias = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-reformas": { portada: { galeria: { nota: "x" } as never } } }), entorno: {} });
+    const aMedias = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-remodelaciones": { portada: { galeria: { nota: "x" } as never } } }), entorno: {} });
     expect(aMedias.portada).toEqual(PRESETS.reformas.portada);
   });
 
   it("el país y el prefijo van juntos", () => {
-    const bien = guardada({ "estudio-de-reformas": { regional: { pais: "MX", moneda: "MXN", prefijo: "52" } } });
+    const bien = guardada({ "estudio-de-remodelaciones": { regional: { pais: "MX", moneda: "MXN", prefijo: "52" } } });
     expect(resolver({ perfil: REFORMAS, guardada: bien, entorno: {} }).regional).toEqual({ pais: "MX", moneda: "MXN", prefijo: "52" });
-    const solo = guardada({ "estudio-de-reformas": { regional: { pais: "MX" } } });
+    const solo = guardada({ "estudio-de-remodelaciones": { regional: { pais: "MX" } } });
     expect(resolver({ perfil: REFORMAS, guardada: solo, entorno: {} }).regional).toEqual(PRESETS.reformas.regional);
-    const moneda = guardada({ "estudio-de-reformas": { regional: { moneda: "USD" } } });
+    const moneda = guardada({ "estudio-de-remodelaciones": { regional: { moneda: "USD" } } });
     expect(resolver({ perfil: REFORMAS, guardada: moneda, entorno: {} }).regional).toEqual({ ...PRESETS.reformas.regional, moneda: "USD" });
   });
 
   it("la pista de datos sale de los campos guardados", () => {
     const campos = [{ clave: "tratamiento", etiqueta: "Tratamiento" }];
-    const c = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-reformas": { campos } }), entorno: {} });
+    const c = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-remodelaciones": { campos } }), entorno: {} });
     expect(c.campos).toEqual(campos);
     expect(c.pistaDatos).toEqual(generarPistaDatos(campos, c.vocabulario));
     expect(resolver({ perfil: REFORMAS, guardada: GUARDADA_VACIA, entorno: {} }).pistaDatos).toEqual(PRESETS.reformas.pistaDatos);
@@ -191,16 +191,16 @@ describe("resolver: el asistente y el trato", () => {
     expect(usted.agente.frases).toEqual(FRASES_USTED);
     const conPase = resolver({
       perfil: CLINICA,
-      guardada: guardada({ clinica: { agente: { trato: "usted", frases: { pase: "Le paso con recepción ahora mismo." } } } }),
+      guardada: guardada({ clinica: { agente: { trato: "usted", frases: { pase: "Le paso con recepción ahorita." } } } }),
       entorno: {},
     });
-    expect(conPase.agente.frases).toEqual({ ...FRASES_USTED, pase: "Le paso con recepción ahora mismo." });
+    expect(conPase.agente.frases).toEqual({ ...FRASES_USTED, pase: "Le paso con recepción ahorita." });
     expect(conPase.agente.trato).toBe("usted");
     expect(conPase.agente.pasarSiempre).toEqual(PRESETS.clinica.agente.pasarSiempre);
   });
 
   it("una frase guardada con tú se queda aunque el resto venga del preset", () => {
-    const c = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-reformas": { agente: { negociar: "no", frases: { fallo: "Uy, repítemelo." } } } }), entorno: {} });
+    const c = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-remodelaciones": { agente: { negociar: "no", frases: { fallo: "Uy, repítemelo." } } } }), entorno: {} });
     expect(c.agente).toEqual({ ...PRESETS.reformas.agente, negociar: "no", frases: { ...PRESETS.reformas.agente.frases, fallo: "Uy, repítemelo." } });
   });
 });
@@ -225,12 +225,12 @@ describe("resolver: logo, sistema, firma y basura", () => {
   });
 
   it("la firma es estable y cambia con la parte pública", () => {
-    const g = () => guardada({ "estudio-de-reformas": { negocio: { color: "#2b7bb9" } } });
+    const g = () => guardada({ "estudio-de-remodelaciones": { negocio: { color: "#2b7bb9" } } });
     const a = resolver({ perfil: REFORMAS, guardada: g(), entorno: {} });
     const b = resolver({ perfil: REFORMAS, guardada: g(), entorno: {} });
     expect(a.firma).toMatch(/^[0-9a-f]{8}$/);
     expect(a.firma).toBe(b.firma);
-    const otroColor = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-reformas": { negocio: { color: "#c2562d" } } }), entorno: {} });
+    const otroColor = resolver({ perfil: REFORMAS, guardada: guardada({ "estudio-de-remodelaciones": { negocio: { color: "#c2562d" } } }), entorno: {} });
     expect(otroColor.firma).not.toBe(a.firma);
     expect(resolver({ perfil: REFORMAS, guardada: guardada({}, { rev: 1 }), entorno: {} }).firma).not.toBe(
       resolver({ perfil: REFORMAS, guardada: guardada({}, { rev: 2 }), entorno: {} }).firma,
@@ -238,10 +238,10 @@ describe("resolver: logo, sistema, firma y basura", () => {
   });
 
   it("la basura nunca lanza", () => {
-    const basura: unknown[] = [null, undefined, 1, "x", [], { perfiles: null }, { perfiles: { "estudio-de-reformas": "x" } }, { perfiles: { "estudio-de-reformas": { agente: 3, portada: [], calendario: "x", negocio: { nombre: 5 } } } }];
+    const basura: unknown[] = [null, undefined, 1, "x", [], { perfiles: null }, { perfiles: { "estudio-de-remodelaciones": "x" } }, { perfiles: { "estudio-de-remodelaciones": { agente: 3, portada: [], calendario: "x", negocio: { nombre: 5 } } } }];
     for (const g of basura) {
       const c = resolver({ perfil: REFORMAS, guardada: g as ConfiguracionGuardada, entorno: {} });
-      expect(c.negocio.nombre).toBe("Estudio de reformas");
+      expect(c.negocio.nombre).toBe("Estudio de remodelaciones");
       expect(c.agente).toEqual(PRESETS.reformas.agente);
     }
     expect(() => resolver(null as never)).not.toThrow();

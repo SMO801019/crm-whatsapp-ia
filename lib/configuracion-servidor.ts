@@ -604,7 +604,7 @@ async function aplicarEjemplos(activa: ConfiguracionResuelta, ejemplos: "sustitu
     return null;
   } catch (error) {
     logError("al cambiar los clientes de ejemplo", error);
-    return `Ahora el CRM es de ${etiquetaDe(activa)}, pero no se han podido cambiar los clientes de ejemplo: pulsa «Cargar» al pie de Ajustes.`;
+    return `Ahora el CRM es de ${etiquetaDe(activa)}, pero no se han podido cambiar los clientes de ejemplo: presiona «Cargar» al pie de Ajustes.`;
   }
 }
 

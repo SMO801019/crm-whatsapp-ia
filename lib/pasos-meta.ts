@@ -21,7 +21,7 @@ export const PASOS_META: readonly PasoMetaTexto[] = [
   },
   { titulo: "Copia la clave secreta.", texto: "En tu app: Configuración de la app → Básica → Clave secreta de la app. Pégala en «Clave secreta de la app»." },
   {
-    titulo: "Añade tu móvil a la lista de prueba.",
+    titulo: "Añade tu celular a la lista de prueba.",
     texto: "En tu app: WhatsApp → Configuración de la API, añádelo a los destinatarios del número de prueba (hasta 5).",
   },
   // Meta no entrega los mensajes a una app en modo desarrollo aunque todo lo demás esté en verde.

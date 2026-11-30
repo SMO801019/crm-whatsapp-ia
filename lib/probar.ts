@@ -63,7 +63,7 @@ function validar(p: PeticionPrueba): void {
   const datos = prueba.datos;
   if (!esObjeto(datos) || Object.keys(datos).length > 20 || Object.values(datos).some((v) => typeof v !== "string")) throw revisa("como mucho 20 datos");
   const huecos = prueba.huecosOfrecidos;
-  if (!Array.isArray(huecos) || huecos.length > 6 || !huecos.every(esHueco)) throw revisa("como mucho 6 huecos ofrecidos");
+  if (!Array.isArray(huecos) || huecos.length > 6 || !huecos.every(esHueco)) throw revisa("como mucho 6 espacios ofrecidos");
   if (prueba.visita !== undefined && !esHueco(prueba.visita)) throw revisa("la cita no es válida");
   const silencio = prueba.silenciadoEn;
   if (silencio !== undefined && !(typeof silencio === "number" && Number.isInteger(silencio) && silencio > 0)) {

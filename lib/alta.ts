@@ -101,7 +101,7 @@ export async function darDeAlta(p: PeticionAlta): Promise<ResultadoAlta> {
   const nombre = parametroSeguro(texto(p.nombre), LARGO_FICHA.nombre);
   if (!nombre) return { ok: false, status: 400, error: manual ? "Escribe su nombre" : "Escribe tu nombre", campo: "nombre" };
   const telefono = normalizarTelefono(texto(p.telefono), prefijo);
-  if (!telefono) return { ok: false, status: 400, error: manual ? "Revisa el móvil" : "Revisa el teléfono", campo: "telefono" };
+  if (!telefono) return { ok: false, status: 400, error: manual ? "Revisa el celular" : "Revisa el teléfono", campo: "telefono" };
   if (!manual && p.permiso !== true) {
     return { ok: false, status: 400, error: "Falta aceptar que te contactemos por WhatsApp", campo: "consentimiento" };
   }
@@ -119,7 +119,7 @@ export async function darDeAlta(p: PeticionAlta): Promise<ResultadoAlta> {
   const enmascarado = enmascararTelefono(telefono, prefijo);
   if (manual) {
     const existente = await leerLead(leadId).catch(() => undefined);
-    if (existente) return { ok: false, status: 409, error: `Ya tienes a ${existente.nombre} con ese móvil`, leadId };
+    if (existente) return { ok: false, status: 409, error: `Ya tienes a ${existente.nombre} con ese celular`, leadId };
   }
 
   const base = { telefono, perfilId: perfil.id, perfilNombre: config.negocio.nombre, nombre, email, zona, origen: p.origen, datos };

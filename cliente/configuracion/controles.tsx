@@ -47,7 +47,7 @@ export const ESTILOS_TOQUE = {
   campo: `${ESTILOS.campo} max-lg:min-h-11`,
 } as const;
 
-const NUMERO = new Intl.NumberFormat("es-ES", { useGrouping: "always" });
+const NUMERO = new Intl.NumberFormat("es-MX", { useGrouping: "always" });
 
 /** Cifras con el punto de los miles también en las de cuatro cifras: «4.000», «1.024». */
 export function cifra(n: number): string {

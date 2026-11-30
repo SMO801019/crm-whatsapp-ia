@@ -302,7 +302,7 @@ function opcionesPorDefecto(): OpcionesSemilla {
     process.env.PLANTILLA || process.env.PLANTILLA_IDIOMA
       ? (CUERPOS_CONOCIDOS[process.env.PLANTILLA || "solicitud_recibida"] ?? CUERPO_POR_DEFECTO)
       : OPCIONES_POR_DEFECTO.plantilla;
-  return { ...OPCIONES_POR_DEFECTO, negocio: process.env.NOMBRE_NEGOCIO || "Estudio de reformas", plantilla };
+  return { ...OPCIONES_POR_DEFECTO, negocio: process.env.NOMBRE_NEGOCIO || "Estudio de remodelaciones", plantilla };
 }
 
 async function preparar(): Promise<Conexion> {

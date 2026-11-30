@@ -77,7 +77,7 @@ describe("aplicarPrueba", () => {
 });
 
 describe("accionesDe", () => {
-  it("chips de reformas", () => {
+  it("chips de remodelaciones", () => {
     const r = resultado({
       mutaciones: [
         { t: "huecos", leadId: LEAD, huecos: [H1, H2] },

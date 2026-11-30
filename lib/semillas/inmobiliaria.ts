@@ -34,11 +34,11 @@ const P102 = "P-102 · Carrer de Verdi (Gràcia)";
 const P103 = "P-103 · Carrer de Sants (Sants)";
 const P097 = "P-097 · Carrer del Parlament (Sant Antoni)";
 
-const OFERTA = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál te va mejor?";
-const OFERTA_OS = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál os va mejor?";
+const OFERTA = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál te queda mejor?";
+const OFERTA_OS = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál les queda mejor?";
 const confirma = (calle: string) => `Hecho, visita reservada para el {hueco} en ${calle}. Si prefieres hablar con una persona, dímelo por aquí.`;
 const HIPOTECA = "¿Tienes la hipoteca aprobada, la estás mirando o compras sin hipoteca?";
-const HIPOTECA_OS = "¿Tenéis la hipoteca aprobada, la estáis mirando o compráis sin hipoteca?";
+const HIPOTECA_OS = "¿Tienen la hipoteca aprobada, la están mirando o compran sin hipoteca?";
 const LLAMAR_SIN_RESPUESTA = "Llamar: no contesta al WhatsApp";
 
 /** Un nuevo del formulario que nunca contestó: el dueño le llamó al día siguiente, sin suerte. */
@@ -64,11 +64,11 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
       a("Perfecto. " + OFERTA),
       c("El primero"),
       a(confirma("Carrer de Sants (Sants)")),
-      c("Nos ha encantado el piso. ¿Cómo hacemos para reservarlo?", { en: visita(0, "19:10") }),
+      c("Nos ha encantado el departamento. ¿Cómo hacemos para reservarlo?", { en: visita(0, "19:10") }),
       tu("¡Qué bien, Marta! Mañana te llamo y te explico cómo van las arras."),
       c("Perfecto, mañana estamos pendientes"),
-      c("Ya hemos hecho la transferencia de la señal 😊", { en: visita(3, "11:20") }),
-      tu("Recibida, Marta. ¡Enhorabuena por el piso!"),
+      c("Ya hemos hecho la transferencia del anticipo 😊", { en: visita(3, "11:20") }),
+      tu("Recibida, Marta. ¡Felicidades por el departamento!"),
     ],
     acciones: [
       { antes: 9, tipo: "persona" },
@@ -83,7 +83,7 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     visita: { desde: "creacion", od: 3, hora: 0 }, cierre: { accion: "si", importe: 10_560 },
     mensajes: [
       PLANTILLA,
-      c("Buenas, vi el piso de Carrer del Parlament en el portal. ¿Sigue disponible?"),
+      c("Buenas, vi el departamento de Carrer del Parlament en el portal. ¿Sigue disponible?"),
       a("¡Hola, {nombre}! Sí, sigue disponible. ¿Lo buscas para vivir o como inversión?"),
       c("Como inversión, para alquilarlo"),
       a("Entendido. ¿Comprarías con hipoteca o sin hipoteca?"),
@@ -94,7 +94,7 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
       c("Me interesa. ¿El propietario tiene la cédula y el certificado energético?", { en: visita(0, "13:40") }),
       tu("Sí, Jordi, lo tiene todo. Te lo mando por email esta tarde."),
       c("Hacemos oferta al precio de salida. Adelante", { en: visita(2, "10:15") }),
-      tu("¡Genial! Se lo traslado ahora mismo al propietario y te llamo."),
+      tu("¡Genial! Se lo traslado ahorita al propietario y te llamo."),
     ],
     acciones: [
       { antes: 9, tipo: "persona" },
@@ -137,16 +137,16 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     mensajes: [
       PLANTILLA,
       c("Hola, el de Calle Mallorca. ¿El balcón da a la calle?"),
-      a("¡Hola, {nombre}! Sí, tiene balcón a la calle, ascensor y está reformado. ¿Lo buscas para vivir o como inversión?"),
+      a("¡Hola, {nombre}! Sí, tiene balcón a la calle, ascensor y está remodelado. ¿Lo buscas para vivir o como inversión?"),
       c("Para vivir"),
       a(HIPOTECA),
       c("Aprobada"),
       a("Genial. " + OFERTA),
       c("El primero"),
       a(confirma("Calle Mallorca (Eixample)")),
-      c("El piso está muy bien, pero 465.000 se nos va", { en: visita(0, "18:45") }),
+      c("El departamento está muy bien, pero 465.000 se nos va", { en: visita(0, "18:45") }),
       tu("Lo entiendo, Daniel. El propietario de momento no baja; si cambia algo, te escribo."),
-      c("Vale, gracias. Seguimos mirando", { en: visita(1, "10:05") }),
+      c("Va, gracias. Seguimos mirando", { en: visita(1, "10:05") }),
     ],
     acciones: [
       { antes: 9, tipo: "persona" },
@@ -186,7 +186,7 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     visita: { od: -2, hora: 0 },
     mensajes: [
       PLANTILLA,
-      c("Buongiorno! Perdón: buenos días. Me interesa el piso de Calle Mallorca"),
+      c("Buongiorno! Perdón: buenos días. Me interesa el departamento de Calle Mallorca"),
       a("¡Buenos días, {nombre}! Sin problema 🙂 ¿Lo buscas para vivir o como inversión?"),
       c("Para vivir, me mudo a Barcelona por trabajo"),
       a("¡Bienvenida! " + HIPOTECA),
@@ -218,7 +218,7 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
       c("El segundo"),
       a(confirma("Carrer de Verdi (Gràcia)")),
       c("Gracias por enseñárnoslo. Nos ha gustado mucho la terraza", { en: visita(0, "14:10") }),
-      tu("¡Me alegro, Pau! Si queréis verlo otra vez con calma, me decís."),
+      tu("¡Me alegro, Pau! Si quieren verlo otra vez con calma, me dicen."),
       c("Lo hablamos este fin de semana y te contamos"),
     ],
     acciones: [
@@ -237,11 +237,11 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     mensajes: [
       PLANTILLA,
       c("Hola, me interesa el de Calle Mallorca"),
-      a("¡Hola, {nombre}! Está en 465.000 €, reformado y con ascensor. ¿Lo buscas para vivir o como inversión?"),
+      a("¡Hola, {nombre}! Está en 465.000 €, remodelado y con ascensor. ¿Lo buscas para vivir o como inversión?"),
       c("Para vivir. ¿Aceptaríais 440.000?"),
       a("El precio lo lleva directamente un compañero: te paso con él, que te escribe en cuanto pueda.", { pase: true }),
       tu("Hola, Ricardo, te escribo de la inmobiliaria. Le traslado tu oferta al propietario y te cuento lo que diga."),
-      c("Vale, quedo a la espera"),
+      c("Va, quedo a la espera"),
       tu("Ricardo, el propietario no baja de 460.000 €. ¿Te encaja?", { en: creacion(1, "09:40") }),
       c("Se nos va de presupuesto, lo dejamos. Gracias", { en: creacion(1, "13:05") }),
       tu("Entendido, Ricardo. Si cambia algo, te lo digo por aquí."),
@@ -253,7 +253,7 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     canal: "whatsapp", estado: "persona", tipo: "P-102", variante: 4, nombre: "Montse", od: -3, hora: "11:10",
     datos: { piso: P102 }, motivo: "Pide hablar con una persona",
     mensajes: [
-      c("Hola, quería información del piso de Gràcia"),
+      c("Hola, quería información del departamento de Gràcia"),
       a("¡Hola! {presentacion}Es el ático de Carrer de Verdi, con terraza de 15 m². ¿Lo buscas para vivir o como inversión?"),
       c("Prefiero hablar con una persona, la verdad"),
       a("Claro, sin problema. Te paso con un compañero, que te escribe en cuanto pueda.", { pase: true }),
@@ -270,7 +270,7 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     cierre: { accion: "no", motivo: "No contesta" },
     mensajes: [
       PLANTILLA,
-      c("Hola, busco un piso de tres habitaciones para vivir"),
+      c("Hola, busco un departamento de tres habitaciones para vivir"),
       a("¡Hola, {nombre}! Tenemos el de Calle Mallorca: 85 m², tres habitaciones y ascensor. " + HIPOTECA),
       c("La estoy mirando. ¿Me conviene más fija o variable? ¿Y cuánto me darían con mi sueldo?"),
       a("Eso prefiero que lo veas con un compañero del equipo: te paso con él, que te escribe en cuanto pueda.", { pase: true }),
@@ -290,8 +290,8 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
       a("¡Buenas! {presentacion}Ese dato no lo tengo. Si quieres, te paso con una persona del equipo y te lo confirma."),
       c("Sí, porfa"),
       a("Perfecto: te paso con un compañero, que te escribe en cuanto pueda.", { pase: true }),
-      tu("Hola, Carlos. El piso no tiene parking, pero en la misma manzana alquilan plazas. ¿Te interesa verlo igualmente?"),
-      c("Vale, me lo pienso"),
+      tu("Hola, Carlos. El departamento no tiene parking, pero en la misma manzana alquilan plazas. ¿Te interesa verlo igualmente?"),
+      c("Va, me lo pienso"),
     ],
   },
   // Elena Sánchez: molesta porque nadie le contestó por otro piso.
@@ -300,9 +300,9 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     datos: { piso: P102 }, motivo: "Está molesta",
     mensajes: [
       PLANTILLA,
-      c("Os escribí la semana pasada por otro piso y nadie me contestó. Muy mal"),
+      c("Les escribí la semana pasada por otro departamento y nadie me contestó. Muy mal"),
       a("Perdona, {nombre}, siento la espera. Te paso con un compañero del equipo, que te escribe en cuanto pueda.", { pase: true }),
-      tu("Hola, Elena. Disculpa de verdad, se nos pasó tu mensaje. ¿Qué piso era y te lo cuento ahora?"),
+      tu("Hola, Elena. Disculpa de verdad, se nos pasó tu mensaje. ¿Qué departamento era y te lo cuento ahora?"),
       c("El de Gràcia, el ático. ¿Sigue disponible?"),
     ],
   },
@@ -314,9 +314,9 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     canal: "whatsapp", estado: "conversacion", tipo: "alquiler", variante: 1, nombre: "Toni", dia: -18, hora: "19:30",
     datos: {},
     mensajes: [
-      c("Hola, ¿tenéis pisos de alquiler?"),
-      a("¡Hola! {presentacion}Ahora mismo solo tenemos pisos en venta. ¿Qué tipo de piso buscas?"),
-      c("Solo alquiler. No me escribáis más, gracias", { baja: true }),
+      c("Hola, ¿tienen departamentos de alquiler?"),
+      a("¡Hola! {presentacion}Ahorita solo tenemos departamentos en venta. ¿Qué tipo de departamento buscas?"),
+      c("Solo alquiler. No me escriban más, gracias", { baja: true }),
       a("{baja}"),
     ],
   },
@@ -349,10 +349,10 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     datos: { uso: "Para invertir", financiacion: "Sin hipoteca" }, etiquetas: ["inversión"],
     mensajes: [
       PLANTILLA,
-      c("Buenos días. Busco un piso para invertir y alquilarlo"),
+      c("Buenos días. Busco un departamento para invertir y alquilarlo"),
       a("¡Buenos días, {nombre}! Tenemos el de Calle Mallorca y el ático de Carrer de Verdi. ¿Comprarías con hipoteca o sin hipoteca?"),
       c("Sin hipoteca. ¿Qué rentabilidad sacaría con el de Verdi?"),
-      a("Eso no te lo puedo calcular yo; en la visita lo ves con el equipo. Te propongo el {libre1} o el {libre2}. ¿Cuál te va mejor?"),
+      a("Eso no te lo puedo calcular yo; en la visita lo ves con el equipo. Te propongo el {libre1} o el {libre2}. ¿Cuál te queda mejor?"),
     ],
   },
   // Iker: pregunta por las mascotas, un dato que no está en la tabla.
@@ -360,8 +360,8 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     canal: "whatsapp", estado: "conversacion", tipo: "P-101", variante: 6, nombre: "Iker", dia: -16, hora: "13:40",
     datos: { piso: P101, uso: "Para vivir" },
     mensajes: [
-      c("¡Hola! Info del piso de Mallorca porfa"),
-      a("¡Hola! {presentacion}Es un piso reformado de 85 m², tres habitaciones, ascensor y balcón, por 465.000 €. ¿Lo buscas para vivir o como inversión?"),
+      c("¡Hola! Info del departamento de Mallorca porfa"),
+      a("¡Hola! {presentacion}Es un departamento remodelado de 85 m², tres habitaciones, ascensor y balcón, por 465.000 €. ¿Lo buscas para vivir o como inversión?"),
       c("Para vivir. ¿Aceptan mascotas en la comunidad?"),
       a("Ese dato no lo tengo. Si quieres, te paso con una persona del equipo y te lo confirma."),
     ],
@@ -372,8 +372,8 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     datos: { uso: "Para vivir", financiacion: "Mirando hipoteca" },
     mensajes: [
       PLANTILLA,
-      c("Hola, quería ver pisos de tres habitaciones para vivir"),
-      a("¡Hola, {nombre}! Tenemos el de Calle Mallorca: 85 m², tres habitaciones, reformado. " + HIPOTECA),
+      c("Hola, quería ver departamentos de tres habitaciones para vivir"),
+      a("¡Hola, {nombre}! Tenemos el de Calle Mallorca: 85 m², tres habitaciones, remodelado. " + HIPOTECA),
       c("La estoy mirando, aún no sé cuánto me dan"),
       a("Sin problema. Cuando lo sepas, me escribes por aquí y te propongo un par de días para verlo."),
     ],
@@ -395,8 +395,8 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     datos: {},
     mensajes: [
       PLANTILLA,
-      c("Hello, perdona mi español. Busco piso para comprar"),
-      a("¡Hola, {nombre}! Sin problema 🙂 ¿Qué tipo de piso buscas: cuántas habitaciones o en qué zona?"),
+      c("Hello, perdona mi español. Busco departamento para comprar"),
+      a("¡Hola, {nombre}! Sin problema 🙂 ¿Qué tipo de departamento buscas: cuántas habitaciones o en qué zona?"),
       c("Dos habitaciones, Gràcia o Eixample"),
       a("Tenemos el ático de Carrer de Verdi, en Gràcia: dos habitaciones y terraza de 15 m². ¿Lo buscas para vivir o como inversión?"),
     ],
@@ -411,7 +411,7 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
       c("Para vivir"),
       a(HIPOTECA),
       c("Aprobada"),
-      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te va mejor?"),
+      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál te queda mejor?"),
     ],
   },
   // Oriol Puig (ayer): contesta por la noche y vuelve hoy por la mañana.
@@ -421,11 +421,11 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     mensajes: [
       PLANTILLA,
       c("Hola, me interesa el de Calle Mallorca", { en: dia(-1, "19:58") }),
-      a("¡Hola, {nombre}! Está en 465.000 €, reformado y con ascensor. ¿Lo buscas para vivir o como inversión?"),
+      a("¡Hola, {nombre}! Está en 465.000 €, remodelado y con ascensor. ¿Lo buscas para vivir o como inversión?"),
       c("Para vivir con mi familia"),
       a(HIPOTECA_OS),
       c("Aprobada. Y nos querríamos mudar en primavera", { en: dia(0, "08:40") }),
-      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál os va mejor?"),
+      a("Perfecto. Te propongo el {libre1} o el {libre2}. ¿Cuál les queda mejor?"),
     ],
   },
 
@@ -556,8 +556,8 @@ export const CONVERSACIONES_INMOBILIARIA: ConversacionSemilla[] = [
     canal: "whatsapp", estado: "spam", tipo: "spam", variante: 2, nombre: "Fotografía Inmobiliaria BCN", dia: -9, hora: "10:30",
     datos: {}, motivo: "Proveedor ofreciendo sus servicios",
     mensajes: [
-      c("Hola, hacemos reportajes de fotos y tours virtuales para inmobiliarias. ¿Os paso nuestras tarifas?"),
-      a("¡Hola! {presentacion}Gracias por escribirnos, pero ahora mismo no nos interesa. ¡Que vaya bien!"),
+      c("Hola, hacemos reportajes de fotos y tours virtuales para inmobiliarias. ¿Les paso nuestras tarifas?"),
+      a("¡Hola! {presentacion}Gracias por escribirnos, pero ahorita no nos interesa. ¡Que vaya bien!"),
     ],
   },
 ];
@@ -578,7 +578,7 @@ export const DATOS_INMOBILIARIA: DatosSemilla = {
   cuotas: { nuevo: 5, conversacion: 10, visita: 6, persona: 12, spam: 2 },
   tareas: [],
   notas: [],
-  fuentes: { campana: "Inmobiliaria Barcelona", anuncio: "¿Buscas piso en Barcelona? Pide una visita" },
+  fuentes: { campana: "Inmobiliaria Barcelona", anuncio: "¿Buscas departamento en Barcelona? Pide una visita" },
 };
 
 /** El generador de la inmobiliaria: los datos de arriba con el motor genérico. */

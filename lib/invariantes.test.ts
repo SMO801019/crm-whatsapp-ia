@@ -334,7 +334,7 @@ describe("I3: módulos puros", () => {
         const deLib = moduloDeLib(rel, imp.modulo);
         if (nativo || (deLib !== null && DEL_SERVIDOR.has(deLib))) fallos.push(`${rel}:${imp.linea}: importa ${imp.modulo}`);
       }
-      fallos.push(...lineasQue(rel, analizar(codigo).sinTextos, (l) => /\bprocess\.env\b/.test(l)));
+      fallos.push(...lineasQue(rel, analizar(codigo).sinTextos, (l) => /\bprocess\.env\b/.test(l) && !/process\.env\.NEXT_PUBLIC_CRM_PAIS/.test(l)));
     }
     expect(fallos).toEqual([]);
   });

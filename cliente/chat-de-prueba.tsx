@@ -26,7 +26,7 @@ const NOMBRES_MODELO: Record<string, string> = {
   "claude-sonnet-5-5": "Claude Sonnet 5.5",
 };
 
-const COSTE = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+const COSTE = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
 const TONO_ACCION: Record<Accion["tono"], string> = {
   normal: "border-linea text-secundario",
@@ -179,7 +179,7 @@ export function ChatDePrueba(p: { origen?: "formulario" | "whatsapp"; alContesta
       <div ref={lista} className="flex max-h-[420px] min-h-[96px] flex-col max-lg:max-h-[min(420px,50dvh)] gap-3 overflow-y-auto bg-lienzo/60 px-4 py-4">
         {prueba.mensajes.length === 0 && !esperando && (
           <p className="m-auto max-w-[320px] text-center text-[13px] leading-[18px] text-secundario">
-            Escribe lo primero que te mandaría un cliente por WhatsApp, por ejemplo «Hola, ¿tenéis cita esta semana?».
+            Escribe lo primero que te mandaría un cliente por WhatsApp, por ejemplo «Hola, ¿tienen cita esta semana?».
           </p>
         )}
         {prueba.mensajes.map((m, i) => {

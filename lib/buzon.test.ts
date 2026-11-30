@@ -101,7 +101,7 @@ describe("un mensaje nuevo mientras se contesta", () => {
   });
 });
 
-describe("una persona coge la conversación", () => {
+describe("una persona toma la conversación", () => {
   it("cancela lo que aún no se ha enviado y vuelve a pasar esos mensajes", async () => {
     await buzon.recibir(mensaje("w1"), procesar);
     await vi.advanceTimersByTimeAsync(1_600);

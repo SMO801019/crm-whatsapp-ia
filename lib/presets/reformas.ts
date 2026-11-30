@@ -7,11 +7,11 @@ import { CAMPOS_REFORMAS, VOCABULARIO_REFORMAS } from "../vocabulario";
 
 export const PRESET_REFORMAS: Preset = {
   id: "reformas",
-  etiqueta: "Reformas",
+  etiqueta: "Remodelaciones",
   descripcion: "Visitas para presupuestar obras",
-  perfilId: "estudio-de-reformas",
+  perfilId: "estudio-de-remodelaciones",
   archivo: "perfiles/reformas.md",
-  negocio: { nombre: "Estudio de reformas", lema: "Reformas integrales · Barcelona centro", color: null },
+  negocio: { nombre: "Estudio de remodelaciones", lema: "Remodelaciones integrales · Barcelona centro", color: null },
   plantilla: PLANTILLA_GENERAL,
   calendario: REGLAS_POR_DEFECTO,
   regional: REGIONAL_POR_DEFECTO,
@@ -21,8 +21,8 @@ export const PRESET_REFORMAS: Preset = {
   pistaDatos: PISTA_DATOS_REFORMAS,
   spam: { dominiosNormales: [], ganchosQuitados: [] },
   portada: {
-    descripcion: "Reformas integrales en Barcelona. Pide presupuesto y te escribimos por WhatsApp en segundos para reservar la visita.",
-    hero: { antetitulo: "Reformas · Barcelona", titular: "Pide presupuesto.", subtitulo: "Te escribimos por WhatsApp en segundos.", foto: "/fotos/formulario.webp" },
+    descripcion: "Remodelaciones integrales en Barcelona. Pide presupuesto y te escribimos por WhatsApp en segundos para reservar la visita.",
+    hero: { antetitulo: "Remodelación · Barcelona", titular: "Pide presupuesto.", subtitulo: "Te escribimos por WhatsApp en segundos.", foto: "/fotos/formulario.webp" },
     formulario: {
       chips: ["Respuesta en segundos", "Visita sin compromiso"],
       zona: "Zona o barrio",
@@ -30,15 +30,15 @@ export const PRESET_REFORMAS: Preset = {
       urlPrivacidad: null,
       marcado: false,
       boton: "Enviar solicitud",
-      enviado: ["Hecho", "Busca el mensaje de {negocio} en tu móvil"],
+      enviado: ["Hecho", "Busca el mensaje de {negocio} en tu celular"],
     },
     proceso: {
       titular: "Cómo funciona",
       foto: "/fotos/panel.webp",
-      boton: "Rellenar el formulario",
+      boton: "Llenar el formulario",
       pasos: [
         { titulo: "Envías la solicitud", detalle: "Con tu nombre y tu WhatsApp es suficiente." },
-        { titulo: "Te escribimos en segundos", detalle: "Por WhatsApp te preguntamos qué quieres reformar, los metros y cuándo te gustaría empezar." },
+        { titulo: "Te escribimos en segundos", detalle: "Por WhatsApp te preguntamos qué quieres remodelar, los metros y cuándo te gustaría empezar." },
         { titulo: "Reservas la visita", detalle: "Eliges {opciones}, sin salir de la conversación." },
         { titulo: "Vemos el espacio contigo", detalle: "La visita es sin compromiso. Antes no damos precios: dependen de lo que veamos." },
         { titulo: "Recibes el presupuesto", detalle: "Si te encaja, fijamos las fechas y empezamos." },
@@ -51,17 +51,17 @@ export const PRESET_REFORMAS: Preset = {
       ],
     },
     whatsapp: {
-      descripcion: "Reformas integrales en Barcelona. Escríbenos por WhatsApp y te contestamos en segundos para reservar la visita.",
+      descripcion: "Remodelaciones integrales en Barcelona. Escríbenos por WhatsApp y te contestamos en segundos para reservar la visita.",
       subtitulo: "Escríbenos por WhatsApp y te contestamos en segundos.",
       boton: "Escribir por WhatsApp",
       pasos: [
         { titulo: "Nos escribes por WhatsApp", detalle: "Pulsas el botón y se abre WhatsApp con el mensaje ya escrito: solo tienes que enviarlo." },
-        { titulo: "Te contestamos en segundos", detalle: "Te preguntamos qué quieres reformar, los metros y cuándo te gustaría empezar." },
+        { titulo: "Te contestamos en segundos", detalle: "Te preguntamos qué quieres remodelar, los metros y cuándo te gustaría empezar." },
         { titulo: "Reservas la visita", detalle: "Eliges {opciones}, sin salir de la conversación." },
         { titulo: "Vemos el espacio contigo", detalle: "La visita es sin compromiso. Antes no damos precios: dependen de lo que veamos." },
         { titulo: "Recibes el presupuesto", detalle: "Si te encaja, fijamos las fechas y empezamos." },
       ],
     },
   },
-  web: { entrada: "whatsapp", mensaje: "Hola, quiero pedir presupuesto para una reforma." },
+  web: { entrada: "whatsapp", mensaje: "Hola, quiero pedir presupuesto para una remodelación." },
 };

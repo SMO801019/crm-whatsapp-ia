@@ -182,7 +182,7 @@ export function SelectorCita({ lead, accion, cerrar, refrescar }: {
       setError(r.error);
       if (r.status === 404) void refrescar?.();
       // Otro (el asistente, otra pestaña) acaba de coger ese hueco: la lista se vuelve a pedir.
-      if (r.error === "Ese hueco ya está ocupado") {
+      if (r.error === "Ese espacio ya está ocupado") {
         setElegido(null);
         void leer();
       }
@@ -222,11 +222,11 @@ export function SelectorCita({ lead, accion, cerrar, refrescar }: {
           !error && (
             <p className={`${nota} flex items-center gap-2`}>
               <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" strokeWidth={1.75} />
-              Buscando huecos libres…
+              Buscando espacios libres…
             </p>
           )
         ) : huecos.length === 0 ? (
-          <p className="text-[14px] leading-5">No hay huecos libres en tu horario. Cámbialo en Ajustes → Horario de citas.</p>
+          <p className="text-[14px] leading-5">No hay espacios libres en tu horario. Cámbialo en Ajustes → Horario de citas.</p>
         ) : (
           <div className="-mx-1 flex min-h-[132px] flex-col gap-3 overflow-y-auto overscroll-contain px-1 py-0.5">
             {porDia(huecos).map((d) => {

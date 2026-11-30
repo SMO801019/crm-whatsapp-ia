@@ -79,13 +79,13 @@ const { procesarLote } = await import("./proceso");
 
 // ---- Escenario ----
 
-const PERFIL: Perfil = { id: "estudio-de-reformas", nombre: "Estudio de reformas", instrucciones: "# Instrucciones", hash: "" };
+const PERFIL: Perfil = { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", instrucciones: "# Instrucciones", hash: "" };
 const TELEFONO = "34612345678";
 const LEAD_ID = idDeLead(TELEFONO, PERFIL.id);
-const PRESENTACION = "Soy el asistente virtual de Estudio de reformas.";
+const PRESENTACION = "Soy el asistente virtual de Estudio de remodelaciones.";
 
 function configuracion(activo = true): { perfil: Perfil; config: ConfiguracionResuelta } {
-  const config = resolver({ perfil: { id: PERFIL.id, nombre: PERFIL.nombre, hash: "" }, guardada: GUARDADA_VACIA, entorno: { NOMBRE_NEGOCIO: "Estudio de reformas" } });
+  const config = resolver({ perfil: { id: PERFIL.id, nombre: PERFIL.nombre, hash: "" }, guardada: GUARDADA_VACIA, entorno: { NOMBRE_NEGOCIO: "Estudio de remodelaciones" } });
   config.sistema.asistente.activo = activo;
   if (!activo) config.sistema.asistente.pausadoEn = 1;
   return { perfil: PERFIL, config };
@@ -111,14 +111,14 @@ function existente(campos: Partial<Lead> = {}): Lead {
     id: LEAD_ID,
     telefono: TELEFONO,
     perfilId: PERFIL.id,
-    perfilNombre: "Estudio de reformas",
+    perfilNombre: "Estudio de remodelaciones",
     nombre: "Laura",
     origen: "whatsapp",
     estado: "conversacion",
     datos: {},
     mensajes: [
       { id: "c0", de: "cliente", texto: "Hola", ts: 1000 },
-      { id: "a0", de: "agente", texto: `¡Hola! ${PRESENTACION} ¿Qué quieres reformar?`, ts: 2000 },
+      { id: "a0", de: "agente", texto: `¡Hola! ${PRESENTACION} ¿Qué quieres remodelar?`, ts: 2000 },
     ],
     creadoEn: 1000,
     actualizadoEn: 2000,
@@ -141,7 +141,7 @@ beforeEach(() => {
   bd.actividad.clear();
   vi.clearAllMocks();
   vi.mocked(configuracionActiva).mockImplementation(async () => configuracion());
-  vi.mocked(ejecutarAgente).mockResolvedValue(respuesta("¡Hola! ¿Qué quieres reformar?"));
+  vi.mocked(ejecutarAgente).mockResolvedValue(respuesta("¡Hola! ¿Qué quieres remodelar?"));
   vi.mocked(enviarTexto).mockResolvedValue("wamid.respuesta");
   vi.spyOn(console, "log").mockImplementation(() => {});
 });
@@ -153,8 +153,8 @@ afterEach(() => vi.restoreAllMocks());
 describe("procesarLote", () => {
   it("en pausa guarda el mensaje, no contesta y no marca leído", async () => {
     vi.mocked(configuracionActiva).mockImplementation(async () => configuracion(false));
-    const e = await procesar(lote("Hola, quiero reformar la cocina"));
-    expect(leadGuardado()?.mensajes.map((m) => m.texto)).toEqual(["Hola, quiero reformar la cocina"]);
+    const e = await procesar(lote("Hola, quiero remodelar la cocina"));
+    expect(leadGuardado()?.mensajes.map((m) => m.texto)).toEqual(["Hola, quiero remodelar la cocina"]);
     expect(enviarTexto).not.toHaveBeenCalled();
     expect(marcarLeido).not.toHaveBeenCalled();
     expect(ejecutarAgente).not.toHaveBeenCalled();
@@ -163,13 +163,13 @@ describe("procesarLote", () => {
 
   it("la baja: una confirmación, la mutación silencio y después silencio", async () => {
     existente();
-    await procesar(lote("No me escribáis más, por favor"));
+    await procesar(lote("No me escriban más, por favor"));
     expect(enviados()).toEqual(["Entendido: no te escribiremos más por aquí. Si algún día lo necesitas, escríbenos y te atendemos."]);
     expect(mutaciones().filter((m) => m.t === "silencio")).toHaveLength(1);
     expect(leadGuardado()?.silenciadoEn).toEqual(expect.any(Number));
     expect(ejecutarAgente).not.toHaveBeenCalled();
 
-    await procesar(lote("Vale, gracias"));
+    await procesar(lote("Va, gracias"));
     expect(enviarTexto).toHaveBeenCalledTimes(1);
     expect(leadGuardado()?.silenciadoEn).toEqual(expect.any(Number));
   });
@@ -177,7 +177,7 @@ describe("procesarLote", () => {
   it("en pausa la baja se guarda sin mensaje", async () => {
     existente();
     vi.mocked(configuracionActiva).mockImplementation(async () => configuracion(false));
-    await procesar(lote("No me escribáis más"));
+    await procesar(lote("No me escriban más"));
     expect(enviarTexto).not.toHaveBeenCalled();
     expect(leadGuardado()?.silenciadoEn).toEqual(expect.any(Number));
     expect(leadGuardado()?.mensajes.filter((m) => m.de === "agente")).toHaveLength(1);
@@ -196,7 +196,7 @@ describe("procesarLote", () => {
   it("silenciado y una pregunta de verdad: permitir por el cliente y contesta", async () => {
     existente({ silenciadoEn: 3000 });
     vi.mocked(ejecutarAgente).mockResolvedValue(respuesta("Claro, ¿qué día te viene bien?"));
-    await procesar(lote("¿Al final cuándo podéis venir?"));
+    await procesar(lote("¿Al final cuándo pueden venir?"));
     expect(mutaciones()).toContainEqual(expect.objectContaining({ t: "permitir", leadId: LEAD_ID, por: "cliente" }));
     expect(leadGuardado()?.silenciadoEn).toBeUndefined();
     expect(vi.mocked(ejecutarAgente).mock.calls[0][0].lead.silenciadoEn).toBeUndefined();
@@ -204,8 +204,8 @@ describe("procesarLote", () => {
   });
 
   it("se presenta solo en la primera respuesta", async () => {
-    await procesar(lote("Hola, quiero reformar la cocina"));
-    expect(enviados()[0]).toBe(`¡Hola! ${PRESENTACION} ¿Qué quieres reformar?`);
+    await procesar(lote("Hola, quiero remodelar la cocina"));
+    expect(enviados()[0]).toBe(`¡Hola! ${PRESENTACION} ¿Qué quieres remodelar?`);
     vi.mocked(ejecutarAgente).mockResolvedValue(respuesta("¿Cuántos metros tiene?"));
     await procesar(lote("La cocina entera"));
     expect(enviados()[1]).toBe("¿Cuántos metros tiene?");
@@ -219,7 +219,7 @@ describe("procesarLote", () => {
     existente();
     vi.mocked(configuracionActiva).mockImplementationOnce(async () => configuracion(true)).mockImplementation(async () => configuracion(false));
     vi.mocked(ejecutarAgente).mockResolvedValue(respuesta("Perfecto, ¿cuántos metros?", [{ t: "dato", leadId: LEAD_ID, campo: "tipo", valor: "cocina", ts: 1 }]));
-    const e = await procesar(lote("Quiero reformar la cocina"));
+    const e = await procesar(lote("Quiero remodelar la cocina"));
     expect(ejecutarAgente).toHaveBeenCalled();
     expect(enviarTexto).not.toHaveBeenCalled();
     expect(mutaciones().some((m) => m.t === "dato")).toBe(false);
@@ -228,7 +228,7 @@ describe("procesarLote", () => {
 
   it("escribiendo se pone y siempre se quita, también con error", async () => {
     existente();
-    await procesar(lote("Quiero reformar la cocina"));
+    await procesar(lote("Quiero remodelar la cocina"));
     expect(vi.mocked(eventos.marcarEscribiendo).mock.calls).toEqual([
       [LEAD_ID, true],
       [LEAD_ID, false],
@@ -265,19 +265,19 @@ describe("procesarLote", () => {
 
   it("pide borrar sus datos: pasa a ti con el motivo, contesta la frase fija y avisa", async () => {
     existente();
-    await procesar(lote("Quiero que borréis mis datos"));
+    await procesar(lote("Quiero que borren mis datos"));
     expect(ejecutarAgente).not.toHaveBeenCalled();
-    expect(enviados()).toEqual(["Se lo paso a Estudio de reformas para que borre tus datos."]);
+    expect(enviados()).toEqual(["Se lo paso a Estudio de remodelaciones para que borre tus datos."]);
     expect(mutaciones()).toContainEqual(expect.objectContaining({ t: "estado", estado: "persona", motivo: "Pide que borres sus datos" }));
     expect(leadGuardado()?.estado).toBe("persona");
-    expect(leadGuardado()?.mensajes.at(-1)).toMatchObject({ de: "agente", texto: "Se lo paso a Estudio de reformas para que borre tus datos." });
-    expect(avisarComercial).toHaveBeenCalledWith(expect.objectContaining({ id: LEAD_ID }), "Pide que borres sus datos", "Quiero que borréis mis datos", expect.anything());
+    expect(leadGuardado()?.mensajes.at(-1)).toMatchObject({ de: "agente", texto: "Se lo paso a Estudio de remodelaciones para que borre tus datos." });
+    expect(avisarComercial).toHaveBeenCalledWith(expect.objectContaining({ id: LEAD_ID }), "Pide que borres sus datos", "Quiero que borren mis datos", expect.anything());
   });
 
   it("pide borrar sus datos y la baja: un solo mensaje y queda silenciado", async () => {
     existente();
-    await procesar(lote("Dadme de baja y que borréis mis datos"));
-    expect(enviados()).toEqual(["Se lo paso a Estudio de reformas para que borre tus datos."]);
+    await procesar(lote("Dadme de baja y que borren mis datos"));
+    expect(enviados()).toEqual(["Se lo paso a Estudio de remodelaciones para que borre tus datos."]);
     expect(leadGuardado()?.silenciadoEn).toEqual(expect.any(Number));
     expect(leadGuardado()?.estado).toBe("persona");
     expect(avisarComercial).toHaveBeenCalledTimes(1);
@@ -286,7 +286,7 @@ describe("procesarLote", () => {
   it("pide borrar sus datos en pausa: pasa a ti sin contestar", async () => {
     existente();
     vi.mocked(configuracionActiva).mockImplementation(async () => configuracion(false));
-    await procesar(lote("Borrad mis datos, por favor"));
+    await procesar(lote("Borren mis datos, por favor"));
     expect(enviarTexto).not.toHaveBeenCalled();
     expect(marcarLeido).not.toHaveBeenCalled();
     expect(leadGuardado()?.estado).toBe("persona");
@@ -296,7 +296,7 @@ describe("procesarLote", () => {
   it("un cliente cerrado que vuelve a escribir deja una sola línea y el cierre sigue", async () => {
     existente({ cierre: "no", cierreEn: 5000, motivoCierre: "Precio" });
     await procesar(lote("Hola, al final me lo he pensado"));
-    await procesar(lote("¿Podéis venir el jueves?"));
+    await procesar(lote("¿Pueden venir el jueves?"));
     const lineas = mutaciones().filter((m) => m.t === "actividad" && m.texto === "Ha vuelto a escribir");
     expect(lineas).toHaveLength(2);
     expect(new Set(lineas.map((m) => (m as { id: string }).id))).toEqual(new Set([`volvio-${LEAD_ID}-5000`]));
@@ -309,8 +309,8 @@ describe("procesarLote", () => {
     vi.mocked(ejecutarAgente).mockRejectedValue(Object.assign(new Error("Overloaded"), { statusCode: 529 }));
     await procesar(lote("Hola", { recibidoEn: Date.now() }));
     expect(enviados()).toEqual([`${PRESENTACION} Perdona, se me ha cortado. ¿Me lo repites?`]);
-    expect(mutaciones()).toContainEqual(expect.objectContaining({ t: "actividad", texto: "No se ha podido contestar: Claude está saturado ahora mismo" }));
-    expect(eventos.avisarLlegadaFallida).toHaveBeenCalledWith({ leadId: LEAD_ID, nombre: "Laura", codigo: "claude.ocupado", texto: "Claude está saturado ahora mismo" });
+    expect(mutaciones()).toContainEqual(expect.objectContaining({ t: "actividad", texto: "No se ha podido contestar: Claude está saturado ahorita" }));
+    expect(eventos.avisarLlegadaFallida).toHaveBeenCalledWith({ leadId: LEAD_ID, nombre: "Laura", codigo: "claude.ocupado", texto: "Claude está saturado ahorita" });
 
     // La causa del AI SDK también cuenta; descartada dos veces, sin estado: «Algo ha fallado». Ya no es nuevo: sin llegada-fallida.
     vi.mocked(eventos.avisarLlegadaFallida).mockClear();
@@ -327,7 +327,7 @@ describe("procesarLote", () => {
   it("si Meta falla al enviar: historial y nada más", async () => {
     vi.mocked(ejecutarAgente).mockResolvedValue(respuesta("¿Cuántos metros?", [{ t: "dato", leadId: LEAD_ID, campo: "tipo", valor: "cocina", ts: 1 }]));
     vi.mocked(enviarTexto).mockRejectedValue(new ErrorWhatsApp("Ese número no puede recibir WhatsApp. Compruébalo con el cliente.", 131026));
-    await procesar(lote("Quiero reformar la cocina", { recibidoEn: Date.now() }));
+    await procesar(lote("Quiero remodelar la cocina", { recibidoEn: Date.now() }));
     const guardado = leadGuardado();
     expect(guardado?.mensajes.filter((m) => m.de === "agente")).toHaveLength(0);
     expect(guardado?.datos).toEqual({});
@@ -369,7 +369,7 @@ describe("procesarLote", () => {
 
   it("el mensaje del botón de la web: el cliente nuevo viene de tu web y se le contesta con un texto normal", async () => {
     // Con otros signos, en minúscula y con un emoji al final sigue siendo el mensaje del botón.
-    await procesar(lote("hola quiero pedir presupuesto para una reforma 🙂", { recibidoEn: Date.now() - 500 }));
+    await procesar(lote("hola quiero pedir presupuesto para una remodelación 🙂", { recibidoEn: Date.now() - 500 }));
     expect(leadGuardado()?.fuente).toEqual({ tipo: "web" });
     expect(leadGuardado()?.origen).toBe("whatsapp");
     expect(enviados()).toHaveLength(1);
@@ -377,16 +377,16 @@ describe("procesarLote", () => {
   });
 
   it("el botón de la web: un texto con otras palabras, un anuncio o un cliente que ya existía no son de la web", async () => {
-    await procesar(lote("Hola, quiero pedir presupuesto para una reforma del baño"));
+    await procesar(lote("Hola, quiero pedir presupuesto para una remodelación del baño"));
     expect(leadGuardado()?.fuente).toBeUndefined();
 
     bd.leads.clear();
-    await procesar(lote("Hola, quiero pedir presupuesto para una reforma.", { referido: { source_type: "ad", headline: "Reforma tu baño" } }));
-    expect(leadGuardado()?.fuente).toEqual({ tipo: "anuncio", plataforma: "Meta", anuncio: "Reforma tu baño" });
+    await procesar(lote("Hola, quiero pedir presupuesto para una remodelación.", { referido: { source_type: "ad", headline: "Remodela tu baño" } }));
+    expect(leadGuardado()?.fuente).toEqual({ tipo: "anuncio", plataforma: "Meta", anuncio: "Remodela tu baño" });
 
     bd.leads.clear();
     existente();
-    await procesar(lote("Hola, quiero pedir presupuesto para una reforma."));
+    await procesar(lote("Hola, quiero pedir presupuesto para una remodelación."));
     expect(leadGuardado()?.fuente).toBeUndefined();
   });
 
@@ -396,7 +396,7 @@ describe("procesarLote", () => {
       c.config.web = { entrada: "whatsapp", mensaje: "Hola {negocio}, quiero cita" };
       return c;
     });
-    await procesar(lote("Hola Estudio de reformas, quiero cita!"));
+    await procesar(lote("Hola Estudio de remodelaciones, quiero cita!"));
     expect(leadGuardado()?.fuente).toEqual({ tipo: "web" });
   });
 });

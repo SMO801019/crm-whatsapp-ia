@@ -7,7 +7,7 @@ describe("plantillas de la app", () => {
     expect(PLANTILLA_AVISO).toEqual({
       id: "aviso",
       nombre: "aviso_comercial",
-      idioma: "es_ES",
+      idioma: "es_MX",
       categoria: "UTILITY",
       texto: "Aviso del CRM: {{1}} necesita hablar contigo ({{2}}). Su teléfono es {{3}}. Tienes la conversación en el panel.",
       ejemplos: ["Laura", "Pide hablar con una persona", "+34 612 345 678"],
@@ -18,18 +18,18 @@ describe("plantillas de la app", () => {
     expect(PLANTILLA_RETOMAR).toEqual({
       id: "retomar",
       nombre: "retomar_conversacion",
-      idioma: "es_ES",
+      idioma: "es_MX",
       categoria: "UTILITY",
       texto: "Hola {{1}}, te escribimos de {{2}} sobre tu solicitud. ¿Seguimos por aquí? Responde a este mensaje y te atendemos.",
-      ejemplos: ["Laura", "Estudio de reformas"],
+      ejemplos: ["Laura", "Estudio de remodelaciones"],
     });
   });
 
-  it("la bienvenida sale de la plantilla del negocio, siempre en es_ES", () => {
+  it("la bienvenida sale de la plantilla del negocio, siempre en es_MX", () => {
     expect(plantillaDeBienvenida({ ...PLANTILLA_GENERAL, idioma: "es_MX" }, "Clínica dental")).toEqual({
       id: "bienvenida",
       nombre: "solicitud_general",
-      idioma: "es_ES",
+      idioma: "es_MX",
       categoria: "UTILITY",
       texto: PLANTILLA_GENERAL.texto,
       ejemplos: ["Laura", "Clínica dental"],
@@ -45,7 +45,7 @@ describe("plantillas de la app", () => {
     expect(resto).toEqual(constante);
     expect(ejemplos).toEqual(["Laura", "Clínica dental"]);
     // La constante congelada no cambia.
-    expect(PLANTILLA_RETOMAR.ejemplos).toEqual(["Laura", "Estudio de reformas"]);
+    expect(PLANTILLA_RETOMAR.ejemplos).toEqual(["Laura", "Estudio de remodelaciones"]);
   });
 });
 
@@ -56,8 +56,8 @@ describe("variables", () => {
     expect(variablesDe("Sin variables")).toEqual([]);
   });
 
-  it("rellenar sustituye cada {{n}} y deja las que no tienen valor", () => {
-    expect(rellenar("Hola {{1}}, soy de {{2}}", ["Laura", "Estudio de reformas"])).toBe("Hola Laura, soy de Estudio de reformas");
+  it("llenar sustituye cada {{n}} y deja las que no tienen valor", () => {
+    expect(rellenar("Hola {{1}}, soy de {{2}}", ["Laura", "Estudio de remodelaciones"])).toBe("Hola Laura, soy de Estudio de remodelaciones");
     expect(rellenar("{{1}} {{3}}", ["Laura"])).toBe("Laura {{3}}");
     expect(rellenar("{{1}}", ["$& y $1"])).toBe("$& y $1");
   });

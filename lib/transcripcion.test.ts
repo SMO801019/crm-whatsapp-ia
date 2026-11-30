@@ -47,7 +47,7 @@ describe("Gemini 3.5 Transcribe", () => {
     expect(JSON.parse(init.body as string)).toEqual({
       model: "gemini-3.5-transcribe",
       input: [{ type: "audio", data: Buffer.from(AUDIO).toString("base64"), mime_type: "audio/ogg" }],
-      generation_config: { transcription_config: { mode: "smart", language_codes: ["es-ES"] } },
+      generation_config: { transcription_config: { mode: "smart", language_codes: ["es-MX"] } },
     });
   });
 

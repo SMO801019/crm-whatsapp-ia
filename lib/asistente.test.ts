@@ -110,10 +110,10 @@ describe("esCierre", () => {
   it.each([
     "gracias",
     "Ok 👍",
-    "vale, gracias",
+    "va, gracias",
     "Perfecto, hasta luego",
     "👍",
-    "Gracias a vosotros",
+    "Gracias a ustedes",
     "sí, gracias",
     "",
     "Gracias, hasta mañana",
@@ -124,10 +124,10 @@ describe("esCierre", () => {
 
   it.each([
     "Al final sí quiero el presupuesto",
-    "¿Cuándo podéis venir?",
+    "¿Cuándo pueden venir?",
     "No, solo que por la mañana no puedo",
     "hola",
-    "vale, pero llamadme mejor",
+    "va, pero llámenme mejor",
     "ok, el martes me va bien",
     "Gracias. ¿Y el precio?",
   ])("no cierra: «%s»", (texto) => {
@@ -139,7 +139,7 @@ describe("levantaSilencio", () => {
   const silenciado = { silenciadoEn: 1_000 };
 
   it("un mensaje de verdad levanta el silencio", () => {
-    expect(levantaSilencio(silenciado, "¿Al final cuándo podéis venir?")).toBe(true);
+    expect(levantaSilencio(silenciado, "¿Al final cuándo pueden venir?")).toBe(true);
     expect(levantaSilencio(silenciado, "Hola")).toBe(true);
     expect(levantaSilencio(silenciado, "No, solo que por la mañana no puedo")).toBe(true);
   });
@@ -148,12 +148,12 @@ describe("levantaSilencio", () => {
     expect(levantaSilencio(silenciado, "gracias")).toBe(false);
     expect(levantaSilencio(silenciado, "Ok 👍")).toBe(false);
     expect(levantaSilencio(silenciado, "")).toBe(false);
-    expect(levantaSilencio(silenciado, "no me escribáis más")).toBe(false);
-    expect(levantaSilencio(silenciado, "borrad mis datos")).toBe(false);
+    expect(levantaSilencio(silenciado, "no me escriban más")).toBe(false);
+    expect(levantaSilencio(silenciado, "borren mis datos")).toBe(false);
   });
 
   it("sin silencio no hay nada que levantar", () => {
-    expect(levantaSilencio({}, "¿Al final cuándo podéis venir?")).toBe(false);
+    expect(levantaSilencio({}, "¿Al final cuándo pueden venir?")).toBe(false);
     expect(levantaSilencio({ silenciadoEn: undefined }, "Hola")).toBe(false);
   });
 });

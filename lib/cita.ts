@@ -21,14 +21,14 @@ export function revisarCita(
   ahora: Date,
   reglas: ReglasAgenda,
 ): { hueco: Hueco } | { error: string } {
-  if (typeof huecoId !== "string" || !ID_HUECO.test(huecoId)) return { error: "Elige un hueco" };
-  if (accion === "cambiar" && lead.visita?.id === huecoId) return { error: "Elige un hueco distinto del que ya tiene" };
+  if (typeof huecoId !== "string" || !ID_HUECO.test(huecoId)) return { error: "Elige un espacio" };
+  if (accion === "cambiar" && lead.visita?.id === huecoId) return { error: "Elige un espacio distinto del que ya tiene" };
   // Una fecha que no existe (2026-02-30) da NaN: no es pasada y acaba «fuera de tu horario».
-  if (momentoDeHueco(huecoId, reglas.zona) <= ahora.getTime()) return { error: "Ese hueco ya ha pasado" };
+  if (momentoDeHueco(huecoId, reglas.zona) <= ahora.getTime()) return { error: "Ese espacio ya ha pasado" };
   const otras = reservas.filter((r) => r.leadId !== lead.id);
-  if (otras.some((r) => r.huecoId === huecoId)) return { error: "Ese hueco ya está ocupado" };
+  if (otras.some((r) => r.huecoId === huecoId)) return { error: "Ese espacio ya está ocupado" };
   const hueco = huecosLibres(otras, ahora, reglas, reglas.diasVista * reglas.horas.length).find((h) => h.id === huecoId);
-  if (!hueco) return { error: "Ese hueco está fuera de tu horario" };
+  if (!hueco) return { error: "Ese espacio está fuera de tu horario" };
   return { hueco };
 }
 

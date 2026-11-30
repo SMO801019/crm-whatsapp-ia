@@ -24,7 +24,7 @@ const SIN_NAVEGADOR = process.env.SIN_NAVEGADOR === "1";
 
 // La hora de este ordenador, como lib/log.ts.
 function hora() {
-  return new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date());
+  return new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date());
 }
 const log = (texto) => console.log(`${hora()}  ${texto}`);
 const logRojo = (texto) => console.log(`\x1b[31m${hora()}  ${texto}\x1b[0m`);
@@ -160,7 +160,7 @@ async function esperarServidor() {
   return null;
 }
 
-const TIPOS = { reformas: "Reformas", inmobiliaria: "Inmobiliaria", clinica: "Clínica" };
+const TIPOS = { reformas: "Remodelaciones", inmobiliaria: "Inmobiliaria", clinica: "Clínica" };
 
 const estado = await esperarServidor();
 if (estado) {

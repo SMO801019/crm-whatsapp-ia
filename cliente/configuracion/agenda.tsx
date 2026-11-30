@@ -171,7 +171,7 @@ function Horas({ datos, recargar }: PropsBloque): JSX.Element {
         <Chips items={horas.map((h) => ({ clave: h, texto: h }))} desactivado={ocupado} quitar={(h) => void guardar(horas.filter((x) => x !== h))} />
       </div>
       <p id={idAyuda} className="mt-2.5 text-[13px] leading-[18px] text-secundario">
-        Una cita por hueco: si atendéis a varias personas a la vez, de momento pon horas distintas.
+        Una cita por espacio: si atienden a varias personas a la vez, de momento pon horas distintas.
       </p>
       <ErrorCampo id={g.idError} error={g.error} />
 

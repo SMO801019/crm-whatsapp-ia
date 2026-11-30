@@ -171,7 +171,7 @@ function SelectorRetomar({ lead, cerrar, refrescar }: { lead: Lead; cerrar: () =
     const falta = calculadas.pedir.find((n) => !escritas[n]?.trim());
     if (falta !== undefined) {
       setErrorCampo(falta);
-      setError(`Rellena ${falta === 1 ? "el nombre del cliente" : falta === 2 ? "el nombre del negocio" : `el dato ${falta}`}`);
+      setError(`Llena ${falta === 1 ? "el nombre del cliente" : falta === 2 ? "el nombre del negocio" : `el dato ${falta}`}`);
       caja.current?.querySelector<HTMLInputElement>(`#${CSS.escape(`${id}-v${falta}`)}`)?.focus();
       return;
     }

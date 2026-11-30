@@ -4,7 +4,7 @@ import { aplicarEventoLlegada, cerrarConLeads } from "./llegadas";
 import { crearLead } from "./negocio";
 import type { Lead } from "./tipos";
 
-const ID = "34612345678:estudio-de-reformas";
+const ID = "34612345678:estudio-de-remodelaciones";
 
 function llegada(canal: "formulario" | "whatsapp" | "manual" = "formulario", inicio = 1_000_000, leadId = ID): EventoPanel {
   return { tipo: "llegada", llegada: { leadId, nombre: "Laura", canal, inicio } };
@@ -15,7 +15,7 @@ function fallida(leadId = ID): EventoPanel {
 }
 
 function lead(p: Partial<Lead> = {}): Lead {
-  return crearLead({ telefono: "34612345678", perfilId: "estudio-de-reformas", perfilNombre: "Estudio", nombre: "Laura", origen: "formulario", ...p });
+  return crearLead({ telefono: "34612345678", perfilId: "estudio-de-remodelaciones", perfilNombre: "Estudio", nombre: "Laura", origen: "formulario", ...p });
 }
 
 function congelar<T>(x: T): T {

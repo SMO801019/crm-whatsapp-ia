@@ -170,27 +170,27 @@ describe("zonas", () => {
 describe("notas", () => {
   const MIERCOLES = reglas({ horas: ["10:00"], diasAbiertos: [3], diasVista: 2 });
 
-  it("sin ningún hueco libre: ni uno, y a una persona", () => {
+  it("sin ningún espacio libre: ni uno, y a una persona", () => {
     const reservas = [reserva("2026-11-04T10:00"), reserva("2026-11-11T10:00")];
     const nota =
-      "No quedan huecos libres en los próximos 2 días. No propongas ninguno: usa pasar_a_persona y dile que un compañero le escribe en cuanto pueda para buscar fecha.";
+      "No quedan espacios libres en los próximos 2 días. No propongas ninguno: usa pasar_a_persona y dile que un compañero le escribe en cuanto pueda para buscar fecha.";
     expect(buscarHuecos(reservas, LUNES, {}, MIERCOLES)).toEqual({ huecos: [], nota });
     expect(buscarHuecos(reservas, LUNES, { dia: "jueves" }, MIERCOLES)).toEqual({ huecos: [], nota });
     expect(verHuecos(reservas, LUNES, MIERCOLES)).toEqual([]);
   });
 
-  it("un solo hueco libre: se ofrece solo ese", () => {
+  it("un solo espacio libre: se ofrece solo ese", () => {
     const reservas = [reserva("2026-11-04T10:00")];
     expect(buscarHuecos(reservas, LUNES, {}, MIERCOLES)).toEqual({
       huecos: [{ id: "2026-11-11T10:00", texto: "miércoles 11 nov a las 10:00" }],
-      nota: "Solo queda este hueco: ofrécelo solo a él.",
+      nota: "Solo queda este espacio: ofrécelo solo a él.",
     });
     expect(buscarHuecos(reservas, LUNES, { hora: "19:00" }, MIERCOLES).nota).toBe(
-      "Las visitas solo son a las 10:00, los miércoles. Estos son los más próximos: ofrécelos tal cual. Solo queda este hueco: ofrécelo solo a él.",
+      "Las visitas solo son a las 10:00, los miércoles. Estos son los más próximos: ofrécelos tal cual. Solo queda este espacio: ofrécelo solo a él.",
     );
   });
 
-  it("una búsqueda de día y hora que da un hueco no lleva nota", () => {
+  it("una búsqueda de día y hora que da un espacio no lleva nota", () => {
     const resultado = buscarHuecos([], LUNES, { dia: "2026-11-05", hora: "17:00" });
     expect(resultado.huecos.map((h) => h.id)).toEqual(["2026-11-05T17:00"]);
     expect(resultado.nota).toBeUndefined();
@@ -203,7 +203,7 @@ describe("huecosLibres", () => {
   const R = reglas({ horas: ["17:00", "09:00", "10:00"], cerrados: ["2026-11-05"], desdeDias: 0, antelacionMinutos: 120, diasVista: 5 });
   const reservas = [reserva("2026-11-03T17:00"), reserva("2026-11-06T10:00")];
 
-  it("en orden y sin huecos ocupados, pasados, dentro de la antelación ni en días cerrados", () => {
+  it("en orden y sin espacios ocupados, pasados, dentro de la antelación ni en días cerrados", () => {
     const ids = huecosLibres(reservas, MARTES, R, 100).map((h) => h.id);
     expect(ids).toEqual([
       "2026-11-04T09:00", "2026-11-04T10:00", "2026-11-04T17:00",
@@ -215,13 +215,13 @@ describe("huecosLibres", () => {
     expect(huecosLibres(reservas, MARTES, R)[0]).toEqual({ id: "2026-11-04T09:00", texto: "miércoles 4 nov a las 09:00" });
   });
 
-  it("un hueco pasado de hoy no sale", () => {
+  it("un espacio pasado de hoy no sale", () => {
     const mediodia = new Date("2026-11-03T11:00:00Z");
     const ids = huecosLibres([], mediodia, reglas({ desdeDias: 0 })).map((h) => h.id);
     expect(ids.slice(0, 2)).toEqual(["2026-11-03T12:30", "2026-11-03T17:00"]);
   });
 
-  it("max corta huecos, no días", () => {
+  it("max corta espacios, no días", () => {
     expect(huecosLibres(reservas, MARTES, R, 4).map((h) => h.id)).toEqual([
       "2026-11-04T09:00", "2026-11-04T10:00", "2026-11-04T17:00", "2026-11-06T09:00",
     ]);

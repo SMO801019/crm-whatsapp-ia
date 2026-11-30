@@ -153,7 +153,7 @@ if (modelo) entorno.MODELO = modelo;
 // Sin agente.md (una carpeta recién clonada), las instrucciones de reformas.
 if (!existsSync("agente.md")) {
   copyFileSync("perfiles/reformas.md", "agente.md");
-  console.log("No había agente.md: se crea con las instrucciones de reformas (perfiles/reformas.md).");
+  console.log("No había agente.md: se crea con las instrucciones de remodelaciones (perfiles/reformas.md).");
 }
 
 const argumentos = [modo === "dev" ? "dev" : "start", "-p", puerto, "-H", "127.0.0.1"];

@@ -162,7 +162,7 @@ describe("estadoPuesta", () => {
   it("con NOMBRE_NEGOCIO o un cliente real, negocio hecho", async () => {
     expect((await estadoPuesta()).negocio).toBe(false);
     olvidar();
-    process.env.NOMBRE_NEGOCIO = "Reformas Ana";
+    process.env.NOMBRE_NEGOCIO = "Remodelaciones Ana";
     expect((await estadoPuesta()).negocio).toBe(true);
     olvidar();
     delete process.env.NOMBRE_NEGOCIO;
@@ -281,7 +281,7 @@ describe("estadoConexiones", () => {
       vi.mocked(claves.comprobarClaveClaude).mockResolvedValue(falloClaude("claude.saldo"));
       expect(filaDe(await estadoConexiones(), "claude")).toMatchObject({
         estado: "error",
-        detalle: "Tu cuenta de Anthropic no tiene saldo. Añádelo en Billing y pulsa Reintentar.",
+        detalle: "Tu cuenta de Anthropic no tiene saldo. Añádelo en Billing y presiona Reintentar.",
         accion: { texto: "Arreglar", paso: "claude" },
       });
     });
@@ -295,10 +295,10 @@ describe("estadoConexiones", () => {
 
     it("saturado", async () => {
       vi.mocked(claves.comprobarClaveClaude).mockResolvedValue(falloClaude("claude.ocupado"));
-      expect(filaDe(await estadoConexiones(), "claude")).toMatchObject({ estado: "atencion", detalle: "Claude está saturado ahora mismo. Vuelve a intentarlo en un momento." });
+      expect(filaDe(await estadoConexiones(), "claude")).toMatchObject({ estado: "atencion", detalle: "Claude está saturado ahorita. Vuelve a intentarlo en un momento." });
       olvidar();
       vi.mocked(claves.comprobarClaveClaude).mockResolvedValue(falloClaude("red"));
-      expect(filaDe(await estadoConexiones(), "claude")).toMatchObject({ estado: "atencion", detalle: "No se ha podido comprobar ahora mismo" });
+      expect(filaDe(await estadoConexiones(), "claude")).toMatchObject({ estado: "atencion", detalle: "No se ha podido comprobar ahorita" });
     });
 
     it("ok", async () => {
@@ -324,7 +324,7 @@ describe("estadoConexiones", () => {
       const promesa = estadoConexiones();
       await vi.advanceTimersByTimeAsync(5_001);
       const e = await promesa;
-      expect(filaDe(e, "claude")).toMatchObject({ estado: "atencion", detalle: "No se ha podido comprobar ahora mismo" });
+      expect(filaDe(e, "claude")).toMatchObject({ estado: "atencion", detalle: "No se ha podido comprobar ahorita" });
       expect(filaDe(e, "whatsapp")?.estado).toBe("ok");
       expect(filaDe(e, "datos")?.estado).toBe("ok");
     });
@@ -351,7 +351,7 @@ describe("estadoConexiones", () => {
       });
       olvidar();
       vi.mocked(meta.appDelToken).mockRejectedValue(new Error("sin red"));
-      expect(filaDe(await estadoConexiones(), "whatsapp")).toMatchObject({ estado: "atencion", detalle: "No se ha podido comprobar ahora mismo" });
+      expect(filaDe(await estadoConexiones(), "whatsapp")).toMatchObject({ estado: "atencion", detalle: "No se ha podido comprobar ahorita" });
     });
 
     it("caduca", async () => {
@@ -383,7 +383,7 @@ describe("estadoConexiones", () => {
       delete process.env.WHATSAPP_TOKEN;
       expect(filaDe(await estadoConexiones(), "mensajes")).toEqual({
         id: "mensajes",
-        nombre: "Mensajes que llegan a este ordenador",
+        nombre: "Mensajes que llegan a esta computadora",
         estado: "atencion",
         detalle: "Primero conecta tu WhatsApp",
         accion: { texto: "Arreglar", paso: "whatsapp" },
@@ -395,7 +395,7 @@ describe("estadoConexiones", () => {
       vi.mocked(tunel.estadoTunel).mockReturnValue({ abierto: false, url: null, error: explicar("ngrok.ocupado"), desde: null });
       expect(filaDe(await estadoConexiones(), "mensajes")).toMatchObject({
         estado: "error",
-        detalle: "WhatsApp no recibe mensajes. Tu túnel ya está abierto en otro ordenador. Ciérralo allí y vuelve a intentarlo.",
+        detalle: "WhatsApp no recibe mensajes. Tu túnel ya está abierto en otra computadora. Ciérralo allí y vuelve a intentarlo.",
         accion: { texto: "Arreglar", arreglar: "tunel" },
       });
     });
@@ -453,19 +453,19 @@ describe("estadoConexiones", () => {
       vi.mocked(eventos.ultimosWebhooks).mockReturnValue({ valido: Date.now() - 5 * 60_000 - 1_000, rechazado: null });
       expect(filaDe(await estadoConexiones(), "mensajes")).toEqual({
         id: "mensajes",
-        nombre: "Mensajes que llegan a este ordenador",
+        nombre: "Mensajes que llegan a esta computadora",
         estado: "ok",
-        detalle: "Meta avisa a este ordenador · último aviso hace 5 min",
+        detalle: "Meta avisa a esta computadora · último aviso hace 5 min",
       });
       olvidar();
       vi.mocked(eventos.ultimosWebhooks).mockReturnValue({ valido: Date.now() - 10_000, rechazado: Date.now() - 20_000 });
-      expect(filaDe(await estadoConexiones(), "mensajes")?.detalle).toBe("Meta avisa a este ordenador · último aviso hace un momento");
+      expect(filaDe(await estadoConexiones(), "mensajes")?.detalle).toBe("Meta avisa a esta computadora · último aviso hace un momento");
       olvidar();
       vi.mocked(eventos.ultimosWebhooks).mockReturnValue({ valido: Date.now() - 3 * 3600_000, rechazado: null });
-      expect(filaDe(await estadoConexiones(), "mensajes")?.detalle).toBe("Meta avisa a este ordenador · último aviso hace 3 h");
+      expect(filaDe(await estadoConexiones(), "mensajes")?.detalle).toBe("Meta avisa a esta computadora · último aviso hace 3 h");
       olvidar();
       vi.mocked(eventos.ultimosWebhooks).mockReturnValue({ valido: Date.now() - 50 * 3600_000, rechazado: null });
-      expect(filaDe(await estadoConexiones(), "mensajes")?.detalle).toBe("Meta avisa a este ordenador · último aviso hace 2 días");
+      expect(filaDe(await estadoConexiones(), "mensajes")?.detalle).toBe("Meta avisa a esta computadora · último aviso hace 2 días");
     });
 
     it("modo servidor", async () => {
@@ -496,7 +496,7 @@ describe("estadoConexiones", () => {
       vi.mocked(bd.contarLeads).mockResolvedValue(1);
       const f = filaDe(await estadoConexiones(), "datos");
       expect(f).toMatchObject({ id: "datos", nombre: "Tus datos", estado: "ok" });
-      expect(f?.detalle).toMatch(/^Datos de pruebas en este ordenador · 1 cliente · \d+ ms$/);
+      expect(f?.detalle).toMatch(/^Datos de pruebas en esta computadora · 1 cliente · \d+ ms$/);
     });
 
     it("Supabase lento", async () => {
@@ -518,7 +518,7 @@ describe("estadoConexiones", () => {
         id: "datos",
         nombre: "Tus datos",
         estado: "ok",
-        detalle: "Tus datos se guardan en este ordenador, en la carpeta datos/. Haz copia de esa carpeta.",
+        detalle: "Tus datos se guardan en esta computadora, en la carpeta datos/. Haz copia de esa carpeta.",
       });
       olvidar();
       vi.mocked(tunel.modoServidor).mockReturnValue(true);
@@ -626,7 +626,7 @@ describe("estadoConexiones", () => {
     expect(filaDe(await estadoConexiones(), "whatsapp")?.estado).toBe("error");
     process.env.META_APP_SECRET = SECRETOS.META_APP_SECRET;
 
-    vi.mocked(meta.conectarPaso).mockResolvedValueOnce({ paso: "webhook", ok: true, texto: "Meta avisa a este ordenador", siguiente: "firma" });
+    vi.mocked(meta.conectarPaso).mockResolvedValueOnce({ paso: "webhook", ok: true, texto: "Meta avisa a esta computadora", siguiente: "firma" });
     await pedir("webhook");
     expect(eventos.avisarCambio).not.toHaveBeenCalled();
     expect(filaDe(await estadoConexiones(), "whatsapp")?.estado).toBe("ok");
@@ -679,7 +679,7 @@ describe("estadoConexiones", () => {
     expect(de("instrucciones")?.texto).toBe(`Instrucciones del asistente: ${config.perfil.nombre}`);
     expect(meta.comprobarFirma).toHaveBeenCalledWith(URL_TUNEL);
     expect(meta.estadoPlantilla).toHaveBeenCalledWith(config.plantilla.nombre, config.plantilla.idioma);
-    expect(meta.estadoPlantilla).toHaveBeenCalledWith("aviso_comercial", "es_ES");
+    expect(meta.estadoPlantilla).toHaveBeenCalledWith("aviso_comercial", "es_MX");
     // Lo guardado no lleva la lista.
     expect((await estadoConexiones()).comprobaciones).toBeUndefined();
 
@@ -872,7 +872,7 @@ describe("rutas", () => {
     expect(fallo.status).toBe(502);
     expect(await fallo.json()).toEqual({
       ok: false,
-      error: "No se ha enviado: Ese móvil no está en la lista de prueba de Meta. Añádelo en tu app de Meta (WhatsApp → Configuración de la API) y vuelve a enviar.",
+      error: "No se ha enviado: Ese celular no está en la lista de prueba de Meta. Añádelo en tu app de Meta (WhatsApp → Configuración de la API) y vuelve a enviar.",
       codigo: "meta.lista",
     });
 
@@ -886,7 +886,7 @@ describe("rutas", () => {
     expect(whatsapp.enviarTexto).not.toHaveBeenCalled();
   });
 
-  it("aviso de prueba: texto; 131047 con plantilla; 131047 sin plantilla → 409; sin móvil → 409", async () => {
+  it("aviso de prueba: texto; 131047 con plantilla; 131047 sin plantilla → 409; sin celular → 409", async () => {
     process.env.TELEFONO_COMERCIAL = "34600999999";
     vi.mocked(aviso.enviarAviso).mockResolvedValue({ ok: true });
     const texto = await postAviso(peticion("/api/avisos/prueba", {}));
@@ -903,7 +903,7 @@ describe("rutas", () => {
     expect(await plantilla.json()).toEqual({ ok: true, como: "plantilla" });
     expect(whatsapp.enviarPlantillaConVariables).toHaveBeenCalledWith("34600999999", {
       nombre: "aviso_comercial",
-      idioma: "es_ES",
+      idioma: "es_MX",
       variables: ["Cliente de prueba", "Aviso de prueba", "+34 600 999 999"],
     });
 
@@ -926,7 +926,7 @@ describe("rutas", () => {
     delete process.env.TELEFONO_COMERCIAL;
     const sinMovil = await postAviso(peticion("/api/avisos/prueba", {}));
     expect(sinMovil.status).toBe(409);
-    expect(await sinMovil.json()).toEqual({ ok: false, error: "Pon antes tu móvil" });
+    expect(await sinMovil.json()).toEqual({ ok: false, error: "Pon antes tu celular" });
 
     // Los 3 por minuto.
     olvidar();

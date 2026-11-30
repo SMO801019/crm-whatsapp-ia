@@ -24,7 +24,7 @@ const MINUTO_MS = 60_000;
 const HOLA_MUNDO = { nombre: "hello_world", idioma: "en_US" };
 const NOTA_HOLA_MUNDO = "Te llega «Hello World», el mensaje de prueba de Meta, en inglés. El tuyo saldrá cuando Meta lo apruebe.";
 const NOTA_FUERA_DE_VENTANA =
-  "Te llega «Hello World», el mensaje de prueba de Meta, en inglés: tu móvil no ha escrito al número del negocio en las últimas 24 h. Tus clientes no lo necesitan, porque te escriben ellos primero.";
+  "Te llega «Hello World», el mensaje de prueba de Meta, en inglés: tu celular no ha escrito al número del negocio en las últimas 24 h. Tus clientes no lo necesitan, porque te escriben ellos primero.";
 const FUERA_DE_VENTANA = 131047;
 
 
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
   if (!telefono) return errorApi(400, "Revisa el teléfono");
   const nombre = cuerpo.nombre === undefined || cuerpo.nombre === null ? "Prueba" : typeof cuerpo.nombre === "string" ? cuerpo.nombre.trim() : "";
   if (Array.from(nombre).length < 1 || Array.from(nombre).length > 40) return errorApi(400, "El nombre, de 1 a 40 letras");
-  if (modoWhatsApp() === "prueba") return errorApi(409, `${NO_DISPONIBLE_EN_PRUEBA}: este envío es de WhatsApp oficial; en modo prueba, escríbele «Hola» al móvil vinculado`);
+  if (modoWhatsApp() === "prueba") return errorApi(409, `${NO_DISPONIBLE_EN_PRUEBA}: este envío es de WhatsApp oficial; en modo prueba, escríbele «Hola» al celular vinculado`);
   if (!metaConectada()) return errorApi(409, "Primero conecta tu WhatsApp");
   if (!puedeEnviar()) return errorApi(429, "Espera un minuto antes de enviar otra prueba");
 

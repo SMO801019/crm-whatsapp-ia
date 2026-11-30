@@ -125,9 +125,9 @@ async function capturar(
 // La configuración resuelta de reformas con la plantilla heredada de .env, como se capturó.
 const CONFIG_REFORMAS = configAgenteDe(
   resolver({
-    perfil: { id: "estudio-de-reformas", nombre: "Estudio de reformas", hash: "" },
+    perfil: { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", hash: "" },
     guardada: GUARDADA_VACIA,
-    entorno: { NOMBRE_NEGOCIO: "Estudio de reformas", PLANTILLA: "solicitud_recibida", PLANTILLA_IDIOMA: "es_ES" },
+    entorno: { NOMBRE_NEGOCIO: "Estudio de remodelaciones", PLANTILLA: "solicitud_recibida", PLANTILLA_IDIOMA: "es_MX" },
   }),
 );
 
@@ -152,14 +152,14 @@ async function ambosModos(
 function leadFormulario(): Lead {
   return crearLead({
     telefono: "34612345678",
-    perfilId: "estudio-de-reformas",
-    perfilNombre: "Estudio de reformas",
+    perfilId: "estudio-de-remodelaciones",
+    perfilNombre: "Estudio de remodelaciones",
     nombre: "Laura Martínez",
     origen: "formulario",
     creadoEn: AHORA_A.getTime() - 120_000,
     mensajes: [
-      { id: "plantilla", de: "agente", texto: textoPlantilla("Laura", "Estudio de reformas"), ts: AHORA_A.getTime() - 120_000, plantilla: true },
-      { id: "c1", de: "cliente", texto: "Quiero reformar un baño", ts: AHORA_A.getTime() - 60_000 },
+      { id: "plantilla", de: "agente", texto: textoPlantilla("Laura", "Estudio de remodelaciones"), ts: AHORA_A.getTime() - 120_000, plantilla: true },
+      { id: "c1", de: "cliente", texto: "Quiero remodelar un baño", ts: AHORA_A.getTime() - 60_000 },
     ],
   });
 }
@@ -200,8 +200,8 @@ it("a3-ofrecidos", async () => {
   const t = AHORA_A.getTime();
   const crear = () => crearLead({
     telefono: "34612345678",
-    perfilId: "estudio-de-reformas",
-    perfilNombre: "Estudio de reformas",
+    perfilId: "estudio-de-remodelaciones",
+    perfilNombre: "Estudio de remodelaciones",
     nombre: "Pol",
     origen: "whatsapp",
     estado: "visita",
@@ -210,8 +210,8 @@ it("a3-ofrecidos", async () => {
     huecosOfrecidos: ofrecidos,
     visita,
     mensajes: [
-      { id: "c1", de: "cliente", texto: "Quiero reformar un baño de 6 metros", ts: t - 600_000 },
-      { id: "a1", de: "agente", texto: "Te propongo martes 3 nov a las 10:00 o miércoles 4 nov a las 17:00. ¿Cuál te va mejor?", ts: t - 540_000 },
+      { id: "c1", de: "cliente", texto: "Quiero remodelar un baño de 6 metros", ts: t - 600_000 },
+      { id: "a1", de: "agente", texto: "Te propongo martes 3 nov a las 10:00 o miércoles 4 nov a las 17:00. ¿Cuál te queda mejor?", ts: t - 540_000 },
       { id: "c2", de: "cliente", texto: "El martes", ts: t - 480_000 },
       { id: "a2", de: "agente", texto: "Hecho ✅ martes 3 nov a las 10:00.", ts: t - 420_000 },
       { id: "c3", de: "cliente", texto: "¿Me lo puedes cambiar a otra hora?", ts: t - 60_000 },
@@ -235,7 +235,7 @@ it("a4-inmobiliaria", async () => {
     origen: "whatsapp",
     creadoEn: t - 60_000,
     datos: { piso: "P-101" },
-    mensajes: [{ id: "c1", de: "cliente", texto: "Hola, ¿sigue disponible el piso de la calle Mallorca?", ts: t - 60_000 }],
+    mensajes: [{ id: "c1", de: "cliente", texto: "Hola, ¿sigue disponible el departamento de la calle Mallorca?", ts: t - 60_000 }],
   });
   const salida = await ambosModos(
     INMOBILIARIA,
@@ -250,7 +250,7 @@ it("a4-inmobiliaria", async () => {
 // ---- (b) Leads de ejemplo ----
 
 it("b-semilla", async () => {
-  const { leads, reservas } = crearSemilla("Estudio de reformas", AHORA_B);
+  const { leads, reservas } = crearSemilla("Estudio de remodelaciones", AHORA_B);
   const ordenadas = [...reservas].sort((a, b) => (a.huecoId < b.huecoId ? -1 : a.huecoId > b.huecoId ? 1 : 0));
   await expect(json({ leads, reservas: ordenadas })).toMatchFileSnapshot("__golden__/b-semilla.json");
 });
@@ -322,8 +322,8 @@ it("d1-textos", async () => {
   const creadoA = Date.parse("2026-11-03T10:15:00Z");
   const leadA = crearLead({
     telefono: "34612345678",
-    perfilId: "estudio-de-reformas",
-    perfilNombre: "Estudio de reformas",
+    perfilId: "estudio-de-remodelaciones",
+    perfilNombre: "Estudio de remodelaciones",
     nombre: "Laura Martínez",
     origen: "formulario",
     estado: "visita",
@@ -347,8 +347,8 @@ it("d1-textos", async () => {
   const creadoB = creadoA + 86_400_000;
   const leadB = crearLead({
     telefono: "34698765432",
-    perfilId: "estudio-de-reformas",
-    perfilNombre: "Estudio de reformas",
+    perfilId: "estudio-de-remodelaciones",
+    perfilNombre: "Estudio de remodelaciones",
     nombre: "Pol",
     origen: "whatsapp",
     estado: "conversacion",
@@ -359,7 +359,7 @@ it("d1-textos", async () => {
     cabecera: csvDeLeads([]).split("\r\n")[0],
     csv: csvDeLeads([leadA, leadB]),
     nombreEtapa: NOMBRE_ETAPA,
-    plantilla: textoPlantilla("Laura", "Estudio de reformas"),
+    plantilla: textoPlantilla("Laura", "Estudio de remodelaciones"),
   });
   await expect(salida).toMatchFileSnapshot("__golden__/d1-textos.json");
 });

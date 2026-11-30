@@ -43,7 +43,7 @@ export function TarjetaWhatsApp(p: { enlace: string | null; mensaje: string; chi
               height={136}
               className="size-[136px] shrink-0 rounded-[12px] bg-white p-1.5"
             />
-            <p className="text-[14px] leading-5 opacity-85">Escanéalo con tu móvil</p>
+            <p className="text-[14px] leading-5 opacity-85">Escanéalo con tu celular</p>
           </div>
         </>
       ) : (

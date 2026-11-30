@@ -28,7 +28,7 @@ import { CAMPOS_REFORMAS, nombreDePila, VOCABULARIO_REFORMAS } from "./vocabular
 export const OPCIONES_POR_DEFECTO: OpcionesSemilla = {
   sector: "reformas",
   base: "reformas",
-  negocio: "Estudio de reformas",
+  negocio: "Estudio de remodelaciones",
   plantilla: CUERPO_GENERAL,
   reglas: REGLAS_POR_DEFECTO,
   vocabulario: VOCABULARIO_REFORMAS,

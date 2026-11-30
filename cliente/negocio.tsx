@@ -37,7 +37,7 @@ function valorDe(cfg: ConfiguracionPublica): ValorNegocio {
   const zona = cfg.calendario.zona;
   const prefijo = cfg.regional.prefijo;
   const numero = new Intl.NumberFormat(MONEDAS[moneda].locale, { useGrouping: "always" });
-  const fechaHora = new Intl.DateTimeFormat("es-ES", {
+  const fechaHora = new Intl.DateTimeFormat("es-MX", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -46,7 +46,7 @@ function valorDe(cfg: ConfiguracionPublica): ValorNegocio {
     hourCycle: "h23",
     timeZone: zona,
   });
-  const hora = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona });
+  const hora = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona });
   return {
     cfg,
     frases: frasesDe(cfg.vocabulario, { simbolo: simboloMoneda(moneda), nombre: MONEDAS[moneda].nombre }),

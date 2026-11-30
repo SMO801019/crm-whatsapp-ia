@@ -710,7 +710,7 @@ function CampoNumero(p: { id: string; valor: number; min: number; max: number; g
 
 // ─── Mensaje de bienvenida ────────────────────────────────────────────────────────────────────────
 
-const IDIOMAS = ["es_ES", "es_MX", "es_AR", "es"];
+const IDIOMAS = ["es_MX", "es_MX", "es_AR", "es"];
 
 type Comprobacion = { tono: "ok" | "atencion" | "error" | "gris"; texto: string; enlace?: boolean; meta?: EstadoPlantilla } | null;
 

@@ -71,7 +71,7 @@ function textoDe(titulo: string, quien: string): string {
   ].join("\n");
 }
 const PRESETS_TEXTO = {
-  reformas: textoDe("Estudio de reformas", "un estudio de reformas"),
+  reformas: textoDe("Estudio de remodelaciones", "un estudio de remodelaciones"),
   inmobiliaria: textoDe("Inmobiliaria", "una inmobiliaria"),
   clinica: textoDe("Clínica", "una clínica"),
   generico: textoDe("Mi negocio", "un negocio"),
@@ -149,8 +149,8 @@ describe("caché", () => {
   it("escribir actualiza la caché sin volver a leer", async () => {
     await configuracionActiva();
     leerGuardada.mockClear();
-    await guardarCambios("estudio-de-reformas", { cambios: { negocio: { lema: "Reformas sin sustos" } } });
-    expect((await configuracionActiva()).config.negocio.lema).toBe("Reformas sin sustos");
+    await guardarCambios("estudio-de-remodelaciones", { cambios: { negocio: { lema: "Remodelaciones sin sustos" } } });
+    expect((await configuracionActiva()).config.negocio.lema).toBe("Remodelaciones sin sustos");
     expect(leerGuardada).not.toHaveBeenCalled();
   });
 
@@ -159,7 +159,7 @@ describe("caché", () => {
     vi.setSystemTime(new Date("2026-11-12T10:00:00Z"));
     expect((await configuracionActiva()).config.negocio.lema).not.toBe("Por detrás");
     // Otro proceso cambia lo guardado sin pasar por esta caché.
-    await bd.modificarConfiguracionGuardada(() => ({ version: 1, rev: 1, perfiles: { "estudio-de-reformas": { negocio: { lema: "Por detrás" } } }, sistema: {} }));
+    await bd.modificarConfiguracionGuardada(() => ({ version: 1, rev: 1, perfiles: { "estudio-de-remodelaciones": { negocio: { lema: "Por detrás" } } }, sistema: {} }));
     expect((await configuracionActiva()).config.negocio.lema).not.toBe("Por detrás");
     expect(leerGuardada).toHaveBeenCalledTimes(1);
 
@@ -174,7 +174,7 @@ describe("caché", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-11-12T10:00:00Z"));
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
-    await guardarCambios("estudio-de-reformas", { cambios: { negocio: { lema: "Lo último" } } });
+    await guardarCambios("estudio-de-remodelaciones", { cambios: { negocio: { lema: "Lo último" } } });
 
     vi.setSystemTime(new Date("2026-11-12T10:00:06Z"));
     leerGuardada.mockRejectedValueOnce(new Error("sin conexión"));
@@ -236,7 +236,7 @@ describe("perfil", () => {
     fs.rmSync(agente());
     const avisos = () => lineasDeLog(log).filter((l) => l.includes("Falta agente.md: se usan las instrucciones de perfiles/reformas.md"));
     const perfil = await leerPerfil();
-    expect(perfil.id).toBe("estudio-de-reformas");
+    expect(perfil.id).toBe("estudio-de-remodelaciones");
     expect(perfil.hash).toBe(hashTexto(PRESETS_TEXTO.reformas));
     await leerPerfil();
     expect(avisos()).toHaveLength(1);
@@ -266,20 +266,20 @@ describe("perfil", () => {
 
 describe("datosConfiguracion", () => {
   it("trae guardada, entorno, informacion y los cuatro sectores", async () => {
-    vi.stubEnv("NOMBRE_NEGOCIO", "Reformas Ana");
-    await guardarCambios("estudio-de-reformas", { cambios: { negocio: { lema: "Sin sustos" } } });
+    vi.stubEnv("NOMBRE_NEGOCIO", "Remodelaciones Ana");
+    await guardarCambios("estudio-de-remodelaciones", { cambios: { negocio: { lema: "Sin sustos" } } });
     const d = await datosConfiguracion();
-    expect(d.activa.negocio.nombre).toBe("Reformas Ana");
+    expect(d.activa.negocio.nombre).toBe("Remodelaciones Ana");
     expect(d.guardada.perfil).toEqual({ negocio: { lema: "Sin sustos" } });
     expect(d.guardada.rev).toBe(1);
-    expect(d.entorno).toEqual({ NOMBRE_NEGOCIO: "Reformas Ana" });
+    expect(d.entorno).toEqual({ NOMBRE_NEGOCIO: "Remodelaciones Ana" });
     expect(d.prompt.texto).toBe(PRESETS_TEXTO.reformas);
     expect(d.prompt.hash).toBe(hashTexto(PRESETS_TEXTO.reformas));
     expect(d.prompt.informacion).toBe("Abrimos de lunes a viernes.");
     expect(d.prompt.revision.error).toBeUndefined();
     expect(typeof d.prompt.sistema).toBe("string");
     expect(d.sectores.map((s) => [s.id, s.perfilId])).toEqual([
-      ["reformas", "estudio-de-reformas"],
+      ["reformas", "estudio-de-remodelaciones"],
       ["inmobiliaria", "inmobiliaria"],
       ["clinica", "clinica"],
       ["generico", null],
@@ -304,7 +304,7 @@ describe("datosConfiguracion", () => {
     for (const valor of Object.values(secretos)) expect(texto).not.toContain(valor);
   });
 
-  it("versionNueva con el texto antiguo de reformas sin copia guardada", async () => {
+  it("versionNueva con el texto antiguo de remodelaciones sin copia guardada", async () => {
     escribirAMano(GOLDEN_REFORMAS);
     expect((await datosConfiguracion()).prompt.versionNueva).toBe(true);
   });
@@ -333,7 +333,7 @@ describe("guardar", () => {
     const otro = await errorDe(guardarCambios("inmobiliaria", { cambios: { negocio: { lema: "x" } } }));
     expect(otro.status).toBe(409);
     expect(otro.message).toBe("El tipo de negocio ha cambiado mientras editabas. Recarga la página.");
-    const malo = await errorDe(guardarCambios("estudio-de-reformas", { cambios: { negocio: { color: "rojo" } } }));
+    const malo = await errorDe(guardarCambios("estudio-de-remodelaciones", { cambios: { negocio: { color: "rojo" } } }));
     expect(malo.status).toBe(400);
     expect(malo.campo).toMatch(/^negocio\.color/);
     expect(modificar).not.toHaveBeenCalled();
@@ -341,30 +341,30 @@ describe("guardar", () => {
 
   it("guardarCambios fusiona sistema y nunca toca activo ni pausadoEn", async () => {
     const pausa = await cambiarAsistente(false);
-    await guardarCambios("estudio-de-reformas", { sistema: { avisos: { comercial: { detalle: "minimo" } } } });
-    const r = await guardarCambios("estudio-de-reformas", {
+    await guardarCambios("estudio-de-remodelaciones", { sistema: { avisos: { comercial: { detalle: "minimo" } } } });
+    const r = await guardarCambios("estudio-de-remodelaciones", {
       sistema: { asistente: { modelo: "claude-sonnet-5-5", activo: true, pausadoEn: null } as never, avisos: { comercial: { telefono: "" } } },
     });
     expect(r.sistema.asistente).toEqual({ activo: false, pausadoEn: pausa.pausadoEn, modelo: "claude-sonnet-5-5" });
     expect(r.sistema.avisos.comercial).toEqual({ telefono: "", detalle: "minimo" });
     // Sin nada que cambiar: ni se escribe ni se avisa.
     modificar.mockClear();
-    await guardarCambios("estudio-de-reformas", { cambios: {}, sistema: {} });
+    await guardarCambios("estudio-de-remodelaciones", { cambios: {}, sistema: {} });
     expect(modificar).not.toHaveBeenCalled();
   });
 
   it("renombrar actualiza perfilNombre de los clientes", async () => {
-    const lead = crearLead({ telefono: "34612345678", perfilId: "estudio-de-reformas", perfilNombre: "Estudio de reformas", nombre: "Ana", origen: "whatsapp", creadoEn: 1 });
+    const lead = crearLead({ telefono: "34612345678", perfilId: "estudio-de-remodelaciones", perfilNombre: "Estudio de remodelaciones", nombre: "Ana", origen: "whatsapp", creadoEn: 1 });
     await bd.guardarMutaciones([{ t: "lead", lead }]);
-    const r = await guardarCambios("estudio-de-reformas", { cambios: { negocio: { nombre: "Reformas Pepe" } } });
-    expect(r.negocio.nombre).toBe("Reformas Pepe");
-    expect((await bd.leerLead(lead.id))?.perfilNombre).toBe("Reformas Pepe");
+    const r = await guardarCambios("estudio-de-remodelaciones", { cambios: { negocio: { nombre: "Remodelaciones Pepe" } } });
+    expect(r.negocio.nombre).toBe("Remodelaciones Pepe");
+    expect((await bd.leerLead(lead.id))?.perfilNombre).toBe("Remodelaciones Pepe");
   });
 
   it("guardarPrompt: 409 por hash, 400 por título y copia escrita", async () => {
     const hash = hashTexto(PRESETS_TEXTO.reformas);
     expect((await errorDe(guardarPrompt(PRESETS_TEXTO.reformas, "000000000000"))).status).toBe(409);
-    const titulo = await errorDe(guardarPrompt(PRESETS_TEXTO.reformas.replace("Estudio de reformas", "Otra cosa"), hash));
+    const titulo = await errorDe(guardarPrompt(PRESETS_TEXTO.reformas.replace("Estudio de remodelaciones", "Otra cosa"), hash));
     expect(titulo.status).toBe(400);
     expect(titulo.message).toBe("No cambies la primera línea: identifica el perfil y separa las conversaciones.");
 
@@ -373,7 +373,7 @@ describe("guardar", () => {
     expect(revision.error).toBeUndefined();
     expect(leerAgente()).toBe(editado);
     expect(perfil.hash).toBe(hashTexto(editado));
-    const copia = (await bd.leerCopiasInstrucciones())["estudio-de-reformas"];
+    const copia = (await bd.leerCopiasInstrucciones())["estudio-de-remodelaciones"];
     expect(copia).toMatchObject({ texto: editado, hash: hashTexto(editado), origen: hash });
   });
 
@@ -383,7 +383,7 @@ describe("guardar", () => {
     const esperado = conSeccion(original, "Información que puedes dar tal cual", "Abrimos de lunes a sábado.\nAparcamiento en la puerta.");
     expect(leerAgente()).toBe(esperado);
     expect(leerAgente().split("## Información")[0]).toBe(original.split("## Información")[0]);
-    expect((await bd.leerCopiasInstrucciones())["estudio-de-reformas"]?.texto).toBe(esperado);
+    expect((await bd.leerCopiasInstrucciones())["estudio-de-remodelaciones"]?.texto).toBe(esperado);
 
     const sinSeccion = original.replace(/## Información que puedes dar tal cual\nAbrimos de lunes a viernes\.\n\n/, "");
     escribirAMano(sinSeccion);
@@ -421,7 +421,7 @@ describe("cambiarDeNegocio", () => {
     expect(activa.perfil.id).toBe("inmobiliaria");
     expect(activa.sector).toBe("inmobiliaria");
     expect(leerAgente()).toBe(PRESETS_TEXTO.inmobiliaria);
-    expect((await bd.leerCopiasInstrucciones())["estudio-de-reformas"]?.texto).toBe(editado);
+    expect((await bd.leerCopiasInstrucciones())["estudio-de-remodelaciones"]?.texto).toBe(editado);
 
     await cambiarDeNegocio({ sector: "reformas" });
     expect(leerAgente()).toBe(editado);
@@ -458,7 +458,7 @@ describe("cambiarDeNegocio", () => {
 
   it("si falla la escritura, la configuración queda coherente", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
-    await guardarCambios("estudio-de-reformas", { cambios: { negocio: { lema: "Sin sustos" } } });
+    await guardarCambios("estudio-de-remodelaciones", { cambios: { negocio: { lema: "Sin sustos" } } });
     fs.chmodSync(dir, 0o555);
     const e = await errorDe(cambiarDeNegocio({ sector: "inmobiliaria" }));
     fs.chmodSync(dir, 0o755);
@@ -466,14 +466,14 @@ describe("cambiarDeNegocio", () => {
     expect(e.message).toMatch(/^No se han podido guardar las instrucciones: /);
     expect(leerAgente()).toBe(PRESETS_TEXTO.reformas);
     const { config } = await configuracionActiva();
-    expect(config.perfil.id).toBe("estudio-de-reformas");
+    expect(config.perfil.id).toBe("estudio-de-remodelaciones");
     expect(config.negocio.lema).toBe("Sin sustos");
     expect((await datosConfiguracion()).avisos).toEqual([]);
     log.mockRestore();
   });
 
   it("sustituir carga los ejemplos del nuevo sector y no toca los reales", async () => {
-    const real = crearLead({ telefono: "34699999999", perfilId: "estudio-de-reformas", perfilNombre: "Estudio de reformas", nombre: "Real", origen: "whatsapp", creadoEn: 1 });
+    const real = crearLead({ telefono: "34699999999", perfilId: "estudio-de-remodelaciones", perfilNombre: "Estudio de remodelaciones", nombre: "Real", origen: "whatsapp", creadoEn: 1 });
     await bd.guardarMutaciones([{ t: "lead", lead: real }]);
     await cambiarDeNegocio({ sector: "inmobiliaria" }, { ejemplos: "sustituir" });
     const leido = await bd.leerBd();
@@ -483,7 +483,7 @@ describe("cambiarDeNegocio", () => {
   });
 
   it("borrar deja solo los reales", async () => {
-    const real = crearLead({ telefono: "34699999999", perfilId: "estudio-de-reformas", perfilNombre: "Estudio de reformas", nombre: "Real", origen: "whatsapp", creadoEn: 1 });
+    const real = crearLead({ telefono: "34699999999", perfilId: "estudio-de-remodelaciones", perfilNombre: "Estudio de remodelaciones", nombre: "Real", origen: "whatsapp", creadoEn: 1 });
     await bd.guardarMutaciones([{ t: "lead", lead: real }]);
     await bd.sustituirEjemplos((await import("./semilla")).OPCIONES_POR_DEFECTO);
     await cambiarDeNegocio({ sector: "clinica" }, { ejemplos: "borrar" });
@@ -503,10 +503,10 @@ describe("cambiarDeNegocio", () => {
   });
 
   it("al mismo negocio aplica el nombre y la casilla", async () => {
-    const { activa, avisos } = await cambiarDeNegocio({ sector: "reformas" }, { nombre: "Reformas Luz", ejemplos: "sustituir" });
+    const { activa, avisos } = await cambiarDeNegocio({ sector: "reformas" }, { nombre: "Remodelaciones Luz", ejemplos: "sustituir" });
     expect(avisos).toEqual([]);
-    expect(activa.perfil.id).toBe("estudio-de-reformas");
-    expect(activa.negocio.nombre).toBe("Reformas Luz");
+    expect(activa.perfil.id).toBe("estudio-de-remodelaciones");
+    expect(activa.negocio.nombre).toBe("Remodelaciones Luz");
     expect(leerAgente()).toBe(PRESETS_TEXTO.reformas);
     expect(await bd.leerCopiasInstrucciones()).toEqual({});
     expect((await bd.contarEjemplos()).ejemplo).toBeGreaterThan(0);
@@ -525,9 +525,9 @@ describe("cambiarDeNegocio", () => {
     await configuracionActiva();
     fs.copyFileSync(path.join(dir, "perfiles", "inmobiliaria.md"), agente());
     expect((await configuracionActiva()).perfil.id).toBe("inmobiliaria");
-    expect((await bd.leerCopiasInstrucciones())["estudio-de-reformas"]?.texto).toBe(editado);
+    expect((await bd.leerCopiasInstrucciones())["estudio-de-remodelaciones"]?.texto).toBe(editado);
     expect((await datosConfiguracion()).avisos).toEqual([
-      "Has cambiado de tipo de negocio fuera de Ajustes: el texto anterior de Estudio de reformas está guardado.",
+      "Has cambiado de tipo de negocio fuera de Ajustes: el texto anterior de Estudio de remodelaciones está guardado.",
     ]);
     expect((await datosConfiguracion()).avisos).toEqual([]);
     // Un texto sin tocar no se guarda ni se avisa.
@@ -553,11 +553,11 @@ describe("restablecer y logo", () => {
     expect(leerAgente()).toBe(texto);
   });
 
-  it("restablecer todo deja reformas", async () => {
-    await cambiarDeNegocio({ sector: "inmobiliaria" }, { nombre: "Pisos Mar" });
+  it("restablecer todo deja remodelaciones", async () => {
+    await cambiarDeNegocio({ sector: "inmobiliaria" }, { nombre: "Departamentos Mar" });
     await cambiarAsistente(false);
     const r = await restablecer("todo");
-    expect(r.perfil.id).toBe("estudio-de-reformas");
+    expect(r.perfil.id).toBe("estudio-de-remodelaciones");
     expect(r.guardada).toBe(false);
     expect(r.sistema.asistente.activo).toBe(true);
     expect(leerAgente()).toBe(PRESETS_TEXTO.reformas);
@@ -568,9 +568,9 @@ describe("restablecer y logo", () => {
     const a = await guardarLogoActivo(png(1, 2, 3));
     const sinLogo = await guardarLogoActivo(null);
     const b = await guardarLogoActivo(png(4, 5, 6));
-    expect(a.negocio.logoUrl).toMatch(/^\/api\/logo\?perfil=estudio-de-reformas&v=/);
+    expect(a.negocio.logoUrl).toMatch(/^\/api\/logo\?perfil=estudio-de-remodelaciones&v=/);
     expect(sinLogo.negocio.logoUrl).toBeNull();
-    expect(b.negocio.logoUrl).toMatch(/^\/api\/logo\?perfil=estudio-de-reformas&v=/);
+    expect(b.negocio.logoUrl).toMatch(/^\/api\/logo\?perfil=estudio-de-remodelaciones&v=/);
     expect(b.negocio.logoUrl).not.toBe(a.negocio.logoUrl);
     expect((await configuracionActiva()).config.negocio.logoUrl).toBe(b.negocio.logoUrl);
   });
@@ -624,14 +624,14 @@ describe("/api/estado", () => {
     const e = await estado();
     expect(Object.keys(e)).toEqual(["bd", "perfil", "pruebas", "modo", "modoWhatsApp", "puesta", "numero", "configuracion"]);
     expect(e.bd).toEqual({ ok: true, leads: 0 });
-    expect(e.perfil).toEqual({ id: "estudio-de-reformas", nombre: "Estudio de reformas" });
+    expect(e.perfil).toEqual({ id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones" });
     expect(e.pruebas).toBe(true);
     expect(e.modo).toBe("local");
     expect(e.modoWhatsApp).toBe("oficial");
     expect(e.puesta).toEqual({ negocio: true, claude: false, whatsapp: false, mensajes: true, primerMensaje: true });
     expect(Object.values(e.puesta as object).every((v) => typeof v === "boolean")).toBe(true);
     expect(e.numero).toBeNull();
-    expect(e.configuracion).toMatchObject({ sector: "reformas", base: "reformas", negocio: { nombre: "Estudio de reformas" }, guardada: false, ejemplosDe: null });
+    expect(e.configuracion).toMatchObject({ sector: "reformas", base: "reformas", negocio: { nombre: "Estudio de remodelaciones" }, guardada: false, ejemplosDe: null });
     expect(Object.keys(e.configuracion as object)).toEqual(["sector", "base", "negocio", "plantilla", "web", "guardada", "ejemplosDe", "firma"]);
 
     // Si no se puede mirar la puesta: todo a sí.
@@ -665,14 +665,14 @@ describe("/api/estado", () => {
 });
 
 describe("rutas de configuración", () => {
-  it("POST con un móvil del aviso mal escrito: 400 con el campo y el guardado se queda como estaba", async () => {
+  it("POST con un celular del aviso mal escrito: 400 con el campo y el guardado se queda como estaba", async () => {
     const { POST } = await import("@/app/api/configuracion/route");
     const enviar = async (telefono: unknown) => {
       const r = await POST(
         new Request("http://localhost/api/configuracion", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ perfilId: "estudio-de-reformas", sistema: { avisos: { comercial: { telefono } } } }),
+          body: JSON.stringify({ perfilId: "estudio-de-remodelaciones", sistema: { avisos: { comercial: { telefono } } } }),
         }),
       );
       return { status: r.status, cuerpo: (await r.json()) as { ok: boolean; campo?: string } };
@@ -691,10 +691,10 @@ describe("rutas de configuración", () => {
 
   it("POST con comprobar no escribe nada y avisa de la plantilla solo con la regla E1", async () => {
     const { POST } = await import("@/app/api/configuracion/route");
-    const E1 = "La plantilla es la de Reformas y pregunta qué reformar: crea la tuya en Meta";
+    const E1 = "La plantilla es la de Remodelaciones y pregunta qué remodelar: crea la tuya en Meta";
     const archivo = (base: string, configuracion: object = {}) => ({
       formato: "crm-whatsapp/negocio@1",
-      nombre: "Reformas Luz",
+      nombre: "Remodelaciones Luz",
       base,
       configuracion,
       instrucciones: PRESETS_TEXTO.reformas,
@@ -714,7 +714,7 @@ describe("rutas de configuración", () => {
     vi.stubEnv("PLANTILLA", "solicitud_recibida");
     expect((await comprobar(archivo("reformas"))).avisos).toContain(E1);
     expect((await comprobar(archivo("generico"))).avisos).not.toContain(E1);
-    const conPlantilla = archivo("reformas", { plantilla: { nombre: "mi_bienvenida", idioma: "es_ES", texto: "Hola {{1}}, te escribe {{2}}. ¿En qué te ayudamos?" } });
+    const conPlantilla = archivo("reformas", { plantilla: { nombre: "mi_bienvenida", idioma: "es_MX", texto: "Hola {{1}}, te escribe {{2}}. ¿En qué te ayudamos?" } });
     expect((await comprobar(conPlantilla)).avisos).not.toContain(E1);
 
     const malo = await comprobar({ ...archivo("otro"), formato: "x", configuracion: { negocio: { color: "rojo" } } });
@@ -736,7 +736,7 @@ describe("rutas de configuración", () => {
     expect(porCabecera.status).toBe(413);
     expect(await porCabecera.json()).toEqual({ ok: false, error: "El cambio es demasiado grande" });
 
-    const relleno = JSON.stringify({ perfilId: "estudio-de-reformas", cambios: { negocio: { lema: "x".repeat(210 * 1024) } } });
+    const relleno = JSON.stringify({ perfilId: "estudio-de-remodelaciones", cambios: { negocio: { lema: "x".repeat(210 * 1024) } } });
     const porBytes = await config.POST(peticion("http://localhost/api/configuracion", relleno));
     expect(porBytes.status).toBe(413);
 
@@ -763,7 +763,7 @@ describe("rutas de configuración", () => {
     expect(r.headers.get("Cache-Control")).toBe("public, max-age=31536000, immutable");
     expect(Buffer.from(await r.arrayBuffer()).subarray(0, 4)).toEqual(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
 
-    const vieja = await GET(new Request("http://localhost/api/logo?perfil=estudio-de-reformas&v=otra"));
+    const vieja = await GET(new Request("http://localhost/api/logo?perfil=estudio-de-remodelaciones&v=otra"));
     expect(vieja.status).toBe(200);
     expect(vieja.headers.get("Cache-Control")).toBe("no-store");
     expect((await GET(new Request("http://localhost/api/logo?perfil=inmobiliaria&v=x"))).status).toBe(404);

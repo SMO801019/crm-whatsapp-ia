@@ -55,9 +55,9 @@ afterEach(() => {
   }
 });
 
-const llegada: Llegada = { leadId: "34612345678:estudio-de-reformas", nombre: "Laura", canal: "formulario", inicio: 1731312000123 };
+const llegada: Llegada = { leadId: "34612345678:estudio-de-remodelaciones", nombre: "Laura", canal: "formulario", inicio: 1731312000123 };
 const fallo: LlegadaFallida = {
-  leadId: "34612345678:estudio-de-reformas",
+  leadId: "34612345678:estudio-de-remodelaciones",
   nombre: "Laura",
   codigo: "meta.bienvenida",
   texto: "Meta aún no ha aprobado tu mensaje de bienvenida",
@@ -153,7 +153,7 @@ describe("bus de eventos", () => {
   it("la llegada sale al momento y nunca se junta con otra", () => {
     vi.useFakeTimers();
     const servidor = oir<EventoServidor>(escucharServidor);
-    const otra: Llegada = { ...llegada, leadId: "34600000000:estudio-de-reformas", nombre: "Pedro" };
+    const otra: Llegada = { ...llegada, leadId: "34600000000:estudio-de-remodelaciones", nombre: "Pedro" };
     avisarLlegada(llegada);
     avisarLlegada(otra);
     expect(servidor).toEqual([

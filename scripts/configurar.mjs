@@ -19,7 +19,7 @@ nextEnv.loadEnvConfig(process.cwd(), false, { info: () => {}, error: () => {} })
 const USO = [
   "Uso: node scripts/configurar.mjs [--url http://localhost:<puerto>] <acción>",
   "  --ver                                     cómo está configurado el CRM",
-  "  --sector reformas|inmobiliaria|clinica     cambia de tipo de negocio [--ejemplos sustituir|borrar]",
+  "  --sector reformas|inmobiliaria|clinica           cambia de tipo de negocio [--ejemplos sustituir|borrar]",
   "  --comprobar negocios/x.json               revisa un archivo de negocio sin guardar nada",
   "  --aplicar negocios/x.json                 aplica un negocio propio [--ejemplos sustituir|borrar]",
   "  --exportar x.json                         guarda el negocio activo en un archivo",
@@ -118,7 +118,7 @@ async function ver() {
 async function sector(id) {
   if (!["reformas", "inmobiliaria", "clinica"].includes(id)) salir("--sector va con reformas, inmobiliaria o clinica");
   const r = await pedir("/api/configuracion/sector", { destino: { sector: id }, ...ejemplosArg() });
-  const etiqueta = { reformas: "Reformas", inmobiliaria: "Inmobiliaria", clinica: "Clínica" }[id];
+  const etiqueta = { reformas: "Remodelaciones", inmobiliaria: "Inmobiliaria", clinica: "Clínica" }[id];
   console.log(`Listo: ahora el CRM es de ${etiqueta}`);
   for (const aviso of r.avisos ?? []) console.log(aviso);
 }

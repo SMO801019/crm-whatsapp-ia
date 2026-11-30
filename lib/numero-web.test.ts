@@ -24,7 +24,7 @@ describe("cifrasDeLaWeb", () => {
     expect(consultarPuente).not.toHaveBeenCalled();
   });
 
-  it("modo prueba: el móvil vinculado, nunca el de Meta", () => {
+  it("modo prueba: el celular vinculado, nunca el de Meta", () => {
     vi.mocked(modoWhatsApp).mockReturnValue("prueba");
     vi.mocked(numeroDelNegocio).mockReturnValue({ id: "1", texto: "+34 600 000 000", nombre: "Estudio", prueba: false });
     expect(cifrasDeLaWeb()).toBeNull();

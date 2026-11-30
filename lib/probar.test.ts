@@ -38,9 +38,9 @@ vi.mock("./bd", async (importOriginal) => ({
 
 // Lunes 2 nov 2026, 10:00 en Madrid.
 const AHORA = new Date("2026-11-02T09:00:00Z");
-const NEGOCIO = "Estudio de reformas";
+const NEGOCIO = "Estudio de remodelaciones";
 const PERFIL: Perfil = {
-  id: "estudio-de-reformas",
+  id: "estudio-de-remodelaciones",
   nombre: NEGOCIO,
   // agente.md es de cada instalación y no está en el repositorio: se parte de las instrucciones de reformas.
   instrucciones: readFileSync(path.join(__dirname, "..", "perfiles", "reformas.md"), "utf8"),
@@ -87,7 +87,7 @@ function usar(c: ConfiguracionResuelta = config()): void {
 
 type Prueba = PeticionPrueba["prueba"];
 function peticion(campos: Partial<Prueba> = {}, ...textos: string[]): PeticionPrueba {
-  const mensajes = textos.length ? textos.map((t, i) => ({ de: "cliente" as const, texto: t, ts: 1_000 + i })) : [{ de: "cliente" as const, texto: "Quiero reformar un baño", ts: 1_000 }];
+  const mensajes = textos.length ? textos.map((t, i) => ({ de: "cliente" as const, texto: t, ts: 1_000 + i })) : [{ de: "cliente" as const, texto: "Quiero remodelar un baño", ts: 1_000 }];
   return { prueba: { origen: "whatsapp", nombre: "Ana", estado: "nuevo", mensajes, datos: {}, huecosOfrecidos: [], ...campos } };
 }
 
@@ -108,10 +108,10 @@ afterEach(() => {
 
 describe("probarAsistente", () => {
   it("suma el uso de un intento descartado y uno bueno", async () => {
-    const m = modelo(texto("Perfecto, te espero el martes a las 11:15."), texto("¿Qué te gustaría reformar exactamente?"));
+    const m = modelo(texto("Perfecto, te espero el martes a las 11:15."), texto("¿Qué te gustaría remodelar exactamente?"));
     const r = await probarAsistente(peticion(), { modelo: m, ahora: AHORA });
     expect(r.decision).toBe("contesta");
-    expect(r.texto).toContain("¿Qué te gustaría reformar exactamente?");
+    expect(r.texto).toContain("¿Qué te gustaría remodelar exactamente?");
     expect(r.descartes).toHaveLength(1);
     expect(r.descartes[0]).toContain("11:15");
     expect(r.uso).toEqual({ entrada: 160, cacheLeida: 40, salida: 20 });
@@ -132,7 +132,7 @@ describe("probarAsistente", () => {
 
   it("la baja: baja sin llamar al modelo", async () => {
     const m = sinModelo();
-    const r = await probarAsistente(peticion({}, "Por favor, no me escribáis más"), { modelo: m, ahora: AHORA });
+    const r = await probarAsistente(peticion({}, "Por favor, no me escriban más"), { modelo: m, ahora: AHORA });
     expect(r.decision).toBe("baja");
     expect(r.texto).toContain("no te escribiremos más por aquí");
     expect(r.texto).toContain(`asistente virtual de ${NEGOCIO}`);
@@ -145,7 +145,7 @@ describe("probarAsistente", () => {
     const m = sinModelo();
     const p = peticion({ silenciadoEn: 2_000 });
     p.prueba.mensajes = [
-      { de: "cliente", texto: "No me escribáis más", ts: 1_000 },
+      { de: "cliente", texto: "No me escriban más", ts: 1_000 },
       { de: "agente", texto: "Entendido: no te escribiremos más por aquí.", ts: 1_500 },
       { de: "cliente", texto: "gracias", ts: 3_000 },
     ];
@@ -155,24 +155,24 @@ describe("probarAsistente", () => {
   });
 
   it("silenciado y una pregunta de verdad: permitir y contesta", async () => {
-    const m = modelo(texto("Claro, ¿qué te gustaría reformar?"));
+    const m = modelo(texto("Claro, ¿qué te gustaría remodelar?"));
     const p = peticion({ silenciadoEn: 2_000 });
     p.prueba.mensajes = [
-      { de: "cliente", texto: "No me escribáis más", ts: 1_000 },
+      { de: "cliente", texto: "No me escriban más", ts: 1_000 },
       { de: "agente", texto: "Entendido: no te escribiremos más por aquí. Soy el asistente virtual del estudio.", ts: 1_500 },
-      { de: "cliente", texto: "¿Al final cuándo podéis venir?", ts: 3_000 },
+      { de: "cliente", texto: "¿Al final cuándo pueden venir?", ts: 3_000 },
     ];
     const r = await probarAsistente(p, { modelo: m, ahora: AHORA });
     expect(r.decision).toBe("contesta");
     expect(r.mutaciones[0]).toEqual({ t: "permitir", leadId: `34000000000:${PERFIL.id}`, ts: AHORA.getTime(), por: "cliente" });
     expect(r.notas).toContain("Ha vuelto a escribir: a un cliente real se le volvería a contestar");
-    expect(r.texto).toBe("Claro, ¿qué te gustaría reformar?");
+    expect(r.texto).toBe("Claro, ¿qué te gustaría remodelar?");
     expect(m.doGenerateCalls).toHaveLength(1);
   });
 
-  it("borrad mis datos: persona con la frase fija y la nota, sin llamar al modelo", async () => {
+  it("borren mis datos: persona con la frase fija y la nota, sin llamar al modelo", async () => {
     const m = sinModelo();
-    const r = await probarAsistente(peticion({}, "Borrad mis datos, por favor"), { modelo: m, ahora: AHORA });
+    const r = await probarAsistente(peticion({}, "Borren mis datos, por favor"), { modelo: m, ahora: AHORA });
     expect(r.decision).toBe("persona");
     expect(r.persona).toBe("Pide que borres sus datos");
     expect(r.texto).toContain(`Se lo paso a ${NEGOCIO} para que borre tus datos.`);
@@ -184,14 +184,14 @@ describe("probarAsistente", () => {
 
     // Silenciado: se pasa igual, pero no se le escribe.
     const p = peticion({ silenciadoEn: 2_000 });
-    p.prueba.mensajes = [{ de: "cliente", texto: "Borrad mis datos", ts: 3_000 }];
+    p.prueba.mensajes = [{ de: "cliente", texto: "Borren mis datos", ts: 3_000 }];
     const callado = await probarAsistente(p, { modelo: m, ahora: AHORA });
     expect(callado).toMatchObject({ decision: "persona", texto: null, persona: "Pide que borres sus datos" });
   });
 
   it("borrar datos y baja: una sola respuesta y silencio", async () => {
     const m = sinModelo();
-    const r = await probarAsistente(peticion({}, "No me escribáis más. Y borrad mis datos."), { modelo: m, ahora: AHORA });
+    const r = await probarAsistente(peticion({}, "No me escriban más. Y borren mis datos."), { modelo: m, ahora: AHORA });
     expect(r.decision).toBe("persona");
     expect(r.mutaciones.map((x) => x.t)).toEqual(["estado", "silencio"]);
     expect(r.texto).toContain("para que borre tus datos");
@@ -219,7 +219,7 @@ describe("probarAsistente", () => {
 
     const p = peticion();
     p.prueba.mensajes = [
-      { de: "cliente", texto: "Quiero reformar un baño", ts: 1_000 },
+      { de: "cliente", texto: "Quiero remodelar un baño", ts: 1_000 },
       { de: "agente", texto: `Hola, soy el asistente virtual de ${NEGOCIO}. ¿Cuántos metros tiene?`, ts: 1_100 },
       { de: "cliente", texto: "Unos 6", ts: 1_200 },
     ];
@@ -227,7 +227,7 @@ describe("probarAsistente", () => {
     expect(segunda.texto).toBe("¿Para cuándo te gustaría empezar?");
   });
 
-  it("avisaría al móvil del dueño con el número entero", async () => {
+  it("avisaría al celular del dueño con el número entero", async () => {
     const m = modelo(
       herramienta("pasar_a_persona", { motivo: "Quiere hablar con una persona" }),
       texto("Entendido, te paso con un compañero del equipo, que te escribe en cuanto pueda."),
@@ -249,8 +249,8 @@ describe("probarAsistente", () => {
 
   it("nunca llama a enviarTexto ni a guardarMutaciones", async () => {
     await probarAsistente(peticion(), { modelo: modelo(texto("¿Cuántos metros tiene el baño?")), ahora: AHORA });
-    await probarAsistente(peticion({}, "Borrad mis datos"), { modelo: sinModelo(), ahora: AHORA });
-    await probarAsistente(peticion({}, "No me escribáis más"), { modelo: sinModelo(), ahora: AHORA });
+    await probarAsistente(peticion({}, "Borren mis datos"), { modelo: sinModelo(), ahora: AHORA });
+    await probarAsistente(peticion({}, "No me escriban más"), { modelo: sinModelo(), ahora: AHORA });
     await probarAsistente(peticion({}, "Quiero hablar con una persona"), {
       modelo: modelo(herramienta("pasar_a_persona", { motivo: "Lo pide" }), texto("Te paso con un compañero del equipo.")),
       ahora: AHORA,
@@ -301,8 +301,8 @@ describe("probarAsistente", () => {
     await falla(peticion({ estado: "cerrado" as never }), "Revisa la prueba: el estado del cliente no es válido");
     await falla(peticion({ datos: Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`d${i}`, "x"])) }), "Revisa la prueba: como mucho 20 datos");
     const hueco = { id: "2026-11-03T10:00", texto: "martes 3 nov a las 10:00" };
-    await falla(peticion({ huecosOfrecidos: Array(7).fill(hueco) }), "Revisa la prueba: como mucho 6 huecos ofrecidos");
-    await falla(peticion({ huecosOfrecidos: [{ id: "mañana", texto: "mañana" }] }), "Revisa la prueba: como mucho 6 huecos ofrecidos");
+    await falla(peticion({ huecosOfrecidos: Array(7).fill(hueco) }), "Revisa la prueba: como mucho 6 espacios ofrecidos");
+    await falla(peticion({ huecosOfrecidos: [{ id: "mañana", texto: "mañana" }] }), "Revisa la prueba: como mucho 6 espacios ofrecidos");
     await falla(peticion({ silenciadoEn: -3 }), "Revisa la prueba: la fecha del silencio no es válida");
     await falla(peticion({ silenciadoEn: 1.5 }), "Revisa la prueba: la fecha del silencio no es válida");
 
@@ -311,7 +311,7 @@ describe("probarAsistente", () => {
     await falla(peticion({ estado: "persona" }), "Espera un momento: has hecho muchas pruebas seguidas", 429);
   });
 
-  it("la cita de la prueba ocupa su hueco y no se lee la de otro intento", async () => {
+  it("la cita de la prueba ocupa su espacio y no se lee la de otro intento", async () => {
     const visita = { id: "2026-11-03T10:00", texto: "martes 3 nov a las 10:00" };
     vi.mocked(bd.leerReservas).mockResolvedValue([
       { huecoId: "2026-11-04T10:00", texto: "x", leadId: `34000000000:${PERFIL.id}`, nombre: "Ana", perfilNombre: NEGOCIO },

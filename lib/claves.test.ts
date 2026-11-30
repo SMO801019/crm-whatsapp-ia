@@ -19,7 +19,7 @@ import { escucharCambios } from "./eventos";
 
 vi.mock("./configuracion-servidor", () => ({
   configuracionActiva: vi.fn(async () => ({
-    perfil: { id: "reformas", nombre: "Reformas" },
+    perfil: { id: "reformas", nombre: "Remodelaciones" },
     config: { sistema: { asistente: {} }, calendario: { zona: "Europe/Madrid" } },
   })),
 }));
@@ -398,7 +398,7 @@ describe("/api/claves", () => {
     simularClaude(400, SIN_SALDO);
     const { status, datos } = await pedir("POST", { nombre: "ANTHROPIC_API_KEY", valor: "sk-ant-sin-saldo-1" });
     expect(status).toBe(200);
-    expect(datos).toEqual({ ok: false, guardada: true, error: "Tu cuenta de Anthropic no tiene saldo. Añádelo en Billing y pulsa Reintentar.", codigo: "claude.saldo" });
+    expect(datos).toEqual({ ok: false, guardada: true, error: "Tu cuenta de Anthropic no tiene saldo. Añádelo en Billing y presiona Reintentar.", codigo: "claude.saldo" });
     expect(process.env.ANTHROPIC_API_KEY).toBe("sk-ant-sin-saldo-1");
     expect(leerComoNext(leer()).ANTHROPIC_API_KEY).toBe("sk-ant-sin-saldo-1");
   });

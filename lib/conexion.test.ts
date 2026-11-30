@@ -49,12 +49,12 @@ describe("el cerrojo de la carpeta", () => {
     );
     expect(error).toBeInstanceOf(ErrorCrm);
     expect((error as ErrorCrm).codigo).toBe("bd.ocupada");
-    expect(explicarBd(error).titulo).toBe("Ya hay un CRM abierto con estos datos en este ordenador.");
+    expect(explicarBd(error).titulo).toBe("Ya hay un CRM abierto con estos datos en esta computadora.");
     // El cerrojo sigue siendo del otro.
     expect(JSON.parse(readFileSync(path.join(carpeta, ARCHIVO_CERROJO), "utf8")).pid).toBe(process.ppid);
   });
 
-  it("si el proceso que lo tenía ya no existe, se coge; al cerrar se suelta", async () => {
+  it("si el proceso que lo tenía ya no existe, se toma; al cerrar se suelta", async () => {
     const carpeta = carpetaNueva();
     const muerto = spawnSync(process.execPath, ["-e", ""]).pid;
     const archivo = path.join(carpeta, ARCHIVO_CERROJO);

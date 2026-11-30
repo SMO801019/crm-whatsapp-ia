@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   const cfg = await configuracionParaPintar();
   // Mientras le contesta el asistente, escribir a mano lo pisaría.
   if (cfg.sistema.asistente.activo && lead.estado !== "persona") {
-    return error(409, "Mientras le contesta tu asistente, no le escribas a mano: pulsa «Lo llevo yo»");
+    return error(409, "Mientras le contesta tu asistente, no le escribas a mano: presiona «Lo llevo yo»");
   }
   if (!ventana24h(lead, Date.now()).abierta) {
     return error(409, "Han pasado 24 h desde su último mensaje: WhatsApp solo deja escribirle con un mensaje aprobado.");

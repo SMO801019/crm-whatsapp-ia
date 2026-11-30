@@ -36,7 +36,7 @@ export function textoAviso(
   }
   const ultimo = recortar(ultimoMensaje ?? "", 160);
   if (ultimo) lineas.push(`Último mensaje: «${ultimo}»`);
-  lineas.push("", "Tu asistente ya no le contesta. Contéstale desde el panel del ordenador o llámale.");
+  lineas.push("", "Tu asistente ya no le contesta. Contéstale desde el panel de la computadora o llámale.");
   return lineas.join("\n");
 }
 
@@ -76,7 +76,7 @@ export async function avisarComercial(lead: Lead, motivo: string, ultimoMensaje:
     if (modoWhatsApp() === "prueba") {
       // Modo prueba: un mensaje normal desde el móvil vinculado, solo a un número de la lista. Sin mensaje aprobado.
       if (!aDondeAvisaElModoPrueba(telefono)) {
-        logAviso("Modo prueba: el aviso no sale porque tu móvil de los avisos no está en la lista de números permitidos");
+        logAviso("Modo prueba: el aviso no sale porque tu celular de los avisos no está en la lista de números permitidos");
         return;
       }
       const enPrueba = await enviarAviso(telefono, texto);

@@ -23,7 +23,7 @@ import { useEstado } from "./sistema";
 // puesta en marcha para luego, (1) la última llegada, en directo si está pasando, (2) quién te espera,
 // (3) las citas de hoy y mañana, (4) lo pendiente y (5) una línea con el mes. Nada se anima al entrar.
 
-const SEGUNDOS = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const SEGUNDOS = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 /** «2026-11-09» → «9 nov». */

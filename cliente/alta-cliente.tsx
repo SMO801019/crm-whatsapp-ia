@@ -181,7 +181,7 @@ function Dialogo({ prellenado }: { prellenado: Prellenado }) {
 
             <div>
               <label htmlFor={`${id}-movil`} className="mb-1.5 block text-[13px] leading-[18px] font-medium">
-                Móvil
+                Celular
               </label>
               <input
                 ref={campoMovil}

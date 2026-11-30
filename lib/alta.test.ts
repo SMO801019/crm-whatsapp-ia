@@ -26,8 +26,8 @@ const { ErrorWhatsApp, enviarPlantillaConVariables } = await import("./whatsapp"
 const { configuracionActiva } = await import("./configuracion-servidor");
 const { avisarLlegada, avisarLlegadaFallida } = await import("./eventos");
 
-const PERFIL: Perfil = { id: "estudio-de-reformas", nombre: "Estudio de reformas", instrucciones: "# Instrucciones", hash: "" };
-const NEGOCIO = "Estudio de reformas";
+const PERFIL: Perfil = { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", instrucciones: "# Instrucciones", hash: "" };
+const NEGOCIO = "Estudio de remodelaciones";
 
 function configuracion(cambiar?: (c: ConfiguracionResuelta) => void): ConfiguracionResuelta {
   const config = resolver({ perfil: { id: PERFIL.id, nombre: PERFIL.nombre, hash: "" }, guardada: GUARDADA_VACIA, entorno: { NOMBRE_NEGOCIO: NEGOCIO } });
@@ -62,7 +62,7 @@ afterEach(() => {
 });
 
 describe("darDeAlta", () => {
-  it("valida nombre, móvil y consentimiento con los textos del formulario y de + Cliente", async () => {
+  it("valida nombre, celular y consentimiento con los textos del formulario y de + Cliente", async () => {
     expect(await formulario({ nombre: "   " })).toEqual({ ok: false, status: 400, error: "Escribe tu nombre", campo: "nombre" });
     expect(await formulario({ telefono: "123" })).toEqual({ ok: false, status: 400, error: "Revisa el teléfono", campo: "telefono" });
     expect(await formulario({ permiso: false })).toEqual({
@@ -72,7 +72,7 @@ describe("darDeAlta", () => {
       campo: "consentimiento",
     });
     expect(await aMano({ nombre: "" })).toEqual({ ok: false, status: 400, error: "Escribe su nombre", campo: "nombre" });
-    expect(await aMano({ telefono: "abc" })).toEqual({ ok: false, status: 400, error: "Revisa el móvil", campo: "telefono" });
+    expect(await aMano({ telefono: "abc" })).toEqual({ ok: false, status: 400, error: "Revisa el celular", campo: "telefono" });
     expect(enviarPlantillaConVariables).not.toHaveBeenCalled();
     expect(avisarLlegada).not.toHaveBeenCalled();
     expect(await bd.contarLeads()).toBe(0);
@@ -100,7 +100,7 @@ describe("darDeAlta", () => {
     expect(lead?.actividad?.map((a) => a.texto)).toContain("Ha pedido que le escribamos por WhatsApp desde tu web");
   });
 
-  it("dos envíos al mismo móvil en 60 s mandan una sola bienvenida", async () => {
+  it("dos envíos al mismo celular en 60 s mandan una sola bienvenida", async () => {
     const [a, b] = await Promise.all([formulario(), formulario()]);
     expect([a, b]).toContainEqual({ ok: true, leadId: idDe("34612345678"), enviado: true });
     expect([a, b]).toContainEqual({ ok: true, leadId: idDe("34612345678"), enviado: false });
@@ -168,7 +168,7 @@ describe("darDeAlta", () => {
   });
 
   it("a mano sin permiso: se guarda con «Lo añadiste tú» y no se envía nada", async () => {
-    const r = await aMano({ quiere: "Reformar el baño" });
+    const r = await aMano({ quiere: "Remodelar el baño" });
     expect(r).toEqual({ ok: true, leadId: idDe("34612000111"), enviado: false });
     expect(enviarPlantillaConVariables).not.toHaveBeenCalled();
     expect(avisarLlegada).not.toHaveBeenCalled();
@@ -181,18 +181,18 @@ describe("darDeAlta", () => {
     const r = await aMano({ nombre: "Pau Prueba", telefono: "612 000 333", permiso: true });
     expect(r).toEqual({ ok: true, leadId: idDe("34612000333"), enviado: true });
     expect(avisarLlegada).toHaveBeenCalledWith(expect.objectContaining({ canal: "manual", nombre: "Pau" }));
-    expect(enviarPlantillaConVariables).toHaveBeenCalledWith("34612000333", { nombre: "solicitud_general", idioma: "es_ES", variables: ["Pau Prueba", NEGOCIO] });
+    expect(enviarPlantillaConVariables).toHaveBeenCalledWith("34612000333", { nombre: "solicitud_general", idioma: "es_MX", variables: ["Pau Prueba", NEGOCIO] });
     const lead = await bd.leerLead(idDe("34612000333"));
     expect(lead?.origen).toBe("manual");
     expect(lead?.mensajes).toHaveLength(1);
     expect(lead?.actividad?.map((a) => a.texto)).toEqual(["Lo añadiste tú", "Te ha dado permiso para escribirle por WhatsApp (lo has marcado tú)"]);
   });
 
-  it("a mano con un móvil que ya existe: 409 con el leadId", async () => {
+  it("a mano con un celular que ya existe: 409 con el leadId", async () => {
     await formulario({ telefono: "612 000 111", nombre: "Marta Soler" });
     vi.clearAllMocks();
     for (const permiso of [false, true]) {
-      expect(await aMano({ permiso })).toEqual({ ok: false, status: 409, error: "Ya tienes a Marta Soler con ese móvil", leadId: idDe("34612000111") });
+      expect(await aMano({ permiso })).toEqual({ ok: false, status: 409, error: "Ya tienes a Marta Soler con ese celular", leadId: idDe("34612000111") });
     }
     expect(enviarPlantillaConVariables).not.toHaveBeenCalled();
     expect(avisarLlegada).not.toHaveBeenCalled();
@@ -229,9 +229,9 @@ describe("darDeAlta", () => {
   });
 
   it("{{2}} nunca va vacío", async () => {
-    usar(configuracion((c) => (c.negocio.nombre = "  ")), { ...PERFIL, nombre: "Reformas Pérez" });
+    usar(configuracion((c) => (c.negocio.nombre = "  ")), { ...PERFIL, nombre: "Remodelaciones Pérez" });
     await formulario();
-    expect(vi.mocked(enviarPlantillaConVariables).mock.calls[0][1].variables).toEqual(["Laura Martínez", "Reformas Pérez"]);
+    expect(vi.mocked(enviarPlantillaConVariables).mock.calls[0][1].variables).toEqual(["Laura Martínez", "Remodelaciones Pérez"]);
 
     usar(configuracion((c) => (c.negocio.nombre = "")), { ...PERFIL, nombre: "" });
     await formulario({ telefono: "612 000 777" });
@@ -256,8 +256,8 @@ describe("darDeAlta", () => {
   });
 
   it("quiere va al campo principal", async () => {
-    await aMano({ quiere: "  Reformar el baño  " });
-    expect((await bd.leerLead(idDe("34612000111")))?.datos).toEqual({ tipo: "Reformar el baño" });
+    await aMano({ quiere: "  Remodelar el baño  " });
+    expect((await bd.leerLead(idDe("34612000111")))?.datos).toEqual({ tipo: "Remodelar el baño" });
 
     usar(configuracion((c) => (c.campos = c.campos.map((x) => ({ ...x, resumen: false })))));
     await aMano({ telefono: "612 000 222", quiere: "x".repeat(250) });

@@ -92,7 +92,7 @@ function contexto(cfg: ConfigAgente, lead: Lead, ofrecidos: Hueco[], fichas: Fic
     `- Datos ya guardados: ${datos || "ninguno"}. No los vuelvas a preguntar.`,
   ];
   if (ofrecidos.length > 0) {
-    lineas.push(`- Huecos que ya le has ofrecido: ${ofrecidos.map((h) => `${h.texto} (${h.id})`).join(" · ")}.`);
+    lineas.push(`- Espacios que ya le has ofrecido: ${ofrecidos.map((h) => `${h.texto} (${h.id})`).join(" · ")}.`);
   }
   if (lead.visita) lineas.push(`- ${cap(cita.singular)} ya ${fc.adj("reservad")}: ${lead.visita.texto}.`);
   lineas.push(
@@ -100,10 +100,10 @@ function contexto(cfg: ConfigAgente, lead: Lead, ofrecidos: Hueco[], fichas: Fic
     "## Cómo funciona este canal",
     "- Lo que escribas al final se envía tal cual por WhatsApp: un solo párrafo de texto, sin markdown, sin listas y sin saltos de línea.",
     "- Pide a la vez todas las herramientas que necesites en un mismo paso y luego escribe la respuesta.",
-    `- Antes de ofrecer huecos, pregunta lo que falte de tu lista «Qué preguntas», una cosa por mensaje, aunque ya se cumpla la condición de «${seccionCita}». Si el cliente no sabe algo, no insistas.`,
-    "- Excepción: lo marcado «solo si no ha quedado claro» no lo preguntes nunca; pasa directamente a ofrecer los huecos.",
-    `- Cuando se cumpla la condición de «${seccionCita}», usa ver_huecos sin parámetros y ofrece los dos huecos en ese mismo mensaje. No preguntes antes qué día o franja prefiere.`,
-    "- Si el cliente elige uno de los huecos ofrecidos («el primero», «el del viernes»), usa reservar_visita con su identificador antes de confirmar.",
+    `- Antes de ofrecer espacios, pregunta lo que falte de tu lista «Qué preguntas», una cosa por mensaje, aunque ya se cumpla la condición de «${seccionCita}». Si el cliente no sabe algo, no insistas.`,
+    "- Excepción: lo marcado «solo si no ha quedado claro» no lo preguntes nunca; pasa directamente a ofrecer los espacios.",
+    `- Cuando se cumpla la condición de «${seccionCita}», usa ver_huecos sin parámetros y ofrece los dos espacios en ese mismo mensaje. No preguntes antes qué día o franja prefiere.`,
+    "- Si el cliente elige uno de los espacios ofrecidos («el primero», «el del viernes»), usa reservar_visita con su identificador antes de confirmar.",
     "- Solo si el cliente pide otro día, otra hora o mañana/tarde, usa ver_huecos con eso (día en formato AAAA-MM-DD) y ofrece lo que devuelva. Nunca reserves algo que no te haya devuelto.",
     `- Si ya tiene ${cita.singular} y ${fc.lo} quiere cambiar, cuando elija ${fc.el} ${fc.adj("nuev")} usa reservar_visita: el sistema anula ${fc.el} anterior, así que nunca quedan dos. Confirma ${fc.el} ${fc.adj("nuev")} y dile que ${fc.el} anterior queda ${fc.adj("anulad")}. Si solo quiere anular${fc.lo}, usa cancelar_visita.`,
     "- Si se da alguna situación de «Pasar a una persona» de tus instrucciones, usa pasar_a_persona en ese mismo mensaje, sin preguntarle si quiere: decirlo sin la herramienta no avisa a nadie. Pedir hablar con una persona o estar molesto cuenta siempre. Ese mensaje es el último que escribes: despídete sin hacerle más preguntas.",
@@ -118,7 +118,7 @@ function contexto(cfg: ConfigAgente, lead: Lead, ofrecidos: Hueco[], fichas: Fic
     );
   }
   lineas.push(
-    "- Solo hablas del negocio y de lo que el cliente necesita de él. Si te piden otra cosa, dilo con amabilidad en una frase y vuelve a lo vuestro.",
+    "- Solo hablas del negocio y de lo que el cliente necesita de él. Si te piden otra cosa, dilo con amabilidad en una frase y vuelve a lo suyo.",
     "- No prometas recordatorios ni mensajes para más adelante: nadie los enviaría. Si necesita cambiar algo, que escriba por aquí.",
   );
   if (cfg.agente.trato === "usted") lineas.push("- Trata al cliente de usted, aunque más arriba diga otra cosa.");
@@ -206,7 +206,7 @@ async function intento(entrada: EntradaAgente, recordatorio?: string): Promise<I
     providerOptions: { anthropic: opcionesDelModelo(idModelo) },
     tools: {
       ver_huecos: tool({
-        description: `Devuelve huecos de ${cita.singular} reales y libres. Sin parámetros, los dos de siempre. Si el cliente pide un día, una hora o mañana/tarde, pásalo y devuelve los que cumplan. Ofrécelos tal cual, sin cambiar días ni horas.`,
+        description: `Devuelve espacios de ${cita.singular} reales y libres. Sin parámetros, los dos de siempre. Si el cliente pide un día, una hora o mañana/tarde, pásalo y devuelve los que cumplan. Ofrécelos tal cual, sin cambiar días ni horas.`,
         inputSchema: z.object({
           dia: z.string().optional().describe("Día que pide, en formato AAAA-MM-DD"),
           hora: z.string().optional().describe("Hora que pide, en formato HH:MM"),
@@ -219,9 +219,9 @@ async function intento(entrada: EntradaAgente, recordatorio?: string): Promise<I
         },
       }),
       reservar_visita: tool({
-        description: `Reserva ${fc.el} ${cita.singular} en uno de los huecos que devolvió ver_huecos. Solo acepta esos huecos. Si ya tenía ${fc.un} ${cita.singular}, ${fc.lo} anula y deja solo ${fc.el} ${fc.adj("nuev")}. Pasa el identificador, por ejemplo 2026-11-03T10:00.`,
+        description: `Reserva ${fc.el} ${cita.singular} en uno de los espacios que devolvió ver_huecos. Solo acepta esos espacios. Si ya tenía ${fc.un} ${cita.singular}, ${fc.lo} anula y deja solo ${fc.el} ${fc.adj("nuev")}. Pasa el identificador, por ejemplo 2026-11-03T10:00.`,
         inputSchema: z.object({
-          hueco: z.string().describe("Identificador del hueco elegido"),
+          hueco: z.string().describe("Identificador del espacio elegido"),
           piso: z.string().optional().describe(`Referencia ${del(catalogo)} ${catalogo.singular} que va a ver, si el negocio tiene catálogo. Por ejemplo P-101`),
         }),
         execute: async ({ hueco, piso }) => {
@@ -245,7 +245,7 @@ async function intento(entrada: EntradaAgente, recordatorio?: string): Promise<I
             if (r.nota) notaDevuelta = true;
             return {
               ok: false,
-              motivo: "Ese hueco no existe o ya no está libre. No lo confirmes y ofrece estos.",
+              motivo: "Ese espacio no existe o ya no está libre. No lo confirmes y ofrece estos.",
               huecos_reales: ofrecer(r.huecos),
               ...(r.nota ? { nota: r.nota } : {}),
             };

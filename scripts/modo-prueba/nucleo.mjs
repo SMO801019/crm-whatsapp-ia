@@ -166,7 +166,7 @@ export async function arrancarNucleo(o) {
       }
 
       if (req.method === "POST" && ruta === "/desvincular") {
-        await conexion.cerrarSesion().catch((error) => o.log(`No se ha podido cerrar la sesión en el móvil: ${error?.message ?? error}`));
+        await conexion.cerrarSesion().catch((error) => o.log(`No se ha podido cerrar la sesión en el celular: ${error?.message ?? error}`));
         Object.assign(estado, { fase: "parado", qr: null, numero: null, error: null });
         return json(200, { ok: true });
       }

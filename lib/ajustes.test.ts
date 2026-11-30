@@ -89,7 +89,7 @@ describe("vistaPreviaHuecos", () => {
   const AHORA = new Date("2026-11-11T09:00:00Z");
   const reglas = (r: Partial<ReglasAgenda> = {}): ReglasAgenda => ({ ...REGLAS_POR_DEFECTO, horas: [...REGLAS_POR_DEFECTO.horas], diasAbiertos: [...REGLAS_POR_DEFECTO.diasAbiertos], cerrados: [], ...r });
 
-  it("con dos huecos o más, ofrece los dos que daría el asistente", () => {
+  it("con dos espacios o más, ofrece los dos que daría el asistente", () => {
     const r = reglas();
     const [a, b] = verHuecos([], AHORA, r);
     expect(vistaPreviaHuecos([], AHORA, r)).toBe(`Si alguien pidiera cita ahora, le ofrecería: ${a.texto} o ${b.texto}`);
@@ -104,22 +104,22 @@ describe("vistaPreviaHuecos", () => {
     expect(a.texto).toBe("jueves 12 nov a las 12:30");
   });
 
-  it("con un solo hueco, solo ese", () => {
+  it("con un solo espacio, solo ese", () => {
     const r = reglas({ horas: ["10:00"], diasAbiertos: [4], diasVista: 1 });
     expect(vistaPreviaHuecos([], AHORA, r)).toBe("Si alguien pidiera cita ahora, le ofrecería: jueves 12 nov a las 10:00");
   });
 
-  it("sin huecos libres, lo dice", () => {
+  it("sin espacios libres, lo dice", () => {
     const r = reglas({ horas: ["10:00"], diasAbiertos: [4], diasVista: 1 });
     const reservas: Reserva[] = [{ huecoId: "2026-11-12T10:00", texto: "jueves 12 nov a las 10:00", leadId: "l1", nombre: "Ana", perfilNombre: "Ana" }];
-    expect(vistaPreviaHuecos(reservas, AHORA, r)).toBe("Con este horario no hay huecos en las próximas semanas");
-    expect(vistaPreviaHuecos([], AHORA, reglas({ diasAbiertos: [] }))).toBe("Con este horario no hay huecos en las próximas semanas");
+    expect(vistaPreviaHuecos(reservas, AHORA, r)).toBe("Con este horario no hay espacios en las próximas semanas");
+    expect(vistaPreviaHuecos([], AHORA, reglas({ diasAbiertos: [] }))).toBe("Con este horario no hay espacios en las próximas semanas");
   });
 });
 
 describe("informacionDe", () => {
   const TEXTO = [
-    "# Asistente de WhatsApp · Reformas Norte",
+    "# Asistente de WhatsApp · Remodelaciones Norte",
     "",
     "## Quién eres",
     "El asistente.",
@@ -127,19 +127,19 @@ describe("informacionDe", () => {
     "## Información que puedes dar tal cual",
     "",
     "  Abrimos de 9 a 18.",
-    "Reformas desde 6.000 €.  ",
+    "Remodelaciones desde 6.000 €.  ",
     "",
     "## Cuándo pasar a una persona",
     "Si pide hablar con alguien.",
   ].join("\n");
 
   it("sin la sección, cadena vacía", () => {
-    expect(informacionDe("# Asistente de WhatsApp · Reformas Norte\n\n## Quién eres\nEl asistente.")).toBe("");
+    expect(informacionDe("# Asistente de WhatsApp · Remodelaciones Norte\n\n## Quién eres\nEl asistente.")).toBe("");
     expect(informacionDe("")).toBe("");
   });
 
   it("devuelve el cuerpo recortado y se para en el siguiente ## ", () => {
-    expect(informacionDe(TEXTO)).toBe("Abrimos de 9 a 18.\nReformas desde 6.000 €.");
+    expect(informacionDe(TEXTO)).toBe("Abrimos de 9 a 18.\nRemodelaciones desde 6.000 €.");
   });
 
   it("encuentra el título con otras mayúsculas y sin acentos", () => {
@@ -152,7 +152,7 @@ describe("informacionDe", () => {
 
   it("ida y vuelta con conSeccion", () => {
     expect(informacionDe(conSeccion(TEXTO, "Información que puedes dar tal cual", "X"))).toBe("X");
-    const sinSeccion = "# Asistente de WhatsApp · Reformas Norte\n\n## Quién eres\nEl asistente.\n";
+    const sinSeccion = "# Asistente de WhatsApp · Remodelaciones Norte\n\n## Quién eres\nEl asistente.\n";
     expect(informacionDe(conSeccion(sinSeccion, "Información que puedes dar tal cual", "Precios: desde 50 €"))).toBe("Precios: desde 50 €");
   });
 });

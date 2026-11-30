@@ -118,7 +118,7 @@ function escribir(c: ConfigModoPrueba): ConfigModoPrueba {
 
 /** Elige el modo prueba (el dueño ha marcado «Entiendo que es solo para probar»). Conserva la lista que hubiera. */
 export function activarModoPrueba(ahora = Date.now()): ConfigModoPrueba {
-  if (modoServidor()) throw new Error("El modo prueba solo funciona en este ordenador");
+  if (modoServidor()) throw new Error("El modo prueba solo funciona en esta computadora");
   const antes = leerModoPrueba();
   return escribir({ version: 1, modo: "prueba", secreto: antes?.secreto ?? randomBytes(32).toString("base64url"), permitidos: antes?.permitidos ?? [], aceptadoEn: ahora });
 }

@@ -41,13 +41,14 @@ export const PRESETS: Record<SectorPreset, Preset> = {
 };
 
 export const SECTOR_DE_PERFIL: Record<string, Exclude<SectorPreset, "generico">> = {
-  "estudio-de-reformas": "reformas",
+  "estudio-de-remodelaciones": "reformas",
+  "estudio-de-reformas": "reformas", // el nombre de la versión de España
   inmobiliaria: "inmobiliaria",
   clinica: "clinica",
 };
 
 /** Ids de perfil que no puede tomar un negocio nuevo: el de los ejemplos y los de los tres presets. */
-export const PERFILES_RESERVADOS: ReadonlySet<string> = new Set(["ejemplo", "estudio-de-reformas", "inmobiliaria", "clinica"]);
+export const PERFILES_RESERVADOS: ReadonlySet<string> = new Set(["ejemplo", "estudio-de-remodelaciones", "estudio-de-reformas", "inmobiliaria", "clinica"]);
 
 export interface Entorno { NOMBRE_NEGOCIO?: string; PLANTILLA?: string; PLANTILLA_IDIOMA?: string }
 
@@ -139,7 +140,7 @@ function resolverSinRed(e: { perfil: { id: string; nombre: string; hash: string 
   if (plantillaGuardada && "plantilla" in plantillaGuardada) plantilla = plantillaGuardada.plantilla;
   else if (base === "reformas" && (env.PLANTILLA || env.PLANTILLA_IDIOMA)) {
     const n = env.PLANTILLA || "solicitud_recibida";
-    plantilla = { nombre: n, idioma: env.PLANTILLA_IDIOMA || "es_ES", texto: Object.hasOwn(CUERPOS_CONOCIDOS, n) ? CUERPOS_CONOCIDOS[n] : CUERPO_POR_DEFECTO };
+    plantilla = { nombre: n, idioma: env.PLANTILLA_IDIOMA || "es_MX", texto: Object.hasOwn(CUERPOS_CONOCIDOS, n) ? CUERPOS_CONOCIDOS[n] : CUERPO_POR_DEFECTO };
   } else plantilla = p.plantilla;
 
   // 3. El calendario, por revisarReglas con el del preset debajo
@@ -206,16 +207,16 @@ export function resolver(e: { perfil: { id: string; nombre: string; hash: string
     const perfil =
       esObjeto(e) && esObjeto(e.perfil) && typeof e.perfil.id === "string" && typeof e.perfil.nombre === "string" && typeof e.perfil.hash === "string"
         ? (e.perfil as { id: string; nombre: string; hash: string })
-        : { id: "estudio-de-reformas", nombre: "Estudio de reformas", hash: "" };
+        : { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", hash: "" };
     try {
       return resolverSinRed({ perfil, guardada: GUARDADA_VACIA, entorno: {} });
     } catch {
-      return resolverSinRed({ perfil: { id: "estudio-de-reformas", nombre: "Estudio de reformas", hash: "" }, guardada: GUARDADA_VACIA, entorno: {} });
+      return resolverSinRed({ perfil: { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", hash: "" }, guardada: GUARDADA_VACIA, entorno: {} });
     }
   }
 }
 
 /** Reformas, sin nada guardado y sin entorno. */
 export function configuracionPorDefecto(): ConfiguracionResuelta {
-  return resolver({ perfil: { id: "estudio-de-reformas", nombre: "Estudio de reformas", hash: "" }, guardada: GUARDADA_VACIA, entorno: {} });
+  return resolver({ perfil: { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", hash: "" }, guardada: GUARDADA_VACIA, entorno: {} });
 }

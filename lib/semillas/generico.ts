@@ -30,8 +30,8 @@ const creacion = (od: number, hora: string): AnclaSemilla => ({ desde: "creacion
 /** Lo que ofrece un negocio sin servicios propios. */
 export const SERVICIOS_GENERICOS = ["Primera consulta", "Presupuesto", "Seguimiento"];
 
-const OFERTA = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál te va mejor?";
-const LIBRES = "Te propongo el {libre1} o el {libre2}. ¿Cuál te va mejor?";
+const OFERTA = "Te propongo el {hueco1} o el {hueco2}. ¿Cuál te queda mejor?";
+const LIBRES = "Te propongo el {libre1} o el {libre2}. ¿Cuál te queda mejor?";
 const NECESITA = "¿Qué necesitas, en una frase?";
 const CUANDO = "¿Para cuándo lo necesitas?";
 const PASE = "te paso con una persona del equipo, que te escribe en cuanto pueda.";
@@ -68,9 +68,9 @@ export function conversacionesGenericas(servicios: string[], v: Vocabulario): Co
         a("Perfecto. " + OFERTA),
         c("El primero"),
         a(CONFIRMA),
-        c("Gracias por atenderme. ¿Me pasáis el presupuesto por escrito?", { en: visita(0, "13:30") }),
+        c("Gracias por atenderme. ¿Me pasan el presupuesto por escrito?", { en: visita(0, "13:30") }),
         tu("¡Claro, Marta! Te lo mando por email esta tarde."),
-        c("Lo he visto y me encaja. ¿Cómo os pago la señal?", { en: visita(2, "11:00") }),
+        c("Lo he visto y me encaja. ¿Cómo les pago el anticipo?", { en: visita(2, "11:00") }),
         tu("¡Genial! Son 300 € de señal; te paso los datos por email."),
         c("Hecha la transferencia", { en: visita(3, "10:20") }),
         tu("Recibida, Marta. ¡Muchas gracias!"),
@@ -91,7 +91,7 @@ export function conversacionesGenericas(servicios: string[], v: Vocabulario): Co
         a("¡Hola! {presentacion}Claro. " + NECESITA),
         c(`${s(1)}, por favor.`),
         a("Perfecto. " + CUANDO),
-        c("Sin prisa, cuando podáis"),
+        c("Sin prisa, cuando puedan"),
         a("Genial. " + OFERTA),
         c("El segundo"),
         a(CONFIRMA),
@@ -118,7 +118,7 @@ export function conversacionesGenericas(servicios: string[], v: Vocabulario): Co
         a("Perfecto. " + OFERTA),
         c("El primero"),
         a(CONFIRMA),
-        c("Gracias por atenderme. ¿Me mandáis el presupuesto?", { en: visita(0, "12:10") }),
+        c("Gracias por atenderme. ¿Me mandan el presupuesto?", { en: visita(0, "12:10") }),
         tu("¡Gracias a ti, Lidia! Te lo mando por email."),
         c("Perfecto, quedo atenta"),
         tu("Enviado. Cualquier duda, me dices por aquí."),
@@ -192,7 +192,7 @@ export function conversacionesGenericas(servicios: string[], v: Vocabulario): Co
       mensajes: [
         c("Hola, ¿cuánto cuesta?"),
         a("¡Hola! {presentacion}Depende de lo que necesites. " + NECESITA),
-        c("Era solo para saber el precio. No me escribáis más", { baja: true }),
+        c("Era solo para saber el precio. No me escriban más", { baja: true }),
         a("{baja}"),
       ],
     },
@@ -230,7 +230,7 @@ export function conversacionesGenericas(servicios: string[], v: Vocabulario): Co
       canal: "whatsapp", estado: "conversacion", tipo: s(1), variante: 4, nombre: "Tomás", dia: -7, hora: "16:30",
       datos: { necesidad: s(1), plazo: "Esta semana" },
       mensajes: [
-        c("Buenas, ¿tenéis hueco esta semana?"),
+        c("Buenas, ¿tienen espacio esta semana?"),
         a("¡Buenas! {presentacion}" + NECESITA),
         c(`${s(1)}, por favor.`),
         a("Perfecto. " + LIBRES),
@@ -322,7 +322,7 @@ export function conversacionesGenericas(servicios: string[], v: Vocabulario): Co
       datos: {}, motivo: "Publicidad de una agencia",
       mensajes: [
         c("¡Hola! Somos una agencia y ayudamos a negocios como el tuyo a conseguir más clientes con anuncios. ¿Hablamos 10 minutos?"),
-        a("¡Hola! {presentacion}Gracias por escribirnos, pero ahora mismo no nos interesa. ¡Que vaya bien!"),
+        a("¡Hola! {presentacion}Gracias por escribirnos, pero ahorita no nos interesa. ¡Que vaya bien!"),
       ],
     },
   ];

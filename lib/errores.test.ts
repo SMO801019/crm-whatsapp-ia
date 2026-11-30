@@ -6,7 +6,7 @@ const OTRA_VEZ = "Vuelve a intentarlo en un momento.";
 // Código, título, solución y paso, tal cual la tabla del contrato.
 const TABLA: [CodigoError, string, string, string | undefined][] = [
   ["meta.token", "El token de Meta no vale o ha caducado", "Pega el token permanente del usuario del sistema, no el de la pantalla de inicio de Meta, que caduca en 24 h.", "whatsapp"],
-  ["meta.lista", "Ese móvil no está en la lista de prueba de Meta", "Añádelo en tu app de Meta (WhatsApp → Configuración de la API) y vuelve a enviar.", "primer"],
+  ["meta.lista", "Ese celular no está en la lista de prueba de Meta", "Añádelo en tu app de Meta (WhatsApp → Configuración de la API) y vuelve a enviar.", "primer"],
   ["meta.variables", "El mensaje aprobado no recibe los datos que espera", "Revisa en Ajustes → Avanzado que el texto lleve {{1}} y {{2}}.", undefined],
   ["meta.bienvenida", "Meta aún no ha aprobado tu mensaje de bienvenida", "Mientras tanto tu asistente contesta a quien te escriba por WhatsApp. Míralo en Ajustes → Conexiones.", "primer"],
   ["meta.ventana", "Han pasado más de 24 h desde su último mensaje", "WhatsApp solo deja escribirle con un mensaje aprobado.", undefined],
@@ -16,13 +16,13 @@ const TABLA: [CodigoError, string, string, string | undefined][] = [
   ["meta.permisos", "Tu token no tiene permiso para esto", "Dale al usuario del sistema los permisos de WhatsApp de tu app y vuelve a pegar el token.", "whatsapp"],
   ["meta.otro", "Meta ha rechazado el envío", OTRA_VEZ, undefined],
   ["claude.clave", "Esa clave no es válida", "Cópiala otra vez de platform.claude.com → API Keys.", "claude"],
-  ["claude.saldo", "Tu cuenta de Anthropic no tiene saldo", "Añádelo en Billing y pulsa Reintentar.", "claude"],
+  ["claude.saldo", "Tu cuenta de Anthropic no tiene saldo", "Añádelo en Billing y presiona Reintentar.", "claude"],
   ["claude.modelo", "Tu clave no tiene acceso a ese modelo", "Elige el otro modelo en Ajustes → Avanzado.", undefined],
-  ["claude.ocupado", "Claude está saturado ahora mismo", OTRA_VEZ, undefined],
+  ["claude.ocupado", "Claude está saturado ahorita", OTRA_VEZ, undefined],
   ["ngrok.token", "Esa clave de ngrok no vale", "Cópiala de dashboard.ngrok.com → Your Authtoken.", "whatsapp"],
-  ["ngrok.ocupado", "Tu túnel ya está abierto en otro ordenador", "Ciérralo allí y vuelve a intentarlo.", "whatsapp"],
+  ["ngrok.ocupado", "Tu túnel ya está abierto en otra computadora", "Ciérralo allí y vuelve a intentarlo.", "whatsapp"],
   ["ngrok.dominio", "Ese dominio de ngrok no es de tu cuenta", "Usa el de tu cuenta o pide ayuda a quien te lo instaló.", "whatsapp"],
-  ["bd.ocupada", "Ya hay un CRM abierto con estos datos en este ordenador.", "Ciérralo antes de abrir otro.", undefined],
+  ["bd.ocupada", "Ya hay un CRM abierto con estos datos en esta computadora.", "Ciérralo antes de abrir otro.", undefined],
   ["bd.conexion", "El CRM no llega a tus datos", "Revisa la conexión a internet; si usas Supabase, que el proyecto no esté en pausa.", undefined],
   ["red", "Sin conexión con el servidor", OTRA_VEZ, undefined],
   ["sesion", "Tienes que entrar con tu contraseña", "", undefined],
@@ -147,7 +147,7 @@ describe("ErrorCrm", () => {
     expect(e).toBeInstanceOf(Error);
     expect(e.name).toBe("ErrorCrm");
     expect(e.codigo).toBe("bd.ocupada");
-    expect(e.message).toBe("Ya hay un CRM abierto con estos datos en este ordenador.");
+    expect(e.message).toBe("Ya hay un CRM abierto con estos datos en esta computadora.");
   });
 
   it("con detalle, el detalle es el mensaje", () => {

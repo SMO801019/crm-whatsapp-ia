@@ -17,7 +17,7 @@ describe("Lo que tienes que hacer en Meta", () => {
     const lineas = PASOS_META.map(linea);
     expect(lineas).toContain(PUBLICA);
     const publica = lineas.indexOf(PUBLICA);
-    expect(lineas.findIndex((l) => l.startsWith("Añade tu móvil a la lista de prueba."))).toBe(publica - 1);
+    expect(lineas.findIndex((l) => l.startsWith("Añade tu celular a la lista de prueba."))).toBe(publica - 1);
     expect(lineas.slice(publica + 1).every((l) => !/modo Live/.test(l))).toBe(true);
   });
 

@@ -49,7 +49,7 @@ async function guardarConAviso(nombre: NombreClave, valor: string, e: ErrorExpli
 
 /** «12 de noviembre a las 10:30» en la zona del negocio. */
 function fecha(segundos: number, zona: string): string {
-  const partes = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona }).formatToParts(new Date(segundos * 1000));
+  const partes = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona }).formatToParts(new Date(segundos * 1000));
   const parte = (tipo: string) => partes.find((p) => p.type === tipo)?.value ?? "";
   return `${parte("day")} de ${parte("month")} a las ${parte("hour")}:${parte("minute")}`;
 }
@@ -151,7 +151,7 @@ async function claveNgrok(valor: string): Promise<Respuesta> {
   const publica = process.env.CRM_URL_PUBLICA?.trim();
   if (publica) return Response.json({ ...listo, nota: `No hace falta túnel: los mensajes llegan a ${publica}` });
   const tunel = await abrirTunel({ token: valor });
-  if (tunel.abierto) return Response.json({ ...listo, nota: "Túnel abierto: los mensajes llegan a este ordenador" });
+  if (tunel.abierto) return Response.json({ ...listo, nota: "Túnel abierto: los mensajes llegan a esta computadora" });
   const error = tunel.error ?? explicar("desconocido");
   if (error.codigo === "ngrok.token") {
     if (anterior) await guardarClave("NGROK_AUTHTOKEN", anterior);

@@ -110,7 +110,7 @@ export async function crearConexionBaileys(eventos, o) {
         if (parando) return;
         if (codigo === DisconnectReason.loggedOut) {
           // Desvinculado desde el móvil: la sesión ya no vale. Se borra y sale un QR nuevo.
-          o.log("El móvil ha desvinculado el modo prueba: hace falta escanear otra vez el QR");
+          o.log("El celular ha desvinculado el modo prueba: hace falta escanear otra vez el QR");
           rmSync(o.sesion, { recursive: true, force: true });
         }
         eventos.alCambiar({ fase: "conectando", qr: null, numero: null, error: null });

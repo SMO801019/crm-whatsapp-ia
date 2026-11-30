@@ -37,7 +37,7 @@ const MODO_PRUEBA = process.argv.includes("--modo-prueba");
 const NUEVO = process.argv.includes("--nuevo") || MODO_PRUEBA;
 const FRASE_BAJA = "Entendido: no te escribiremos más por aquí. Si algún día lo necesitas, escríbenos y te atendemos.";
 const CUERPO_GENERAL = "Hola {{1}}, soy el asistente virtual de {{2}}. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?";
-const FINAL_DEL_AVISO = "Tu asistente ya no le contesta. Contéstale desde el panel del ordenador o llámale.";
+const FINAL_DEL_AVISO = "Tu asistente ya no le contesta. Contéstale desde el panel de la computadora o llámale.";
 /** Lo que nunca puede salir en una respuesta de la app: los valores de prueba de las claves. */
 const CLAVES_DE_PRUEBA = ["clave-de-prueba", "token-de-prueba", "secreto-de-prueba", "ngrok-de-prueba", "verifica-de-prueba"];
 const PNG_1X1 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
@@ -288,7 +288,7 @@ const portada = async () => {
   const r = await fetch(`${APP}/`, { cache: "no-store" });
   return { status: r.status, html: await r.text() };
 };
-const MENSAJE_REFORMAS = "Hola, quiero pedir presupuesto para una reforma.";
+const MENSAJE_REFORMAS = "Hola, quiero pedir presupuesto para una remodelación.";
 const ENLACE_REFORMAS = `https://wa.me/34600000000?text=${encodeURIComponent(MENSAJE_REFORMAS)}`;
 const conFormulario = (html) => html.includes('name="demo-nombre"') && html.includes("<form");
 
@@ -392,7 +392,7 @@ async function modoNormal() {
 async function configuracionYTipoDeNegocio() {
   seccion("Configuración y tipo de negocio");
   const inicial = await getJson("/api/configuracion");
-  comprobar("empieza como reformas", inicial?.activa?.sector === "reformas" && inicial?.activa?.perfil?.id === "estudio-de-reformas", `${inicial?.activa?.sector} · ${inicial?.activa?.perfil?.id}`);
+  comprobar("empieza como remodelaciones", inicial?.activa?.sector === "reformas" && inicial?.activa?.perfil?.id === "estudio-de-remodelaciones", `${inicial?.activa?.sector} · ${inicial?.activa?.perfil?.id}`);
 
   const cambio = await postJson("/api/configuracion/sector", { destino: { sector: "clinica" }, ejemplos: "sustituir" });
   comprobar("cambia a clínica", cambio.status === 200, String(cambio.status));
@@ -412,7 +412,7 @@ async function configuracionYTipoDeNegocio() {
 
   const limpieza = await turno("34610010101", "Quiero una limpieza");
   const horas = [...limpieza.matchAll(/a las (\d\d):(\d\d)/g)];
-  comprobar("ofrece dos huecos de la rejilla de 30 minutos", horas.length === 2 && horas.every((h) => h[2] === "00" || h[2] === "30"), limpieza);
+  comprobar("ofrece dos espacios de la rejilla de 30 minutos", horas.length === 2 && horas.every((h) => h[2] === "00" || h[2] === "30"), limpieza);
   const { ultimaPeticion } = await registro();
   comprobar(
     "Claude recibe las instrucciones de la clínica",
@@ -491,10 +491,10 @@ async function configuracionYTipoDeNegocio() {
   estado = await estadoApp();
   bd = await datos();
   comprobar(
-    "de vuelta a reformas, con sus ejemplos",
+    "de vuelta a remodelaciones, con sus ejemplos",
     vuelta.status === 200 &&
       estado?.configuracion?.sector === "reformas" &&
-      estado?.configuracion?.negocio?.nombre === "Estudio de reformas" &&
+      estado?.configuracion?.negocio?.nombre === "Estudio de remodelaciones" &&
       estado?.configuracion?.plantilla?.nombre === "solicitud_general" &&
       Object.values(bd.leads).some((l) => l.ejemplo),
     `${estado?.configuracion?.sector} · ${estado?.configuracion?.negocio?.nombre} · ${estado?.configuracion?.plantilla?.nombre}`,
@@ -510,14 +510,14 @@ async function formularioYPlantilla() {
   comprobar("responde OK", respuesta.ok && cuerpo.ok);
   comprobar("menos de 5 s", Date.now() - inicio < 5_000);
   comprobar("pone +34 si no lleva prefijo", plantillas.length === 1, String(plantillas.length));
-  comprobar("plantilla general en español", plantillas[0]?.template?.name === "solicitud_general" && plantillas[0]?.template?.language?.code === "es_ES", plantillas[0]?.template?.name);
+  comprobar("plantilla general en español", plantillas[0]?.template?.name === "solicitud_general" && plantillas[0]?.template?.language?.code === "es_MX", plantillas[0]?.template?.name);
   const valores = parametros(plantillas[0]);
-  comprobar("variables {{1}} y {{2}}", valores[0] === "Laia" && valores[1] === "Estudio de reformas", String(valores));
+  comprobar("variables {{1}} y {{2}}", valores[0] === "Laia" && valores[1] === "Estudio de remodelaciones", String(valores));
   const lead = await leadDe("34612345678");
   comprobar("el lead queda guardado y abre con la plantilla", lead?.origen === "formulario" && lead?.mensajes?.[0]?.plantilla === true);
   const texto = (await estadoApp())?.configuracion?.plantilla?.texto ?? "";
   const primero = lead?.mensajes?.[0];
-  comprobar("el primer mensaje es la plantilla rellenada", !!texto && primero?.texto === rellenar(texto, ["Laia", "Estudio de reformas"]), primero?.texto);
+  comprobar("el primer mensaje es la plantilla rellenada", !!texto && primero?.texto === rellenar(texto, ["Laia", "Estudio de remodelaciones"]), primero?.texto);
   comprobar("con su nombre en Meta y su entrega", primero?.nombrePlantilla === "solicitud_general" && !!primero?.entrega, `${primero?.nombrePlantilla} · ${primero?.entrega}`);
   comprobar("el historial dice de dónde viene", historial(lead).includes("Ha pedido que le escribamos por WhatsApp desde tu web"), JSON.stringify(historial(lead)));
   comprobar("guarda los datos del formulario", lead?.email === "a@b.es" && lead?.zona === "Eixample");
@@ -543,11 +543,11 @@ async function botonDeWhatsApp() {
   comprobar("GET / lleva el enlace de wa.me con el mensaje codificado", !!conBoton, html.match(/https:\/\/wa\.me\/[^"]*/)?.[0] ?? "sin enlace");
   comprobar("y no lleva el formulario", !conFormulario(html));
   comprobar(
-    "«Escríbenos por WhatsApp», «Abrir WhatsApp» y su QR para el móvil",
-    html.includes("Escríbenos por WhatsApp") && html.includes("Abrir WhatsApp") && html.includes("Escanéalo con tu móvil") && html.includes("data:image/svg+xml"),
+    "«Escríbenos por WhatsApp», «Abrir WhatsApp» y su QR para el celular",
+    html.includes("Escríbenos por WhatsApp") && html.includes("Abrir WhatsApp") && html.includes("Escanéalo con tu celular") && html.includes("data:image/svg+xml"),
   );
   comprobar("el enlace abre en otra pestaña", new RegExp(`href="${ENLACE_REFORMAS.replace(/[.?]/g, "\\$&")}"[^>]*target="_blank"[^>]*rel="noopener noreferrer"`).test(html));
-  comprobar("«Cómo funciona» cuenta que escribe el cliente", html.includes("Nos escribes por WhatsApp") && !html.includes("Rellenar el formulario") && !html.includes("Envías la solicitud"));
+  comprobar("«Cómo funciona» cuenta que escribe el cliente", html.includes("Nos escribes por WhatsApp") && !html.includes("Llenar el formulario") && !html.includes("Envías la solicitud"));
 
   const aFormulario = await api("/api/configuracion", { perfilId, cambios: { web: { entrada: "formulario" } } });
   comprobar("se cambia al formulario", aFormulario.status === 200, aFormulario.texto.slice(0, 200));
@@ -555,7 +555,7 @@ async function botonDeWhatsApp() {
     const p = await portada();
     return conFormulario(p.html) ? p : null;
   }, 5_000);
-  comprobar("con el formulario, GET / lo enseña como siempre", !!formulario && formulario.html.includes("Rellenar el formulario") && !formulario.html.includes("https://wa.me/"));
+  comprobar("con el formulario, GET / lo enseña como siempre", !!formulario && formulario.html.includes("Llenar el formulario") && !formulario.html.includes("https://wa.me/"));
   const vuelta = await api("/api/configuracion", { perfilId, cambios: { web: { entrada: "whatsapp" } } });
   const deNuevo = await hasta(async () => {
     const p = await portada();
@@ -579,7 +579,7 @@ async function botonDeWhatsApp() {
   comprobar("el CSV dice «Tu web, por WhatsApp»", (await fetch(`${APP}/api/exportar`).then((r) => r.text())).includes("Tu web, por WhatsApp"));
 
   const otro = "34610000302";
-  await escribir(otro, "Hola, ¿hacéis reformas de baños?");
+  await escribir(otro, "Hola, ¿hacen remodelaciones de baños?");
   await respuestas(otro);
   const normal = await hasta(() => leadDe(otro));
   comprobar("otro primer mensaje es un WhatsApp normal", normal?.origen === "whatsapp" && normal?.fuente === undefined, JSON.stringify(normal?.fuente));
@@ -597,14 +597,14 @@ async function webhook() {
 }
 
 async function conversacionDeReformas() {
-  seccion("Conversación de reformas, de la pregunta a la visita");
+  seccion("Conversación de remodelaciones, de la pregunta a la visita");
   const t = "34610000001";
-  const r1 = await turno(t, "Quiero reformar un baño");
+  const r1 = await turno(t, "Quiero remodelar un baño");
   comprobar("pregunta los metros", /metros/i.test(r1), r1);
   const r2 = await turno(t, "Unos 6");
   comprobar("pregunta el plazo", /cuándo/i.test(r2), r2);
   const r3 = await turno(t, "Después de Navidad");
-  comprobar("ofrece dos huecos reales", /a las \d\d:\d\d .*a las \d\d:\d\d/.test(r3), r3);
+  comprobar("ofrece dos espacios reales", /a las \d\d:\d\d .*a las \d\d:\d\d/.test(r3), r3);
   const dia = r3.match(/propongo (\S+)/)?.[1] ?? "";
   const r4 = await turno(t, `El ${dia}`);
   comprobar("reserva y confirma", /Hecho/.test(r4) && r4.includes(dia), r4);
@@ -622,13 +622,13 @@ async function conversacionDeReformas() {
 async function todoDeGolpe() {
   seccion("Todo de golpe");
   const r = await turno("34610000002", "un baño de 6 metros para enero");
-  comprobar("ofrece huecos sin volver a preguntar", /a las \d\d:\d\d/.test(r), r);
+  comprobar("ofrece espacios sin volver a preguntar", /a las \d\d:\d\d/.test(r), r);
   const { visita } = await leadDe("34610000001");
-  comprobar("no ofrece el hueco ya reservado por otro", !r.includes(visita.texto), `${visita.texto} en: ${r}`);
+  comprobar("no ofrece el espacio ya reservado por otro", !r.includes(visita.texto), `${visita.texto} en: ${r}`);
 }
 
 async function huecoQueNoExiste() {
-  seccion("Hueco que no existe");
+  seccion("Espacio que no existe");
   const t = "34610000003";
   await turno(t, "un baño de 6 metros para enero");
   const r = await turno(t, "el sábado a las 9");
@@ -658,7 +658,7 @@ async function pasarAUnaPersona() {
   comprobar("sale por WhatsApp al cliente", enviadosManual.at(-1)?.texto?.startsWith("Hola, soy Marta"), enviadosManual.at(-1)?.texto);
   const conManual = await leadDe(t);
   comprobar("queda en la conversación, marcado como manual", conManual?.mensajes?.at(-1)?.manual === true && conManual.estado === "persona");
-  await escribir(t, "vale, a las 5 me va bien");
+  await escribir(t, "va, a las 5 me va bien");
   await esperar(SILENCIO_MS + 1_500);
   comprobar("y el asistente sigue sin contestar", (await respuestas(t, 3, 0)).length === 2);
 
@@ -672,10 +672,10 @@ async function pasarAUnaPersona() {
 async function pasarAUnaPersonaDesdeElPanel() {
   seccion("Pasar a una persona desde el panel");
   const t = "34610000040";
-  await turno(t, "Quiero reformar un baño");
+  await turno(t, "Quiero remodelar un baño");
   const avisosAntes = (await avisosAlComercial()).length;
   const r = await postJson("/api/pasar-a-persona", { leadId: (await leadDe(t))?.id });
-  comprobar("el comercial coge la conversación desde el panel", r.status === 200, String(r.status));
+  comprobar("el comercial toma la conversación desde el panel", r.status === 200, String(r.status));
   const lead = await leadDe(t);
   comprobar("el lead pasa a «Pasado a persona», con el motivo", lead?.estado === "persona" && !!lead?.motivoPersona, lead?.estado);
   await escribir(t, "¿hola?");
@@ -701,14 +701,14 @@ async function notasDeVoz() {
   seccion("Notas de voz");
   const t = "34610000005";
   const { peticionesClaude: antes, transcripciones: transcritasAntes } = await registro();
-  await escribir(t, "", audioQueDice("Hola, quiero reformar un baño"));
+  await escribir(t, "", audioQueDice("Hola, quiero remodelar un baño"));
   const [r] = await respuestas(t);
   comprobar("la entiende y contesta por texto", /metros/i.test(r?.texto ?? ""), r?.texto);
   const { ultimaPeticion, transcripciones } = await registro();
-  comprobar("Claude recibe la transcripción, marcada como nota de voz", JSON.stringify(ultimaPeticion?.messages ?? []).includes("[nota de voz] Hola, quiero reformar un baño"));
+  comprobar("Claude recibe la transcripción, marcada como nota de voz", JSON.stringify(ultimaPeticion?.messages ?? []).includes("[nota de voz] Hola, quiero remodelar un baño"));
   comprobar("se transcribe una sola vez", transcripciones - transcritasAntes === 1, String(transcripciones - transcritasAntes));
   const mensaje = (await leadDe(t))?.mensajes?.[0];
-  comprobar("el panel guarda la transcripción como nota de voz", mensaje?.audio === true && mensaje?.texto === "Hola, quiero reformar un baño", JSON.stringify(mensaje));
+  comprobar("el panel guarda la transcripción como nota de voz", mensaje?.audio === true && mensaje?.texto === "Hola, quiero remodelar un baño", JSON.stringify(mensaje));
   const llamadas = (await registro()).peticionesClaude - antes;
   comprobar("una sola vuelta del agente (herramienta y respuesta)", llamadas === 2, String(llamadas));
 
@@ -769,14 +769,14 @@ async function cambioDeHora() {
   await turno(t, `El ${dia}`);
   const primera = (await leadDe(t))?.visita;
   const otra = await turno(t, "¿podría ser a otra hora? por la tarde mejor");
-  comprobar("ofrece huecos de tarde", /17:00/.test(otra), otra);
+  comprobar("ofrece espacios de tarde", /17:00/.test(otra), otra);
   const diaNuevo = otra.match(/propongo (\S+)/)?.[1] ?? "";
   const r = await turno(t, `Mejor el ${diaNuevo}`);
   comprobar("confirma la nueva y dice que la anterior queda anulada", /anulada/.test(r), r);
   const lead = await leadDe(t);
   const suyas = (await datos()).reservas.filter((v) => v.leadId === lead?.id);
   comprobar("una sola visita en la agenda, la nueva", suyas.length === 1 && suyas[0].huecoId !== primera?.id && lead?.visita?.id === suyas[0].huecoId, JSON.stringify(suyas));
-  comprobar("el hueco anterior vuelve a estar libre", !(await datos()).reservas.some((v) => v.huecoId === primera?.id));
+  comprobar("el espacio anterior vuelve a estar libre", !(await datos()).reservas.some((v) => v.huecoId === primera?.id));
 
   const anulada = await turno(t, "Al final anula la visita, no puedo");
   const sinVisita = await leadDe(t);
@@ -797,7 +797,7 @@ async function mensajesSeguidos() {
   const t = "34610000006";
   await escribir(t, "Hola");
   await esperar(400);
-  await escribir(t, "Quiero reformar");
+  await escribir(t, "Quiero remodelar");
   await esperar(400);
   await escribir(t, "un baño");
   await respuestas(t);
@@ -864,12 +864,12 @@ async function fallosDeClaude() {
 async function asistenteHonesto() {
   seccion("Asistente honesto");
   const t = "34610010200";
-  const r1 = await turno(t, "Quiero reformar un baño");
+  const r1 = await turno(t, "Quiero remodelar un baño");
   comprobar("la primera respuesta dice que es un asistente virtual", r1.includes("asistente virtual"), r1);
   const r2 = await turno(t, "No me escribas por la mañana, que trabajo");
   comprobar("la segunda ya no lo repite", r2 !== "(sin respuesta)" && !r2.includes("asistente virtual"), r2);
   comprobar("pedir otra hora no es pedir silencio", !(await leadDe(t))?.silenciadoEn);
-  const r3 = await turno(t, "Por favor, no me escribáis más");
+  const r3 = await turno(t, "Por favor, no me escriban más");
   comprobar("pedir que no le escriban → la frase de baja", r3 === FRASE_BAJA, r3);
   let lead = await leadDe(t);
   comprobar("y queda en silencio", lead?.silenciadoEn > 0, String(lead?.silenciadoEn));
@@ -879,14 +879,14 @@ async function asistenteHonesto() {
   comprobar("un «gracias» no tiene respuesta y sigue en silencio", (await respuestas(t, 4, 0)).length === 3 && lead?.silenciadoEn > 0);
   const aMano = await postJson("/api/responder", { leadId: lead?.id, texto: "¿Seguro?" });
   comprobar("tampoco se le escribe a mano", aMano.status === 409, String(aMano.status));
-  const r4 = await turno(t, "Al final sí quiero que vengáis a ver el baño");
+  const r4 = await turno(t, "Al final sí quiero que vengan a ver el baño");
   lead = await leadDe(t);
   comprobar("si vuelve a escribir de verdad, se le contesta", r4 !== "(sin respuesta)" && !lead?.silenciadoEn, r4);
   comprobar("y el historial lo dice", historial(lead).includes("Ha vuelto a escribir: se le puede contestar"), JSON.stringify(historial(lead)));
 
   const s = "34610010201";
-  await turno(s, "Quiero reformar la cocina");
-  await turno(s, "No me escribáis más, por favor");
+  await turno(s, "Quiero remodelar la cocina");
+  await turno(s, "No me escriban más, por favor");
   const silenciado = await leadDe(s);
   const permitir = await postJson("/api/permitir-mensajes", { leadId: silenciado?.id });
   const permitido = await leadDe(s);
@@ -905,10 +905,10 @@ async function asistenteEnPausa() {
   try {
     const pausa = await postJson("/api/asistente/activo", { activo: false });
     comprobar("se pone en pausa", pausa.status === 200 && (await pausa.json())?.activo === false);
-    await escribir(t, "Quiero reformar un baño");
+    await escribir(t, "Quiero remodelar un baño");
     const lead = await hasta(() => leadDe(t));
     await esperar(SILENCIO_MS + 1_500);
-    comprobar("el mensaje se guarda y no se contesta", lead?.mensajes?.some((m) => m.texto === "Quiero reformar un baño") && (await respuestas(t, 1, 0)).length === 0);
+    comprobar("el mensaje se guarda y no se contesta", lead?.mensajes?.some((m) => m.texto === "Quiero remodelar un baño") && (await respuestas(t, 1, 0)).length === 0);
     const aMano = await postJson("/api/responder", { leadId: lead?.id, texto: "Hola, te escribo yo. ¿Qué baño es?" });
     comprobar("se le puede contestar a mano", aMano.status === 200, String(aMano.status));
   } finally {
@@ -946,16 +946,16 @@ async function probarTuAsistente() {
   const antes = await registro();
   const leadsAntes = Object.keys((await datos()).leads).length;
   const prueba = (texto) => ({ prueba: { origen: "whatsapp", nombre: "Laura", estado: "nuevo", mensajes: [{ de: "cliente", texto, ts: Date.now() }], datos: {}, huecosOfrecidos: [] } });
-  const r = await api("/api/asistente/probar", prueba("Quiero reformar un baño"));
+  const r = await api("/api/asistente/probar", prueba("Quiero remodelar un baño"));
   comprobar("contesta como a un cliente", r.status === 200 && r.json?.decision === "contesta" && !!r.json?.texto, `${r.status} · ${r.json?.decision} · ${r.json?.texto}`);
   const despues = await registro();
   comprobar(
     "no envía nada ni crea clientes",
     despues.enviados.length === antes.enviados.length && despues.plantillas.length === antes.plantillas.length && Object.keys((await datos()).leads).length === leadsAntes,
   );
-  const borrar = await api("/api/asistente/probar", prueba("borrad mis datos"));
+  const borrar = await api("/api/asistente/probar", prueba("borren mis datos"));
   comprobar(
-    "«borrad mis datos» → a una persona",
+    "«borren mis datos» → a una persona",
     borrar.json?.decision === "persona" && !!borrar.json?.texto?.endsWith("para que borre tus datos."),
     `${borrar.json?.decision} · ${borrar.json?.texto}`,
   );
@@ -985,7 +985,7 @@ async function whatsappYAvisoDePrueba() {
   // Con el botón de WhatsApp (lo normal) no depende de la bienvenida: un texto normal.
   const r = await api("/api/whatsapp/prueba", { telefono: "610 010 700" });
   comprobar("con el botón de WhatsApp sale un texto normal", r.status === 200 && r.json?.ok === true && r.json?.plantilla === "", `${r.status} · ${r.texto}`);
-  comprobar("hacia ese móvil, sin plantilla", (await registro()).enviados.some((e) => e.to === telefono) && (await plantillasA(telefono)).length === 0);
+  comprobar("hacia ese celular, sin plantilla", (await registro()).enviados.some((e) => e.to === telefono) && (await plantillasA(telefono)).length === 0);
   // Fuera de las 24 h, «Hello World», que Meta trae en todas las cuentas.
   await ajustesSimulador("ventanaComercial=0");
   const fuera = await api("/api/whatsapp/prueba", { telefono: `+${COMERCIAL}` });
@@ -997,7 +997,7 @@ async function whatsappYAvisoDePrueba() {
   const conBienvenida = await api("/api/whatsapp/prueba", { telefono: "610 010 701" });
   await api("/api/configuracion", { perfilId, cambios: { web: null } });
   comprobar("con el formulario manda la bienvenida aprobada", conBienvenida.status === 200 && conBienvenida.json?.plantilla === "solicitud_general", `${conBienvenida.status} · ${conBienvenida.texto}`);
-  comprobar("la plantilla sale hacia ese móvil", (await plantillasA("34610010701")).some((p) => p.template?.name === "solicitud_general"));
+  comprobar("la plantilla sale hacia ese celular", (await plantillasA("34610010701")).some((p) => p.template?.name === "solicitud_general"));
   comprobar("sin crear un cliente", Object.keys((await datos()).leads).length === leadsAntes && !(await leadDe(telefono)) && !(await leadDe("34610010701")));
   const aviso = await api("/api/avisos/prueba", {});
   if (aviso.status === 409) console.log(`  …    el aviso de prueba contesta 409: ${aviso.json?.error}`);
@@ -1012,7 +1012,7 @@ async function tiempoRealYEntregas() {
     const t = "34610010800";
     const desde = Date.now();
     const previas = (await respuestas(t, 0)).length;
-    await escribir(t, "Quiero reformar un baño");
+    await escribir(t, "Quiero remodelar un baño");
     // El buzón espera 1,5 s por si llegan más mensajes seguidos; el cambio sale en cuanto se guarda el lote.
     const cambio = await eventos.esperar(esCambioDeLeads(desde), SILENCIO_MS + 1_000);
     comprobar("un cambio de «leads» en menos de 1 s tras guardar el WhatsApp", !!cambio && cambio.recibidoEn - desde <= SILENCIO_MS + 1_000, cambio ? `${cambio.recibidoEn - desde} ms` : "sin evento");
@@ -1053,19 +1053,19 @@ async function fuente() {
     JSON.stringify(delFormulario?.fuente),
   );
   const t = "34610010901";
-  await escribir(t, "Hola, vengo del anuncio", { referral: { source_type: "ad", source_id: "sim-anuncio", headline: "Reforma tu baño", body: "" } });
+  await escribir(t, "Hola, vengo del anuncio", { referral: { source_type: "ad", source_id: "sim-anuncio", headline: "Remodela tu baño", body: "" } });
   const delAnuncio = await hasta(() => leadDe(t));
-  comprobar("un WhatsApp desde un anuncio guarda el titular", delAnuncio?.fuente?.anuncio === "Reforma tu baño", JSON.stringify(delAnuncio?.fuente));
+  comprobar("un WhatsApp desde un anuncio guarda el titular", delAnuncio?.fuente?.anuncio === "Remodela tu baño", JSON.stringify(delAnuncio?.fuente));
   await respuestas(t);
 }
 
 async function masCliente() {
   seccion("+ Cliente");
-  const r = await api("/api/cliente", { nombre: "Marta Gil", telefono: "612 300 101", quiere: "Reformar la cocina", permiso: true });
+  const r = await api("/api/cliente", { nombre: "Marta Gil", telefono: "612 300 101", quiere: "Remodelar la cocina", permiso: true });
   comprobar("lo añade y le escribe", r.status === 200 && r.json?.ok === true && !!r.json?.leadId && r.json?.enviado === true, r.texto);
-  comprobar("la bienvenida sale hacia su móvil", (await plantillasA("34612300101")).some((p) => p.template?.name === "solicitud_general"));
+  comprobar("la bienvenida sale hacia su celular", (await plantillasA("34612300101")).some((p) => p.template?.name === "solicitud_general"));
   const marta = await leadPorId(r.json?.leadId);
-  comprobar("origen «manual» y lo que quiere en sus datos", marta?.origen === "manual" && Object.values(marta?.datos ?? {}).includes("Reformar la cocina"), `${marta?.origen} · ${JSON.stringify(marta?.datos)}`);
+  comprobar("origen «manual» y lo que quiere en sus datos", marta?.origen === "manual" && Object.values(marta?.datos ?? {}).includes("Remodelar la cocina"), `${marta?.origen} · ${JSON.stringify(marta?.datos)}`);
   comprobar(
     "el historial dice que lo añadiste tú y con permiso",
     historial(marta).includes("Lo añadiste tú") && historial(marta).includes("Te ha dado permiso para escribirle por WhatsApp (lo has marcado tú)"),
@@ -1081,7 +1081,7 @@ async function masCliente() {
     sin.texto,
   );
   const repetido = await api("/api/cliente", { nombre: "Marta Gil", telefono: "612 300 101", permiso: true });
-  comprobar("el mismo móvil otra vez → 409 con su ficha", repetido.status === 409 && repetido.json?.error === "Ya tienes a Marta Gil con ese móvil" && repetido.json?.leadId === r.json?.leadId, repetido.texto);
+  comprobar("el mismo celular otra vez → 409 con su ficha", repetido.status === 409 && repetido.json?.error === "Ya tienes a Marta Gil con ese celular" && repetido.json?.leadId === r.json?.leadId, repetido.texto);
 }
 
 async function cierre() {
@@ -1109,7 +1109,7 @@ async function cierre() {
   comprobar("y anula su cita futura", !(await datos()).reservas.some((v) => v.huecoId === hueco?.id), JSON.stringify(hueco));
   comprobar("con su línea de historial", historial(sinCita).includes("No sigue · Precio"), JSON.stringify(historial(sinCita)));
   const nueva = await turno("34610011102", "un baño de 6 metros para enero");
-  comprobar("el hueco que queda libre es el primero que se ofrece", !!hueco && nueva.match(/propongo (.+?) o /)?.[1] === hueco.texto, `${hueco?.texto} · ${nueva} (antes: ${oferta})`);
+  comprobar("el espacio que queda libre es el primero que se ofrece", !!hueco && nueva.match(/propongo (.+?) o /)?.[1] === hueco.texto, `${hueco?.texto} · ${nueva} (antes: ${oferta})`);
   const sinMotivo = await api("/api/cerrar", { leadId: no?.id, accion: "no" });
   comprobar("«No sigue» sin motivo → 400", sinMotivo.status === 400 && sinMotivo.json?.error === "Elige un motivo", sinMotivo.texto);
   await escribir("34610011103", "Gana dinero desde casa 👉 bit.ly/3xYz");
@@ -1164,7 +1164,7 @@ async function etapas() {
   };
   try {
     const t = "34610011200";
-    await turno(t, "Quiero reformar un baño");
+    await turno(t, "Quiero remodelar un baño");
     const lead = await leadDe(t);
     const avisosAntes = (await avisosAlComercial()).length;
     const enviadosAntes = (await respuestas(t, 0)).length;
@@ -1220,10 +1220,10 @@ async function tusDatos() {
 
   const t = "34610011301";
   const avisosAntes = (await avisosAlComercial()).length;
-  const r = await turno(t, "borrad mis datos");
+  const r = await turno(t, "borren mis datos");
   const pide = await leadDe(t);
   comprobar("si lo pide por WhatsApp, pasa a una persona", pide?.estado === "persona" && pide?.motivoPersona === "Pide que borres sus datos", `${pide?.estado} · ${pide?.motivoPersona}`);
-  comprobar("y le dice que se lo pasa al negocio", r.endsWith("Se lo paso a Estudio de reformas para que borre tus datos."), r);
+  comprobar("y le dice que se lo pasa al negocio", r.endsWith("Se lo paso a Estudio de remodelaciones para que borre tus datos."), r);
   const avisos = await hasta(async () => ((await avisosAlComercial()).length > avisosAntes ? avisosAlComercial() : null));
   comprobar("y avisa al comercial", !!avisos?.[avisosAntes]?.texto?.startsWith("🔔 Te toca:"), avisos?.[avisosAntes]?.texto);
 }
@@ -1234,7 +1234,7 @@ async function sinContestar() {
   try {
     await ajustesSimulador("fallarClaude=1");
     const t = "34610011400";
-    await escribir(t, "Quiero reformar un baño");
+    await escribir(t, "Quiero remodelar un baño");
     const lead = await hasta(async () => {
       const l = await leadDe(t);
       return historial(l).some((h) => h.startsWith("No se ha podido contestar: ")) ? l : null;
@@ -1275,7 +1275,7 @@ async function llegada() {
 
     const t = "34610011501";
     const desde = Date.now();
-    await escribir(t, "Hola, quiero reformar un baño");
+    await escribir(t, "Hola, quiero remodelar un baño");
     const deWhatsApp = await eventos.esperar((e) => e.tipo === "llegada" && e.datos?.leadId?.startsWith(`${t}:`) && e.datos.canal === "whatsapp", 2_000);
     comprobar("un WhatsApp nuevo llega en menos de 2 s", !!deWhatsApp && deWhatsApp.recibidoEn - desde <= 2_000, deWhatsApp ? `${deWhatsApp.recibidoEn - desde} ms` : "sin evento");
     await respuestas(t);
@@ -1356,29 +1356,29 @@ async function citasAMano() {
   try {
     // 1. Los huecos libres de un cliente que escribe por WhatsApp.
     const t = "34610021001";
-    await turno(t, "Quiero reformar un baño");
+    await turno(t, "Quiero remodelar un baño");
     const lead = await leadDe(t);
     const huecos = await huecosDe(lead?.id);
     const ids = huecos.map((h) => h.id);
     const deOtros = new Set((await datos()).reservas.filter((r) => r.leadId !== lead?.id).map((r) => r.huecoId));
-    comprobar("da los huecos libres, en orden", ids.length > 0 && ids.every((id, i) => i === 0 || ids[i - 1] < id), ids.slice(0, 5).join(", "));
+    comprobar("da los espacios libres, en orden", ids.length > 0 && ids.every((id, i) => i === 0 || ids[i - 1] < id), ids.slice(0, 5).join(", "));
     comprobar("ninguno de otro cliente", ids.every((id) => !deOtros.has(id)));
     comprobar("todos con el id AAAA-MM-DDTHH:MM", ids.every((id) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(id)));
 
     // 2. Huecos que no se pueden dar.
     const deEjemplo = (await datos()).reservas.find((r) => r.prueba && ids[0] && r.huecoId >= ids[0]);
     const ocupado = await api("/api/cita", { leadId: lead?.id, accion: "dar", huecoId: deEjemplo?.huecoId });
-    comprobar("el hueco de un ejemplo → 409 «Ese hueco ya está ocupado»", ocupado.status === 409 && ocupado.json?.error === "Ese hueco ya está ocupado" && ocupado.json?.campo === "huecoId", `${deEjemplo?.huecoId} · ${ocupado.texto}`);
+    comprobar("el espacio de un ejemplo → 409 «Ese espacio ya está ocupado»", ocupado.status === 409 && ocupado.json?.error === "Ese espacio ya está ocupado" && ocupado.json?.campo === "huecoId", `${deEjemplo?.huecoId} · ${ocupado.texto}`);
     const primerDia = ids[0]?.slice(0, 10) ?? "";
     const raro = await api("/api/cita", { leadId: lead?.id, accion: "dar", huecoId: `${primerDia}T11:11` });
-    comprobar("a las 11:11 → 400 «Ese hueco está fuera de tu horario»", raro.status === 400 && raro.json?.error === "Ese hueco está fuera de tu horario", raro.texto);
+    comprobar("a las 11:11 → 400 «Ese espacio está fuera de tu horario»", raro.status === 400 && raro.json?.error === "Ese espacio está fuera de tu horario", raro.texto);
     let domingo = masDias(primerDia, 1);
     while (new Date(`${domingo}T00:00:00Z`).getUTCDay() !== 0) domingo = masDias(domingo, 1);
     const festivo = await api("/api/cita", { leadId: lead?.id, accion: "dar", huecoId: `${domingo}T10:00` });
-    comprobar("el domingo siguiente a las 10:00 → 400 el mismo", festivo.status === 400 && festivo.json?.error === "Ese hueco está fuera de tu horario", festivo.texto);
+    comprobar("el domingo siguiente a las 10:00 → 400 el mismo", festivo.status === 400 && festivo.json?.error === "Ese espacio está fuera de tu horario", festivo.texto);
     const ayer = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
     const pasado = await api("/api/cita", { leadId: lead?.id, accion: "dar", huecoId: `${ayer}T10:00` });
-    comprobar("ayer a las 10:00 → 400 «Ese hueco ya ha pasado»", pasado.status === 400 && pasado.json?.error === "Ese hueco ya ha pasado", pasado.texto);
+    comprobar("ayer a las 10:00 → 400 «Ese espacio ya ha pasado»", pasado.status === 400 && pasado.json?.error === "Ese espacio ya ha pasado", pasado.texto);
 
     // 3. Dar la cita: «Con visita», el WhatsApp con la cita y el aviso al panel.
     const [primero, segundo] = huecos;
@@ -1388,7 +1388,7 @@ async function citasAMano() {
     const aviso = await eventos.esperar(esCambioDeLeads(desde), 1_000);
     let ahora = await leadDe(t);
     comprobar("dar la cita → enviado", dar.status === 200 && dar.json?.ok === true && dar.json?.enviado === true, dar.texto);
-    comprobar("queda «Con visita» en ese hueco", ahora?.estado === "visita" && ahora?.visita?.id === primero?.id, `${ahora?.estado} · ${ahora?.visita?.id}`);
+    comprobar("queda «Con visita» en ese espacio", ahora?.estado === "visita" && ahora?.visita?.id === primero?.id, `${ahora?.estado} · ${ahora?.visita?.id}`);
     const nuevos = (await respuestas(t, enviadosAntes + 1)).slice(enviadosAntes);
     const confirmacion = nuevos.find((e) => e.texto?.startsWith("Hola ") && e.texto.includes("te confirmo la visita el") && e.texto.includes(primero?.texto));
     comprobar("le llega el WhatsApp con la cita", !!confirmacion, JSON.stringify(nuevos.map((e) => e.texto)));
@@ -1401,7 +1401,7 @@ async function citasAMano() {
     ahora = await leadDe(t);
     comprobar("cambiar la cita", cambiar.status === 200 && cambiar.json?.enviado === false && ahora?.estado === "visita" && ahora?.visita?.id === segundo?.id, `${cambiar.texto} · ${ahora?.visita?.id}`);
     comprobar("con «Visita cambiada: de … a …»", historial(ahora).includes(`Visita cambiada: de ${primero?.texto} a ${segundo?.texto}`), JSON.stringify(historial(ahora)));
-    comprobar("el hueco de antes vuelve a estar libre", (await huecosDe(lead?.id)).some((h) => h.id === primero?.id));
+    comprobar("el espacio de antes vuelve a estar libre", (await huecosDe(lead?.id)).some((h) => h.id === primero?.id));
     comprobar("y el suyo no sale en la lista", !(await huecosDe(lead?.id)).some((h) => h.id === segundo?.id));
     const otraVez = await api("/api/cita", { leadId: lead?.id, accion: "dar", huecoId: primero?.id });
     comprobar("dar otra con una pendiente → 409", otraVez.status === 409 && otraVez.json?.error === "Ya tiene una visita: cámbiala o anúlala", otraVez.texto);
@@ -1410,7 +1410,7 @@ async function citasAMano() {
     const anular = await api("/api/cita", { leadId: lead?.id, accion: "anular" });
     ahora = await leadDe(t);
     comprobar("anular la cita", anular.status === 200 && !ahora?.visita && ahora?.estado === "conversacion", `${anular.texto} · ${ahora?.estado}`);
-    comprobar("el hueco vuelve a estar libre", (await huecosDe(lead?.id)).some((h) => h.id === segundo?.id));
+    comprobar("el espacio vuelve a estar libre", (await huecosDe(lead?.id)).some((h) => h.id === segundo?.id));
     comprobar("con «Visita anulada: …»", historial(ahora).includes(`Visita anulada: ${segundo?.texto}`), JSON.stringify(historial(ahora)));
     const sinCita = await api("/api/cita", { leadId: lead?.id, accion: "anular" });
     comprobar("anular sin cita → 409", sinCita.status === 409 && sinCita.json?.error === "No tiene ninguna visita pendiente", sinCita.texto);
@@ -1432,7 +1432,7 @@ async function citasAMano() {
 
     // 7. Ha pedido que no le escribamos: nada después de la confirmación de baja.
     const ts = "34610021003";
-    await turno(ts, "No me escribáis más, por favor");
+    await turno(ts, "No me escriban más, por favor");
     const silenciado = await hasta(async () => ((await leadDe(ts))?.silenciadoEn ? leadDe(ts) : null));
     const antes = (await respuestas(ts, 0)).length;
     const [hueco7] = await huecosDe(silenciado?.id);
@@ -1446,7 +1446,7 @@ async function citasAMano() {
 
     // 8. «Te toca» → con la cita vuelve a su asistente, en «Con visita».
     const tp = "34610021004";
-    await turno(tp, "Quiero reformar la cocina");
+    await turno(tp, "Quiero remodelar la cocina");
     const persona = await leadDe(tp);
     await postJson("/api/pasar-a-persona", { leadId: persona?.id });
     const [hueco8] = await huecosDe(persona?.id);
@@ -1462,12 +1462,12 @@ async function citasAMano() {
     const r9 = await api("/api/cita", { leadId: publicidad?.id, accion: "dar", huecoId: hueco8?.id });
     comprobar("a la publicidad → 409", r9.status === 409 && r9.json?.error === "Es publicidad: no se le da cita", r9.texto);
     const tc = "34610021006";
-    await turno(tc, "Quiero reformar un baño");
+    await turno(tc, "Quiero remodelar un baño");
     const cerrado = await leadDe(tc);
     await postJson("/api/cerrar", { leadId: cerrado?.id, accion: "no", motivo: "Precio" });
     const [hueco9] = await huecosDe(cerrado?.id);
     const r10 = await api("/api/cita", { leadId: cerrado?.id, accion: "dar", huecoId: hueco9?.id });
-    comprobar("a un cliente cerrado → 409", r10.status === 409 && r10.json?.error === "Está cerrado: pulsa «Reabrir» antes de darle cita", r10.texto);
+    comprobar("a un cliente cerrado → 409", r10.status === 409 && r10.json?.error === "Está cerrado: presiona «Reabrir» antes de darle cita", r10.texto);
     const desconocido = await api("/api/cita", { leadId: "no-existe", accion: "dar", huecoId: hueco9?.id });
     const sinAccion = await api("/api/cita", { leadId: cerrado?.id, accion: "mover" });
     comprobar("un cliente que no existe → 404 y una acción rara → 400", desconocido.status === 404 && sinAccion.status === 400 && sinAccion.json?.error === "Elige qué hacer con la cita", `${desconocido.status} · ${sinAccion.texto}`);
@@ -1478,7 +1478,7 @@ async function citasAMano() {
 
 async function retomar() {
   seccion("Retomar");
-  const ESTUDIO = "Estudio de reformas";
+  const ESTUDIO = "Estudio de remodelaciones";
   const t = "34610022001";
   try {
     // 1. Un cliente con la ventana cerrada (no contestó a la bienvenida): los mensajes aprobados que se le pueden mandar.
@@ -1510,23 +1510,23 @@ async function retomar() {
     comprobar("la sugerida va primero", orden[0] === "retomar_conversacion", orden.join(", "));
 
     // 3. Con un dato más.
-    const enviar = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "seguimiento_presupuesto", idioma: "es_ES" }, variables: { 3: "la reforma del baño" } });
+    const enviar = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "seguimiento_presupuesto", idioma: "es_MX" }, variables: { 3: "la remodelación del baño" } });
     const salidas = await plantillasA(t);
     const salida = salidas.find((p) => p.template?.name === "seguimiento_presupuesto");
     comprobar("se envía", enviar.status === 200 && enviar.json?.ok === true, enviar.texto);
-    comprobar("con el nombre, el negocio y el dato", igualQue(parametros(salida), ["Lucía", ESTUDIO, "la reforma del baño"]), JSON.stringify(parametros(salida)));
+    comprobar("con el nombre, el negocio y el dato", igualQue(parametros(salida), ["Lucía", ESTUDIO, "la remodelación del baño"]), JSON.stringify(parametros(salida)));
     let ahora = await leadDe(t);
-    const texto = `Hola Lucía, soy de ${ESTUDIO}. Te escribo por la reforma del baño. ¿Te viene bien que lo hablemos?`;
+    const texto = `Hola Lucía, soy de ${ESTUDIO}. Te escribo por la remodelación del baño. ¿Te viene bien que lo hablemos?`;
     const guardado = ahora?.mensajes?.find((m) => m.nombrePlantilla === "seguimiento_presupuesto");
     comprobar("guardado como mensaje aprobado, con su texto", guardado?.plantilla === true && guardado?.manual === true && guardado?.de === "agente" && guardado?.texto === texto, JSON.stringify(guardado));
     comprobar("con «Retomado con «seguimiento_presupuesto»»", historial(ahora).includes("Retomado con «seguimiento_presupuesto»"), JSON.stringify(historial(ahora)));
 
     // 4. Sin el dato.
-    const sinDato = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "seguimiento_presupuesto", idioma: "es_ES" } });
-    comprobar("sin el dato 3 → 400 «Rellena el dato 3»", sinDato.status === 400 && sinDato.json?.error === "Rellena el dato 3" && sinDato.json?.campo === "3", sinDato.texto);
+    const sinDato = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "seguimiento_presupuesto", idioma: "es_MX" } });
+    comprobar("sin el dato 3 → 400 «Llena el dato 3»", sinDato.status === 400 && sinDato.json?.error === "Llena el dato 3" && sinDato.json?.campo === "3", sinDato.texto);
 
     // 5. La sugerida.
-    const sugerida = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "retomar_conversacion", idioma: "es_ES" }, variables: {} });
+    const sugerida = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "retomar_conversacion", idioma: "es_MX" }, variables: {} });
     ahora = await leadDe(t);
     const esperado = `Hola Lucía, te escribimos de ${ESTUDIO} sobre tu solicitud. ¿Seguimos por aquí? Responde a este mensaje y te atendemos.`;
     comprobar(
@@ -1538,17 +1538,17 @@ async function retomar() {
     // 6. Quien pidió que no le escribamos, una ventana abierta y un mensaje que no está aprobado.
     await postJson("/api/asistente/activo", { activo: true });
     const ts = "34610022002";
-    await turno(ts, "No me escribáis más, por favor");
+    await turno(ts, "No me escriban más, por favor");
     const silenciado = await hasta(async () => ((await leadDe(ts))?.silenciadoEn ? leadDe(ts) : null));
     const getSilencio = await api(`/api/retomar?leadId=${encodeURIComponent(silenciado?.id ?? "")}`);
-    const postSilencio = await api("/api/retomar", { leadId: silenciado?.id, plantilla: { nombre: "retomar_conversacion", idioma: "es_ES" }, variables: {} });
+    const postSilencio = await api("/api/retomar", { leadId: silenciado?.id, plantilla: { nombre: "retomar_conversacion", idioma: "es_MX" }, variables: {} });
     const SILENCIO = "Ha pedido que no le escribamos por WhatsApp";
     comprobar(
       "a quien pidió que no le escribamos → 409, sin mensaje aprobado",
       getSilencio.status === 409 && getSilencio.json?.error === SILENCIO && postSilencio.status === 409 && postSilencio.json?.error === SILENCIO && (await plantillasA(ts)).length === 0,
       `${getSilencio.texto} · ${postSilencio.texto}`,
     );
-    await turno("34610022003", "Hola, quiero reformar un baño");
+    await turno("34610022003", "Hola, quiero remodelar un baño");
     const conVentana = await leadDe("34610022003");
     const abierta = await api(`/api/retomar?leadId=${encodeURIComponent(conVentana?.id ?? "")}`);
     comprobar("con la ventana abierta → 409", abierta.status === 409 && abierta.json?.error === "La ventana sigue abierta: escríbele directamente", abierta.texto);
@@ -1559,7 +1559,7 @@ async function retomar() {
       sinPermiso.status === 409 && sinPermiso.json?.error === "Aún no te ha escrito: hace falta su permiso para escribirle por WhatsApp",
       `${aMano.status} · ${sinPermiso.texto}`,
     );
-    const noExiste = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "no_existe", idioma: "es_ES" }, variables: {} });
+    const noExiste = await api("/api/retomar", { leadId: lead?.id, plantilla: { nombre: "no_existe", idioma: "es_MX" }, variables: {} });
     comprobar("un mensaje que no está aprobado → 409", noExiste.status === 409 && noExiste.json?.error === "Ese mensaje ya no está aprobado en Meta", noExiste.texto);
   } finally {
     // 7. Todo como estaba.
@@ -1579,11 +1579,11 @@ async function sesentaSegundos() {
 async function cambioDeAgente() {
   seccion("Cambio de agente.md sin reiniciar");
   const t = "34610000015";
-  const r1 = await turno(t, "Quiero reformar un baño");
-  comprobar("contesta como reformas", !/hipoteca|habitaciones/.test(r1), r1);
+  const r1 = await turno(t, "Quiero remodelar un baño");
+  comprobar("contesta como remodelaciones", !/hipoteca|habitaciones/.test(r1), r1);
 
   copyFileSync("perfiles/inmobiliaria.md", "agente.md");
-  const r2 = await turno(t, "Hola, he visto el piso de la calle Mallorca en Idealista. ¿Sigue disponible?");
+  const r2 = await turno(t, "Hola, he visto el departamento de la calle Mallorca en Idealista. ¿Sigue disponible?");
   comprobar("el siguiente mensaje ya es de inmobiliaria", /465\.000/.test(r2), r2);
   const { ultimaPeticion } = await registro();
   comprobar("instrucciones nuevas", ultimaPeticion?.system?.startsWith("# Asistente de WhatsApp · Inmobiliaria"));
@@ -1592,7 +1592,7 @@ async function cambioDeAgente() {
   const sants = await turno(s, "Quiero visitar el de Sants el martes");
   comprobar("P-103 está reservado: el código no deja reservarlo", /reservado/.test(sants) && !(await leadDe(s))?.visita, sants);
   const historialDeClaude = JSON.stringify(ultimaPeticion?.messages ?? []);
-  comprobar("el historial del baño no se cuela", !historialDeClaude.includes("reformar un baño"));
+  comprobar("el historial del baño no se cuela", !historialDeClaude.includes("remodelar un baño"));
 
   const estadoNuevo = await estadoApp();
   comprobar("el perfil activo cambia", estadoNuevo.perfil?.id === "inmobiliaria", estadoNuevo.perfil?.id);
@@ -1603,7 +1603,7 @@ async function cambioDeAgente() {
   copyFileSync("perfiles/reformas.md", "agente.md");
 
   const delMismoMovil = Object.values((await datos()).leads).filter((l) => l.telefono === t);
-  comprobar("el mismo móvil tiene un lead por perfil", delMismoMovil.length === 2, String(delMismoMovil.length));
+  comprobar("el mismo celular tiene un lead por perfil", delMismoMovil.length === 2, String(delMismoMovil.length));
 }
 
 async function rutasPrivadas() {
@@ -1649,7 +1649,7 @@ async function reiniciarLosDatos() {
   await postJson("/api/reset", {});
   await esperar(1_000);
   comprobar("lo que estaba en curso no vuelve tras reiniciar", (await leadDe(t)) === undefined && (await respuestas(t, 1, 0)).length === 0);
-  const r = await turno(t, "Quiero reformar un baño");
+  const r = await turno(t, "Quiero remodelar un baño");
   comprobar("y lo siguiente se contesta sin esperar", /metros/i.test(r), r);
   // Los ejemplos de reformas, otra vez: así queda el servidor para el panel.
   await postJson("/api/reset", {});
@@ -1765,7 +1765,7 @@ async function modoNuevo(estado) {
           ["numero", true, "+34 600 000 000 · Estudio de prueba"],
           ["tunel", true, `Los mensajes llegan a http://127.0.0.1:${puerto}`],
           ["suscripcion", true, "Tu app escucha esta cuenta"],
-          ["webhook", true, "Meta avisa a este ordenador"],
+          ["webhook", true, "Meta avisa a esta computadora"],
           ["firma", true, "Firma comprobada"],
         ]),
       JSON.stringify(verdes),
@@ -1811,7 +1811,7 @@ async function modoNuevo(estado) {
     const suscripcion = await paso({ paso: "suscripcion" });
     comprobar("la app escucha la cuenta", suscripcion.json?.ok === true && suscripcion.json?.texto === "Tu app escucha esta cuenta", suscripcion.texto);
     const apuntado = await paso({ paso: "webhook" });
-    comprobar("Meta avisa a este ordenador", apuntado.json?.ok === true && apuntado.json?.texto === "Meta avisa a este ordenador", apuntado.texto);
+    comprobar("Meta avisa a esta computadora", apuntado.json?.ok === true && apuntado.json?.texto === "Meta avisa a esta computadora", apuntado.texto);
     const firma = await paso({ paso: "firma" });
     comprobar("la firma se comprueba y no queda nada", firma.json?.ok === true && firma.json?.texto === "Firma comprobada" && firma.json?.siguiente === null, firma.texto);
     claves = (await getJson("/api/claves"))?.claves ?? [];
@@ -1975,7 +1975,7 @@ async function modoPrueba(estado) {
     const sinSecreto = await fetch(`${PUENTE}/estado`);
     comprobar("el puente no contesta sin su secreto", sinSecreto.status === 401, String(sinSecreto.status));
     const vincular = await puente("/falso/vincular", { numero: "34600000001" });
-    comprobar("el móvil de pruebas «escanea» el QR", vincular.status === 200, String(vincular.status));
+    comprobar("el celular de pruebas «escanea» el QR", vincular.status === 200, String(vincular.status));
     const conectado = await hasta(async () => {
       const e = (await modo()).json;
       return e?.puente?.fase === "conectado" ? e : null;
@@ -1999,18 +1999,18 @@ async function modoPrueba(estado) {
       const p = await portada();
       return p.html.includes('href="https://wa.me/34600000001?text=') && !conFormulario(p.html) ? p : null;
     }, 10_000);
-    comprobar("la web lleva el botón de WhatsApp al móvil vinculado", !!webConBoton, (await portada()).html.match(/https:\/\/wa\.me\/[^"]*/)?.[0] ?? "sin enlace");
+    comprobar("la web lleva el botón de WhatsApp al celular vinculado", !!webConBoton, (await portada()).html.match(/https:\/\/wa\.me\/[^"]*/)?.[0] ?? "sin enlace");
 
     seccion("Modo prueba · Conexiones y la línea ámbar");
     const sistema = await getJson("/api/sistema?forzar=1");
     const fila = sistema?.filas?.find((f) => f.id === "whatsapp");
     comprobar("WhatsApp en ámbar: «Modo prueba · … · no oficial»", fila?.estado === "atencion" && fila?.detalle === "Modo prueba · +34 6•• ••• ••1 · no oficial", JSON.stringify(fila));
-    comprobar("los mensajes llegan del móvil de pruebas", sistema?.filas?.find((f) => f.id === "mensajes")?.estado === "ok", JSON.stringify(sistema?.filas));
+    comprobar("los mensajes llegan del celular de pruebas", sistema?.filas?.find((f) => f.id === "mensajes")?.estado === "ok", JSON.stringify(sistema?.filas));
     comprobar("sin la fila del número de prueba de Meta", sistema?.numeroDePrueba === false);
 
     seccion("Modo prueba · quien no está en la lista no existe");
     const leadsAntes = (await estadoApp())?.bd?.leads ?? 0;
-    await puente("/falso/entrante", { de: OTRO, texto: "Hola, soy otro chat de ese móvil", nombre: "Otro" });
+    await puente("/falso/entrante", { de: OTRO, texto: "Hola, soy otro chat de ese celular", nombre: "Otro" });
     await esperar(SILENCIO_MS + 1_500);
     comprobar("no se guarda", (await leadDe(OTRO)) === undefined && ((await estadoApp())?.bd?.leads ?? 0) === leadsAntes);
     const aOtro = (await enviadosDelPuente()).filter((e) => e.a === OTRO || (e.tipo === "entrante" && e.de === OTRO && e.pasa));
@@ -2056,13 +2056,13 @@ async function modoPrueba(estado) {
     seccion("Modo prueba · el aviso al dueño");
     await api("/api/configuracion", { perfilId, sistema: { avisos: { comercial: { telefono: DUENO } } } });
     const fueraDeLista = await api("/api/avisos/prueba", {});
-    comprobar("si su móvil no está en la lista, no sale y lo dice", fueraDeLista.status === 409 && /lista de números permitidos/.test(fueraDeLista.json?.error), fueraDeLista.texto);
+    comprobar("si su celular no está en la lista, no sale y lo dice", fueraDeLista.status === 409 && /lista de números permitidos/.test(fueraDeLista.json?.error), fueraDeLista.texto);
     comprobar("Ajustes lo sabe", (await modo()).json?.avisoPermitido === false);
     await modo({ accion: "permitidos", numeros: ["612 345 678", "612 345 679"] });
     const enLista = await api("/api/avisos/prueba", {});
     comprobar("en la lista, sale como un mensaje normal", enLista.json?.ok === true && enLista.json?.como === "texto", enLista.texto);
     const alDueno = await hasta(async () => (await enviadosDelPuente()).find((e) => e.tipo === "texto" && e.a === DUENO) ?? null, 5_000);
-    comprobar("desde el móvil vinculado", /Te toca/.test(alDueno?.texto ?? ""), JSON.stringify(alDueno));
+    comprobar("desde el celular vinculado", /Te toca/.test(alDueno?.texto ?? ""), JSON.stringify(alDueno));
 
     seccion("Modo prueba · desvincular y volver a la vía oficial");
     const desvinculado = await modo({ accion: "desvincular" });
@@ -2075,7 +2075,7 @@ async function modoPrueba(estado) {
       const p = await portada();
       return p.html.includes("WhatsApp todavía no está conectado.") && !p.html.includes("https://wa.me/") ? p : null;
     }, 5_000);
-    comprobar("sin móvil vinculado, la web no lleva un enlace roto", !!webSinMovil);
+    comprobar("sin celular vinculado, la web no lleva un enlace roto", !!webSinMovil);
     const oficial = await modo({ accion: "oficial" });
     comprobar("pasar a oficial apaga el modo prueba", oficial.json?.activo === false && !existsSync(path.join(carpeta, "estado.json")), oficial.texto);
     const despues = await estadoApp();

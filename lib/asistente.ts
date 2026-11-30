@@ -65,7 +65,7 @@ export function palabraDemasiadoComun(frase: string): boolean {
 export const CIERRES: readonly string[] = [
   "ok", "okay", "oki", "vale", "gracias", "muchas", "mil", "perfecto", "de", "acuerdo", "entendido", "genial", "igualmente",
   "adios", "hasta", "luego", "pronto", "manana", "un", "saludo", "saludos", "buenas", "buenos", "noches", "tardes", "dias",
-  "bien", "nada", "si", "claro", "venga", "va", "a", "ti", "vosotros", "y", "pues", "eh",
+  "bien", "nada", "si", "claro", "venga", "va", "a", "ti", "vosotros", "ustedes", "y", "pues", "eh",
 ];
 const CIERRE = new Set(CIERRES);
 

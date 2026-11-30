@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   const lead = await leerLead(typeof cuerpo.leadId === "string" ? cuerpo.leadId : "");
   if (!lead) return error(404, "Ese cliente ya no existe");
   if (lead.estado === "spam") return error(409, "Es publicidad: no se le da cita");
-  if (lead.cierre) return error(409, "Está cerrado: pulsa «Reabrir» antes de darle cita");
+  if (lead.cierre) return error(409, "Está cerrado: presiona «Reabrir» antes de darle cita");
 
   const { config } = await configuracionActiva();
   const v = config.vocabulario;
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
   }
 
   const revisada = revisarCita(accion, typeof cuerpo.huecoId === "string" ? cuerpo.huecoId : "", lead, await leerReservas(), ahora, reglas);
-  if ("error" in revisada) return error(revisada.error === "Ese hueco ya está ocupado" ? 409 : 400, revisada.error, "huecoId");
+  if ("error" in revisada) return error(revisada.error === "Ese espacio ya está ocupado" ? 409 : 400, revisada.error, "huecoId");
   const { hueco } = revisada;
 
   const mutaciones: Mutacion[] = [
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
   try {
     await guardarMutaciones(mutaciones);
   } catch (e) {
-    if (esHuecoOcupado(e)) return error(409, "Ese hueco ya está ocupado", "huecoId");
+    if (esHuecoOcupado(e)) return error(409, "Ese espacio ya está ocupado", "huecoId");
     logError(`al guardar la cita de ${lead.nombre}`, e);
     return error(500, "No se ha podido guardar la cita. Vuelve a intentarlo.");
   }

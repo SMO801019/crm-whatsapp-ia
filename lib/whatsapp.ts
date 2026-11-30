@@ -92,7 +92,7 @@ export function enviarPlantillaConVariables(telefono: string, p: { nombre: strin
 export function enviarPlantilla(telefono: string, nombre: string, negocio: string, plantilla?: { nombre: string; idioma: string }): Promise<string> {
   return enviarPlantillaConVariables(telefono, {
     nombre: plantilla?.nombre ?? (process.env.PLANTILLA || "solicitud_recibida"),
-    idioma: plantilla?.idioma ?? (process.env.PLANTILLA_IDIOMA || "es_ES"),
+    idioma: plantilla?.idioma ?? (process.env.PLANTILLA_IDIOMA || "es_MX"),
     variables: [nombre, negocio],
   });
 }

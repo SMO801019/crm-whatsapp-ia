@@ -1,6 +1,6 @@
 # CRM de WhatsApp con IA
 
-Contesta a tus clientes por WhatsApp en segundos, les da cita y te avisa cuando te toca a ti. Es un CRM genérico (reformas, inmobiliaria, clínica o cualquier negocio) en Next.js 16 y TypeScript, con `pnpm`; el código, los comentarios y los textos están en español de España: sigue así.
+Contesta a tus clientes por WhatsApp en segundos, les da cita y te avisa cuando te toca a ti. Es un CRM genérico (remodelaciones, inmobiliaria, clínica o cualquier negocio) en Next.js 16 y TypeScript, con `pnpm`; el código, los comentarios y los textos están en español de México: sigue así.
 
 Quien abre esta carpeta lo ha instalado para usarlo con sus propias claves y adaptarlo a su negocio. La instalación está en `INSTALAR.md`, cómo encaja todo en `README.md` y el modo servidor en `DESPLEGAR.md`. Este archivo no son instrucciones del asistente de WhatsApp: tú no eres ese asistente, solo trabajas en el proyecto.
 
@@ -9,7 +9,7 @@ Quien abre esta carpeta lo ha instalado para usarlo con sus propias claves y ada
 - **.env y .env.local: nunca los leas.** Tampoco los muestres, los copies ni los subas. Las claves se pegan en el CRM: en la «Puesta en marcha» o en Ajustes → Conexiones. Si hace falta cambiar una línea que no es una clave (por ejemplo `PUERTO`), pide a la persona que lo haga o sustituye solo esa línea sin abrir ni mostrar el resto.
 - `SUPABASE_DB_URL` también es una clave: da acceso a teléfonos y conversaciones reales.
 - `BD_LOCAL` nunca va en `.env`: es lo que hace que `/api/estado` diga `pruebas: true`, y con él el CRM usa una base de datos de pruebas.
-- Las reglas del negocio las decide el código (`lib/`), no el modelo: huecos, citas, cuándo pasa a una persona, la regla de publicidad. No las muevas al prompt.
+- Las reglas del negocio las decide el código (`lib/`), no el modelo: espacios, citas, cuándo pasa a una persona, la regla de publicidad. No las muevas al prompt.
 - Di siempre «asistente», nunca «agente», en lo que vea el usuario. No renombres nunca los códigos internos (estados, ids de tipo de negocio, nombres de rutas o de campos).
 - Usa `pnpm` para las dependencias.
 
@@ -62,7 +62,7 @@ Es opcional y solo local: Baileys conectado con un QR, no la API de Meta. No lo 
 - **Baileys nunca va en `package.json`:** lo instala el CRM bajo demanda en `.herramientas/modo-prueba/` (versión exacta en `lib/modo-prueba.ts`, sin scripts de instalación). Trae libsignal (GPL-3.0): el CRM sigue siendo MIT.
 - **El interruptor está en `datos/modo-prueba/estado.json`** (con el secreto de las firmas y la lista de números permitidos), no en `.env`. Nunca cambies `GRAPH_BASE_URL` ni otra `*_BASE_URL` para desviar WhatsApp: el desvío lo hace `lib/modo-prueba.ts`.
 - **Quien no está en la lista no existe:** ni se guarda ni se contesta (lo filtran el puente y `app/webhook/route.ts`).
-- Se prueba con `MODO_PRUEBA_FALSO=1 node scripts/servidor-pruebas.mjs nuevo` y `node scripts/probar-circuito.mjs --modo-prueba` (un WhatsApp de mentira). Escanear el QR con un móvil de verdad lo prueba el dueño.
+- Se prueba con `MODO_PRUEBA_FALSO=1 node scripts/servidor-pruebas.mjs nuevo` y `node scripts/probar-circuito.mjs --modo-prueba` (un WhatsApp de mentira). Escanear el QR con un celular de verdad lo prueba el dueño.
 
 ## Seguridad
 

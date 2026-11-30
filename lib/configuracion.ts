@@ -113,9 +113,9 @@ export const COLORES_MARCA: { color: string | null; nombre: string }[] = [
 export const PERFIL_EJEMPLO = "ejemplo";
 export const CANAL_CONFIGURACION = "demo:configuracion";
 /** Heredado: el cuerpo de solicitud_recibida. Solo con PLANTILLA en .env (regla E1) y para pintar mensajes guardados. */
-export const CUERPO_POR_DEFECTO = "Hola {{1}}, soy el asistente de {{2}}. Acabamos de recibir tu solicitud. Para preparar bien la visita, ¿me cuentas en una frase qué te gustaría reformar?";
+export const CUERPO_POR_DEFECTO = "Hola {{1}}, soy el asistente de {{2}}. Acabamos de recibir tu solicitud. Para preparar bien la visita, ¿me cuentas en una frase qué te gustaría remodelar?";
 export const CUERPO_GENERAL = "Hola {{1}}, soy el asistente virtual de {{2}}. Acabamos de recibir tu solicitud. ¿Me cuentas en una frase qué necesitas?";
-export const PLANTILLA_GENERAL: Plantilla = { nombre: "solicitud_general", idioma: "es_ES", texto: CUERPO_GENERAL };
+export const PLANTILLA_GENERAL: Plantilla = { nombre: "solicitud_general", idioma: "es_MX", texto: CUERPO_GENERAL };
 export const CUERPOS_CONOCIDOS: Record<string, string> = { solicitud_recibida: CUERPO_POR_DEFECTO, solicitud_general: CUERPO_GENERAL };
 export const FRASES_POR_DEFECTO: FrasesFijas = {
   pase: "Entendido, te paso con un compañero del equipo, que te escribe en cuanto pueda.",
@@ -152,7 +152,7 @@ export const LIMITES = {
 
 /** Las descripciones de siempre de `guardar_dato` (lib/agente.ts). */
 export const PISTA_DATOS_REFORMAS = {
-  descripcion: "Guarda un dato útil del cliente: tipo de reforma, metros, plazo, presupuesto, zona, piso de interés, financiación…",
+  descripcion: "Guarda un dato útil del cliente: tipo de remodelación, metros, plazo, presupuesto, zona, departamento de interés, financiación…",
   campo: "Nombre corto del dato, en minúsculas: tipo, metros, plazo…",
 };
 
@@ -378,7 +378,7 @@ export function opcionesSemilla(c: ConfiguracionResuelta, ocupados?: string[]): 
 
 /** Lo que usa el asistente con el preset de reformas y nada guardado. */
 export const CONFIG_AGENTE_POR_DEFECTO: ConfigAgente = {
-  negocio: "Estudio de reformas",
+  negocio: "Estudio de remodelaciones",
   calendario: { ...REGLAS_POR_DEFECTO },
   vocabulario: VOCABULARIO_REFORMAS,
   campos: CAMPOS_REFORMAS,
@@ -873,7 +873,7 @@ function revisarCalendario(v: unknown, ctx: ContextoSeccion): Revision {
   for (const clave of Object.keys(cambio)) salida[clave] = copiar((r.reglas as unknown as Record<string, unknown>)[clave]);
   for (const clave of nulos) salida[clave] = null;
   if (ctx.ahora && Object.keys(cambio).length > 0 && verHuecos([], ctx.ahora, r.reglas).length < 1) {
-    return fallo(`Con estas reglas no hay ningún hueco libre en los próximos ${r.reglas.diasVista} días`, "calendario");
+    return fallo(`Con estas reglas no hay ningún espacio libre en los próximos ${r.reglas.diasVista} días`, "calendario");
   }
   return { valor: salida };
 }
@@ -979,7 +979,7 @@ export function revisarSistema(e: unknown, ctx?: { prefijo?: string }): { cambio
                 const numero = t === "" ? "" : t === null ? null : normalizarTelefono(t, ctx?.prefijo);
                 // Lo que no se podría leer después (más de 15 cifras, por ejemplo) no se guarda: se quedaría
                 // en nada al leerlo y el móvil de antes se perdería sin decir nada.
-                if (numero === null || !MOVIL_AVISO.test(numero)) return fallo("Revisa el móvil: con prefijo, como +34 612 345 678", rutaCampo);
+                if (numero === null || !MOVIL_AVISO.test(numero)) return fallo("Revisa el celular: con prefijo, como +34 612 345 678", rutaCampo);
                 comercial.telefono = numero;
               }
             } else if (campo === "detalle") {
@@ -1011,7 +1011,7 @@ export function revisarPlantilla(e: unknown): { plantilla: Plantilla } | { error
   const nombre = typeof x.nombre === "string" ? x.nombre.trim() : "";
   if (!/^[a-z0-9_]{1,512}$/.test(nombre)) return fallo("El nombre de la plantilla solo lleva minúsculas, números y _", "nombre");
   const idioma = typeof x.idioma === "string" ? x.idioma.trim() : "";
-  if (!/^[a-z]{2,3}(_[A-Z]{2})?$/.test(idioma)) return fallo("El idioma va como es_ES", "idioma");
+  if (!/^[a-z]{2,3}(_[A-Z]{2})?$/.test(idioma)) return fallo("El idioma va como es_MX", "idioma");
   const cuerpo = typeof x.texto === "string" ? x.texto.replace(/\r\n?/g, "\n").trim() : "";
   const VARIABLES = "El texto necesita {{1}} (el nombre) y {{2}} (el negocio), una vez cada uno";
   if (largo(cuerpo) > LIMITES.plantillaTexto) return fallo(`De 1 a ${LIMITES.plantillaTexto} caracteres`, "texto");
@@ -1301,7 +1301,7 @@ export function normalizarGuardada(raw: unknown, alDescartar?: (ruta: string) =>
 // ---- [W1] Perfiles nuevos y pista de datos ----
 
 /** Los mismos que PERFILES_RESERVADOS de lib/presets (no se importa: los presets importan este módulo). */
-const RESERVADOS: ReadonlySet<string> = new Set([PERFIL_EJEMPLO, "estudio-de-reformas", "inmobiliaria", "clinica"]);
+const RESERVADOS: ReadonlySet<string> = new Set([PERFIL_EJEMPLO, "estudio-de-remodelaciones", "estudio-de-reformas", "inmobiliaria", "clinica"]);
 const TITULO_PERFIL = "# Asistente de WhatsApp · ";
 
 /** El id y la primera línea de un negocio nuevo, sin pisar uno reservado ni uno ocupado. Vuelve igual por leerTitulo. */

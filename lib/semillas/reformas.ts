@@ -43,7 +43,7 @@ export const DATOS_REFORMAS: DatosSemilla = {
   cuotas: { nuevo: 6, conversacion: 17, visita: 7, persona: 11, spam: 3 },
   tareas: [],
   notas: [],
-  fuentes: { campana: "Reformas Barcelona", anuncio: "¿Reformas en casa? Pide tu visita sin compromiso" },
+  fuentes: { campana: "Remodelaciones Barcelona", anuncio: "¿Remodelaciones en casa? Pide tu visita sin compromiso" },
 };
 
 /** El generador de reformas: los datos de arriba con el motor genérico. */

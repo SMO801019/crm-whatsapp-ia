@@ -54,7 +54,7 @@ const ESPERA_FORZAR_MS = 10 * SEGUNDO;
 const TIEMPO_MS = 5 * SEGUNDO;
 const LENTO_MS = 1500;
 
-const NO_SE_HA_PODIDO = "No se ha podido comprobar ahora mismo";
+const NO_SE_HA_PODIDO = "No se ha podido comprobar ahorita";
 const TIEMPO = Symbol("tiempo");
 type ConTiempo<T> = T | typeof TIEMPO;
 
@@ -132,9 +132,9 @@ function hace(ts: number): string {
 function fecha(segundos: number, zona: string): string {
   let partes: Intl.DateTimeFormatPart[];
   try {
-    partes = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona }).formatToParts(new Date(segundos * 1000));
+    partes = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona }).formatToParts(new Date(segundos * 1000));
   } catch {
-    partes = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: ZONA }).formatToParts(new Date(segundos * 1000));
+    partes = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: ZONA }).formatToParts(new Date(segundos * 1000));
   }
   const parte = (tipo: string) => partes.find((p) => p.type === tipo)?.value ?? "";
   return `${parte("day")} de ${parte("month")} a las ${parte("hour")}:${parte("minute")}`;
@@ -367,11 +367,11 @@ async function filaWhatsAppPrueba(config: ConfiguracionResuelta): Promise<Fila> 
 }
 
 async function filaMensajesPrueba(): Promise<Fila> {
-  const nombre = "Mensajes que llegan a este ordenador";
-  if (ultimoEstadoPuente().fase !== "conectado") return fila("mensajes", nombre, "atencion", "Primero vincula el móvil de pruebas", arreglarPaso("whatsapp"));
+  const nombre = "Mensajes que llegan a esta computadora";
+  if (ultimoEstadoPuente().fase !== "conectado") return fila("mensajes", nombre, "atencion", "Primero vincula el celular de pruebas", arreglarPaso("whatsapp"));
   const avisos = ultimosWebhooks();
-  if (avisos.valido !== null) return fila("mensajes", nombre, "ok", `Llegan del móvil de pruebas · último ${hace(avisos.valido)}`);
-  return fila("mensajes", nombre, "ok", "Llegan del móvil de pruebas, solo de los números permitidos");
+  if (avisos.valido !== null) return fila("mensajes", nombre, "ok", `Llegan del celular de pruebas · último ${hace(avisos.valido)}`);
+  return fila("mensajes", nombre, "ok", "Llegan del celular de pruebas, solo de los números permitidos");
 }
 
 async function filaWhatsApp(config: ConfiguracionResuelta, refrescar: boolean): Promise<Fila> {
@@ -400,7 +400,7 @@ async function filaWhatsApp(config: ConfiguracionResuelta, refrescar: boolean): 
 async function filaMensajes(refrescar: boolean): Promise<Fila> {
   if (modoWhatsApp() === "prueba") return filaMensajesPrueba();
   const servidor = modoServidor();
-  const nombre = servidor ? "Mensajes que llegan a tu servidor" : "Mensajes que llegan a este ordenador";
+  const nombre = servidor ? "Mensajes que llegan a tu servidor" : "Mensajes que llegan a esta computadora";
   if (!metaConectada()) return fila("mensajes", nombre, "atencion", "Primero conecta tu WhatsApp", arreglarPaso("whatsapp"));
   const url = urlPublica();
   if (!url) {
@@ -429,7 +429,7 @@ async function filaMensajes(refrescar: boolean): Promise<Fila> {
   const destino = estadoConexionMeta().webhookApuntaAqui;
   if (destino === false) return fila("mensajes", nombre, "error", "Meta avisa a otra dirección", { texto: "Arreglar", arreglar: "webhook" });
   if (avisos.valido !== null) {
-    const donde = servidor ? `${url}/webhook` : "este ordenador";
+    const donde = servidor ? `${url}/webhook` : "esta computadora";
     return fila("mensajes", nombre, "ok", `Meta avisa a ${donde} · último aviso ${hace(avisos.valido)}`);
   }
   if (servidor && destino === true) return fila("mensajes", nombre, "ok", `Meta avisa a ${url}/webhook`);
@@ -461,13 +461,13 @@ async function filaDatos(): Promise<Fila> {
   if (total === TIEMPO) return fila("datos", nombre, "atencion", NO_SE_HA_PODIDO);
   const ms = Date.now() - inicio;
   const clientes = total === 1 ? "1 cliente" : `${total} clientes`;
-  if (process.env.BD_LOCAL) return fila("datos", nombre, "ok", `Datos de pruebas en este ordenador · ${clientes} · ${ms} ms`);
+  if (process.env.BD_LOCAL) return fila("datos", nombre, "ok", `Datos de pruebas en esta computadora · ${clientes} · ${ms} ms`);
   if (process.env.SUPABASE_DB_URL) {
     if (ms > LENTO_MS) return fila("datos", nombre, "atencion", "Va lento: cada respuesta tarda más");
     return fila("datos", nombre, "ok", `Tus datos se guardan en Supabase · ${clientes} · ${ms} ms`);
   }
   if (modoServidor()) return fila("datos", nombre, "ok", "Tus datos se guardan en tu servidor y se copian cada día");
-  return fila("datos", nombre, "ok", "Tus datos se guardan en este ordenador, en la carpeta datos/. Haz copia de esa carpeta.");
+  return fila("datos", nombre, "ok", "Tus datos se guardan en esta computadora, en la carpeta datos/. Haz copia de esa carpeta.");
 }
 
 function filaAcceso(): Fila | null {
@@ -486,7 +486,7 @@ const GRAVEDAD: Record<EstadoFila, number> = { ok: 0, atencion: 1, error: 2 };
 type Linea = NonNullable<EstadoConexiones["comprobaciones"]>[number];
 const linea = (id: string, ok: boolean | null, texto: string, solucion?: string): Linea => ({ id, ok, texto, ...(solucion ? { solucion } : {}) });
 const deFila = (id: string, f: Fila): Linea => linea(id, f.estado === "ok" ? true : f.estado === "atencion" ? null : false, f.detalle);
-const EN_AJUSTES = "Pulsa Arreglar en Ajustes → Conexiones";
+const EN_AJUSTES = "Presiona Arreglar en Ajustes → Conexiones";
 
 function lineaClaves(): Linea {
   const faltan = [
@@ -554,8 +554,8 @@ async function lineaAviso(config: ConfiguracionResuelta): Promise<Linea | null> 
   const telefono = telefonoComercial(config.sistema, process.env.TELEFONO_COMERCIAL, config.regional.prefijo);
   if (!telefono) return null;
   const sin = "Sin el aviso aprobado, los avisos solo te llegan si has escrito al número del negocio en las últimas 24 h";
-  const e = await conTiempo(estadoPlantilla("aviso_comercial", "es_ES"));
-  if (e !== TIEMPO && e.estado === "APROBADA") return linea("aviso", true, "El aviso a tu móvil está aprobado");
+  const e = await conTiempo(estadoPlantilla("aviso_comercial", "es_MX"));
+  if (e !== TIEMPO && e.estado === "APROBADA") return linea("aviso", true, "El aviso a tu celular está aprobado");
   return linea("aviso", null, sin);
 }
 
@@ -706,7 +706,7 @@ async function calcular(refrescar: boolean, completo: boolean): Promise<EstadoCo
   const filas = await Promise.all([
     seguro("claude", "Claude (tu asistente)", () => filaClaude(config, refrescar)),
     seguro("whatsapp", "WhatsApp", () => filaWhatsApp(config, refrescar)),
-    seguro("mensajes", modoServidor() ? "Mensajes que llegan a tu servidor" : "Mensajes que llegan a este ordenador", () => filaMensajes(refrescar)),
+    seguro("mensajes", modoServidor() ? "Mensajes que llegan a tu servidor" : "Mensajes que llegan a esta computadora", () => filaMensajes(refrescar)),
     seguro("datos", "Tus datos", () => filaDatos()),
   ]);
   const acceso = filaAcceso();

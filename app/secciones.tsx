@@ -168,9 +168,9 @@ const INSTANTE_EJEMPLO = new Date("2026-11-02T09:00:00Z");
 
 /** Lo que pone donde la portada dice {opciones}, según los huecos que ofrecería el asistente. */
 export function textoOpciones(huecos: number): string {
-  if (huecos >= 2) return "uno de los dos huecos que te ofrecemos";
-  if (huecos === 1) return "el hueco que te ofrecemos";
-  return "un hueco";
+  if (huecos >= 2) return "uno de los dos espacios que te ofrecemos";
+  if (huecos === 1) return "el espacio que te ofrecemos";
+  return "un espacio";
 }
 
 /** Quita «… o el {dia2} a las {hora2}»: desde « o » hasta justo después de {hora2} (o de {dia2} si no le sigue {hora2}). */

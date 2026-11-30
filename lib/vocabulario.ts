@@ -22,7 +22,7 @@ export const VOCABULARIO_REFORMAS: Vocabulario = {
   importe: { singular: "presupuesto", plural: "presupuestos", genero: "m" },
   zona: "Zona",
   equipo: "el comercial",
-  catalogo: { singular: "piso", plural: "pisos", genero: "m" },
+  catalogo: { singular: "departamento", plural: "departamentos", genero: "m" },
   ejemplos: { etiquetas: "cocina, financiación", dato: "presupuesto" },
 };
 export const CAMPOS_REFORMAS: CampoLead[] = [

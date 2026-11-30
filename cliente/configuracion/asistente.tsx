@@ -241,10 +241,10 @@ function AvisoEnModoPrueba(p: { guardado: string | null }): JSX.Element | null {
   }, [p.guardado, releer]);
   if (!estado) return null;
   if (estado.avisoPermitido === false) {
-    return <LineaAtencion className="mt-3">Modo prueba: este móvil no está en la lista de números permitidos, así que no le llegan los avisos. Añádelo en Ajustes → Conexiones.</LineaAtencion>;
+    return <LineaAtencion className="mt-3">Modo prueba: este celular no está en la lista de números permitidos, así que no le llegan los avisos. Añádelo en Ajustes → Conexiones.</LineaAtencion>;
   }
   if (estado.avisoPermitido === true) {
-    return <LineaAtencion className="mt-3">Modo prueba: el aviso te llega como un mensaje normal desde el móvil de pruebas</LineaAtencion>;
+    return <LineaAtencion className="mt-3">Modo prueba: el aviso te llega como un mensaje normal desde el celular de pruebas</LineaAtencion>;
   }
   return null;
 }
@@ -269,7 +269,7 @@ function Avisos({ datos, recargar, plantillas, releerPlantillas }: PropsBloque &
     gPrueba.limpiar();
     const error = await enviarAvisoPrueba();
     setProbando(false);
-    if (error === null) confirmar("Aviso enviado: míralo en tu móvil");
+    if (error === null) confirmar("Aviso enviado: míralo en tu celular");
     else gPrueba.fallar(error);
     void releerPlantillas();
   };
@@ -316,7 +316,7 @@ function Avisos({ datos, recargar, plantillas, releerPlantillas }: PropsBloque &
       />
       {sinGuardar && (
         <Ayuda id={idAyuda} className="mt-2">
-          Si lo dejas vacío, se usa el móvil que se puso al instalar, si hay uno.
+          Si lo dejas vacío, se usa el celular que se puso al instalar, si hay uno.
         </Ayuda>
       )}
     </Fila>

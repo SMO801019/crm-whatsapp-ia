@@ -7,7 +7,7 @@ import { descargarMedia } from "./whatsapp";
 
 const TIEMPO_MAXIMO_MS = 20_000;
 const CADUCIDAD_MS = 10 * 60_000;
-const IDIOMA = "es-ES";
+const IDIOMA = "es-MX";
 
 // Con ruido o silencio, Whisper a veces «oye» los créditos de los vídeos con los que se entrenó.
 const ALUCINACIONES = /amara\.org|subt[ií]tulos (realizados|por|hechos)|gracias por ver el v[ií]deo|suscr[ií]bete al canal/i;

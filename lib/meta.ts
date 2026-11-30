@@ -170,7 +170,7 @@ async function fechaDeCaducidad(segundos: number): Promise<string> {
   } catch {
     // Sin configuración, la zona por defecto.
   }
-  const partes = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona }).formatToParts(new Date(segundos * 1000));
+  const partes = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zona }).formatToParts(new Date(segundos * 1000));
   const parte = (tipo: string) => partes.find((p) => p.type === tipo)?.value ?? "";
   return `${parte("day")} de ${parte("month")} a las ${parte("hour")}:${parte("minute")}`;
 }
@@ -617,8 +617,8 @@ function bien(paso: PasoMeta, texto: string, siguiente: PasoMeta | null): Result
 }
 
 const FALTAN_CLAVES: ErrorPaso = { titulo: "Faltan las claves de Meta", solucion: "Pega el token permanente y la clave secreta de la app.", codigo: "meta.token" };
-const FALTA_CUENTA: ErrorPaso = { titulo: "Primero elige tu cuenta de WhatsApp", solucion: "Pulsa otra vez Conectar.", codigo: "meta.permisos" };
-const SIN_URL: ErrorPaso = { titulo: "Primero abre el túnel", solucion: "Pulsa otra vez Conectar.", codigo: "ngrok.token" };
+const FALTA_CUENTA: ErrorPaso = { titulo: "Primero elige tu cuenta de WhatsApp", solucion: "Presiona otra vez Conectar.", codigo: "meta.permisos" };
+const SIN_URL: ErrorPaso = { titulo: "Primero abre el túnel", solucion: "Presiona otra vez Conectar.", codigo: "ngrok.token" };
 
 function aErrorPaso(e: ErrorExplicado): ErrorPaso {
   return { titulo: e.titulo, solucion: e.solucion, codigo: e.codigo };
@@ -696,7 +696,7 @@ async function pasoNumero(p: PeticionConectarMeta): Promise<ResultadoPasoMeta> {
   if (!waba) return fallo("numero", FALTA_CUENTA, "cuenta");
   const lista = await numeros(waba);
   if (lista.length === 0) {
-    return fallo("numero", { titulo: "Esa cuenta no tiene ningún número de WhatsApp", solucion: "Añade uno en tu app de Meta (WhatsApp → Configuración de la API) y vuelve a pulsar Conectar.", codigo: "meta.otro" }, "numero");
+    return fallo("numero", { titulo: "Esa cuenta no tiene ningún número de WhatsApp", solucion: "Añade uno en tu app de Meta (WhatsApp → Configuración de la API) y vuelve a presionar Conectar.", codigo: "meta.otro" }, "numero");
   }
   let elegido: NumeroWhatsApp | undefined;
   if (p.numero) {
@@ -723,7 +723,7 @@ async function pasoTunel(): Promise<ResultadoPasoMeta> {
     return fallo("tunel", { titulo: "Falta tu clave de ngrok", solucion: "Cópiala de dashboard.ngrok.com → Your Authtoken y pégala aquí.", codigo: "ngrok.token" }, "tunel");
   }
   const tunel = await abrirTunel();
-  if (tunel.abierto) return bien("tunel", "Túnel abierto: los mensajes llegan a este ordenador", "suscripcion");
+  if (tunel.abierto) return bien("tunel", "Túnel abierto: los mensajes llegan a esta computadora", "suscripcion");
   return fallo("tunel", aErrorPaso(tunel.error ?? explicar("desconocido")), "tunel");
 }
 
@@ -740,8 +740,8 @@ async function pasoWebhook(): Promise<ResultadoPasoMeta> {
   const publica = urlPublica();
   if (!publica) return fallo("webhook", SIN_URL, "tunel");
   const r = await apuntarWebhook(`${publica}/webhook`);
-  if (r.ok) return bien("webhook", modoServidor() ? "Meta avisa a tu servidor" : "Meta avisa a este ordenador", "firma");
-  return fallo("webhook", { titulo: "Meta no ha podido comprobar la dirección de tu CRM", solucion: "Comprueba que el CRM sigue abierto y vuelve a pulsar Conectar.", codigo: "meta.otro" }, "webhook");
+  if (r.ok) return bien("webhook", modoServidor() ? "Meta avisa a tu servidor" : "Meta avisa a esta computadora", "firma");
+  return fallo("webhook", { titulo: "Meta no ha podido comprobar la dirección de tu CRM", solucion: "Comprueba que el CRM sigue abierto y vuelve a presionar Conectar.", codigo: "meta.otro" }, "webhook");
 }
 
 async function pasoFirma(): Promise<ResultadoPasoMeta> {
@@ -749,7 +749,7 @@ async function pasoFirma(): Promise<ResultadoPasoMeta> {
   const publica = urlPublica();
   if (!publica) return fallo("firma", SIN_URL, "tunel");
   if (await comprobarFirma(publica)) return bien("firma", "Firma comprobada", null);
-  return fallo("firma", { titulo: "Tu dirección pública no llega a este CRM", solucion: "Vuelve a pulsar Conectar; si sigue igual, cierra el CRM y ábrelo otra vez.", codigo: "red" }, "firma");
+  return fallo("firma", { titulo: "Tu dirección pública no llega a este CRM", solucion: "Vuelve a presionar Conectar; si sigue igual, cierra el CRM y ábrelo otra vez.", codigo: "red" }, "firma");
 }
 
 /** Censura los textos de un resultado con las claves de la petición (aún no están en process.env). */

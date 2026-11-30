@@ -97,13 +97,13 @@ function ImagenQr(p: { texto: string }): JSX.Element {
   const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg(p.texto, { tamaño: 512, margen: 2 }))}`;
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="Código QR para vincular el móvil de pruebas" width={232} height={232} className="size-[232px] shrink-0 rounded-[10px] border border-linea bg-white p-2 [image-rendering:pixelated]" />
+    <img src={src} alt="Código QR para vincular el celular de pruebas" width={232} height={232} className="size-[232px] shrink-0 rounded-[10px] border border-linea bg-white p-2 [image-rendering:pixelated]" />
   );
 }
 
 /** «Pasar a WhatsApp oficial»: se confirma (desvincula el móvil de pruebas) y luego `despues`. */
 export function pasarAOficial(despues: () => void): void {
-  confirmar("¿Pasar a WhatsApp oficial? Se desvincula el móvil de pruebas y se apaga el modo prueba.", {
+  confirmar("¿Pasar a WhatsApp oficial? Se desvincula el celular de pruebas y se apaga el modo prueba.", {
     accion: {
       texto: "Pasar",
       hacer: () => {
@@ -118,7 +118,7 @@ export function pasarAOficial(despues: () => void): void {
 
 /** «Desvincular»: se confirma, cierra la sesión en el móvil y la borra de este ordenador. */
 export function desvincular(despues?: () => void): void {
-  confirmar("¿Desvincular el móvil de pruebas? Para volver a usarlo tendrás que escanear otra vez el QR.", {
+  confirmar("¿Desvincular el celular de pruebas? Para volver a usarlo tendrás que escanear otra vez el QR.", {
     accion: {
       texto: "Desvincular",
       hacer: () => {
@@ -171,7 +171,7 @@ function Vinculo(p: { estado: EstadoModoPrueba; preparar: () => void; releer: ()
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-[15px] leading-6 font-medium text-ok-texto">
           <Check aria-hidden className="size-4" strokeWidth={2.5} />
-          <span className="tabular-nums">{`Conectado: ${puente.numero ?? "móvil de pruebas"}`}</span>
+          <span className="tabular-nums">{`Conectado: ${puente.numero ?? "celular de pruebas"}`}</span>
         </p>
         <button type="button" onClick={() => desvincular(() => void p.releer())} className={`${ESTILOS_TOQUE.botonTexto} text-[13px] font-normal text-secundario hover:text-tinta`}>
           Desvincular
@@ -187,7 +187,7 @@ function Vinculo(p: { estado: EstadoModoPrueba; preparar: () => void; releer: ()
           <li className="flex gap-3">
             <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-lienzo text-[12px] font-medium text-tinta">1</span>
             <span>
-              En el móvil de pruebas: <span className="font-medium text-tinta">WhatsApp → Dispositivos vinculados → Vincular un dispositivo</span>
+              En el celular de pruebas: <span className="font-medium text-tinta">WhatsApp → Dispositivos vinculados → Vincular un dispositivo</span>
             </span>
           </li>
           <li className="flex gap-3">
@@ -254,7 +254,7 @@ export function ListaPermitidos(p: { estado: EstadoModoPrueba; prefijo: string; 
         <h3 id={`${id}-titulo`} className={p.titulo === false ? ESTILOS.etiqueta : "text-[16px] leading-6 font-medium text-tinta"}>
           ¿A qué números puede contestar tu asistente?
         </h3>
-        <p className={ESTILOS.ayuda}>Solo a estos. Los demás chats del móvil vinculado no se leen, no se guardan y no se contestan.</p>
+        <p className={ESTILOS.ayuda}>Solo a estos. Los demás chats del celular vinculado no se leen, no se guardan y no se contestan.</p>
       </div>
       <ul className="flex flex-col gap-2">
         {numeros.map((valor, i) => (
@@ -368,7 +368,7 @@ export function VincularMovil(p: { prefijo: string; alListo: (listo: boolean) =>
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label="Móvil de pruebas" className="min-w-0 rounded-[14px] border border-linea bg-white px-6 py-5 max-sm:px-4">
+      <section aria-label="Celular de pruebas" className="min-w-0 rounded-[14px] border border-linea bg-white px-6 py-5 max-sm:px-4">
         <Vinculo estado={estado} preparar={preparar} releer={releer} />
       </section>
       {estado.puente.fase === "conectado" && (

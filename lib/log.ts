@@ -2,7 +2,7 @@
 // imprimen claves ni el teléfono completo.
 
 function hora(): string {
-  return new Intl.DateTimeFormat("es-ES", {
+  return new Intl.DateTimeFormat("es-MX", {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",

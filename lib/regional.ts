@@ -52,7 +52,9 @@ export const PAISES: Pais[] = [
   { id: "OTRO", nombre: "Otro", zona: "Europe/Madrid", moneda: "EUR", prefijo: "", digitos: 0 },
 ];
 
-export const REGIONAL_POR_DEFECTO: Regional = { pais: "ES", moneda: "EUR", prefijo: "34" };
+/** El país de partida de una instalación nueva: NEXT_PUBLIC_CRM_PAIS en .env (MX en la versión de México). */
+const PAIS_INICIAL = typeof process !== "undefined" ? process.env.NEXT_PUBLIC_CRM_PAIS : undefined;
+export const REGIONAL_POR_DEFECTO: Regional = PAIS_INICIAL === "MX" ? { pais: "MX", moneda: "MXN", prefijo: "52" } : { pais: "ES", moneda: "EUR", prefijo: "34" };
 
 // ---- Teléfono ----
 

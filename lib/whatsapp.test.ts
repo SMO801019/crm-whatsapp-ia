@@ -28,7 +28,7 @@ describe("enviarTexto", () => {
     expect(destinos).toEqual(["34612345678"]);
   });
 
-  it("en México reintenta con el 1 si el móvil no está en la lista", async () => {
+  it("en México reintenta con el 1 si el celular no está en la lista", async () => {
     const destinos = simularMeta([NO_ESTA, ACEPTADO]);
     await expect(enviarTexto("528711234567", "Hola")).resolves.toBe("wamid.1");
     expect(destinos).toEqual(["528711234567", "5218711234567"]);
@@ -65,11 +65,11 @@ describe("plantillas y errores de Meta", () => {
     const cuerpos: Record<string, unknown>[] = [];
     simularMeta([ACEPTADO], cuerpos);
     await expect(
-      enviarPlantillaConVariables("34612345678", { nombre: "solicitud_general", idioma: "es_ES", variables: ["  Laura\n\tMartínez  ", "Estudio     de reformas"] }),
+      enviarPlantillaConVariables("34612345678", { nombre: "solicitud_general", idioma: "es_MX", variables: ["  Laura\n\tMartínez  ", "Estudio     de remodelaciones"] }),
     ).resolves.toBe("wamid.1");
     const plantilla = cuerpos[0].template as { name: string; language: { code: string }; components: { parameters: { text: string }[] }[] };
     expect(plantilla.name).toBe("solicitud_general");
-    expect(plantilla.language.code).toBe("es_ES");
+    expect(plantilla.language.code).toBe("es_MX");
     const textos = plantilla.components[0].parameters.map((p) => p.text);
     for (const t of textos) {
       expect(t).not.toMatch(/[\n\t]| {4,}/);

@@ -3,17 +3,17 @@
 import type { IdPlantillaApp } from "./api-tipos";
 import type { Plantilla } from "./configuracion";
 
-export interface PlantillaApp { id: IdPlantillaApp; nombre: string; idioma: "es_ES"; categoria: "UTILITY"; texto: string; ejemplos: string[] }
-export const PLANTILLA_AVISO: PlantillaApp = { id: "aviso", nombre: "aviso_comercial", idioma: "es_ES", categoria: "UTILITY",
+export interface PlantillaApp { id: IdPlantillaApp; nombre: string; idioma: "es_MX"; categoria: "UTILITY"; texto: string; ejemplos: string[] }
+export const PLANTILLA_AVISO: PlantillaApp = { id: "aviso", nombre: "aviso_comercial", idioma: "es_MX", categoria: "UTILITY",
   texto: "Aviso del CRM: {{1}} necesita hablar contigo ({{2}}). Su teléfono es {{3}}. Tienes la conversación en el panel.",
   ejemplos: ["Laura", "Pide hablar con una persona", "+34 612 345 678"] };
-export const PLANTILLA_RETOMAR: PlantillaApp = { id: "retomar", nombre: "retomar_conversacion", idioma: "es_ES", categoria: "UTILITY",
+export const PLANTILLA_RETOMAR: PlantillaApp = { id: "retomar", nombre: "retomar_conversacion", idioma: "es_MX", categoria: "UTILITY",
   texto: "Hola {{1}}, te escribimos de {{2}} sobre tu solicitud. ¿Seguimos por aquí? Responde a este mensaje y te atendemos.",
-  ejemplos: ["Laura", "Estudio de reformas"] };
+  ejemplos: ["Laura", "Estudio de remodelaciones"] };
 
-/** El mensaje de bienvenida del negocio como plantilla de la app (siempre en es_ES). */
+/** El mensaje de bienvenida del negocio como plantilla de la app (siempre en es_MX). */
 export function plantillaDeBienvenida(p: Plantilla, negocio: string): PlantillaApp {
-  return { id: "bienvenida", nombre: p.nombre, idioma: "es_ES", categoria: "UTILITY", texto: p.texto, ejemplos: ["Laura", negocio] };
+  return { id: "bienvenida", nombre: p.nombre, idioma: "es_MX", categoria: "UTILITY", texto: p.texto, ejemplos: ["Laura", negocio] };
 }
 
 /** Las plantillas que la app necesita aprobadas: la bienvenida, el aviso al comercial y la de retomar (con el negocio de ejemplo). */

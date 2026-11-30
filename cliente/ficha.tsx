@@ -548,7 +548,7 @@ function Datos({ lead }: { lead: Lead }) {
 
 /** «Primer WhatsApp: 4,2 s» (formulario y «+ Cliente») o «Contestado en 3,1 s» (WhatsApp). */
 function PrimerWhatsApp({ lead }: { lead: Lead }) {
-  const segundos = (ms: number) => (ms / 1000).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const segundos = (ms: number) => (ms / 1000).toLocaleString("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   let texto: string | null = null;
   if ((lead.origen === "formulario" || lead.origen === "manual") && lead.msPrimerWhatsApp !== undefined) {
     texto = `Primer WhatsApp: ${segundos(lead.msPrimerWhatsApp)} s`;

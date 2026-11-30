@@ -31,7 +31,7 @@ function reserva(huecoId: string, leadId = "otro"): Reserva {
 }
 
 describe("verHuecos", () => {
-  it("reproduce la maqueta de reformas", () => {
+  it("reproduce la maqueta de remodelaciones", () => {
     expect(verHuecos([], LUNES).map((h) => h.texto)).toEqual([
       "martes 3 nov a las 10:00",
       "miércoles 4 nov a las 17:00",
@@ -82,7 +82,7 @@ describe("buscarHuecos: cuando el cliente pide otro día u otra hora", () => {
   it("un día y una hora, y lo que esté ocupado no sale", () => {
     expect(buscarHuecos([], LUNES, { dia: "2026-11-05", hora: "17" }).huecos.map((h) => h.id)).toEqual(["2026-11-05T17:00"]);
     const ocupado = buscarHuecos([reserva("2026-11-05T17:00")], LUNES, { dia: "2026-11-05", hora: "17:00" });
-    expect(ocupado.nota).toContain("No hay ningún hueco libre");
+    expect(ocupado.nota).toContain("No hay ningún espacio libre");
     expect(ocupado.huecos).toEqual(verHuecos([reserva("2026-11-05T17:00")], LUNES));
   });
 
@@ -95,7 +95,7 @@ describe("buscarHuecos: cuando el cliente pide otro día u otra hora", () => {
     expect(buscarHuecos([], LUNES, { dia: "2026-11-07" }).nota).toBeDefined();
   });
 
-  it("un día mal escrito no se toma por un día sin huecos", () => {
+  it("un día mal escrito no se toma por un día sin espacios", () => {
     expect(buscarHuecos([], LUNES, { dia: "jueves" }).nota).toContain("AAAA-MM-DD");
   });
 
@@ -106,7 +106,7 @@ describe("buscarHuecos: cuando el cliente pide otro día u otra hora", () => {
   });
 });
 
-describe("catálogo de pisos, leído de agente.md", () => {
+describe("catálogo de departamentos, leído de agente.md", () => {
   const fichas = leerFichas(readFileSync("perfiles/inmobiliaria.md", "utf8"));
 
   it("lee la tabla y sabe qué está disponible", () => {
@@ -122,7 +122,7 @@ describe("catálogo de pisos, leído de agente.md", () => {
     expect(leerFichas(readFileSync("perfiles/reformas.md", "utf8"))).toEqual([]);
   });
 
-  it("encuentra el piso por referencia, por calle o por barrio", () => {
+  it("encuentra el departamento por referencia, por calle o por barrio", () => {
     expect(buscarFicha(fichas, "P-103")?.ref).toBe("P-103");
     expect(buscarFicha(fichas, "p103")?.ref).toBe("P-103");
     expect(buscarFicha(fichas, "103")?.ref).toBe("P-103");
@@ -133,7 +133,7 @@ describe("catálogo de pisos, leído de agente.md", () => {
   });
 });
 
-describe("huecos ofrecidos", () => {
+describe("espacios ofrecidos", () => {
   const ofrecidos: Hueco[] = verHuecos([], LUNES);
 
   it("acepta el identificador y el texto legible", () => {
@@ -147,7 +147,7 @@ describe("huecos ofrecidos", () => {
     expect(buscarOfrecido(ofrecidos, "2026-11-07T09:00")).toBeUndefined();
   });
 
-  it("un hueco ocupado o pasado no está libre", () => {
+  it("un espacio ocupado o pasado no está libre", () => {
     const reservas = [reserva("2026-11-03T10:00")];
     expect(huecoLibre("2026-11-03T10:00", reservas, LUNES)).toBe(false);
     expect(huecoLibre("2026-11-03T10:00", reservas, LUNES, "otro")).toBe(true);
@@ -164,7 +164,7 @@ describe("teléfono", () => {
     expect(normalizarTelefono("34612345678")).toBe("34612345678");
   });
 
-  it("unifica los móviles de México, con o sin el 1", () => {
+  it("unifica los celulares de México, con o sin el 1", () => {
     expect(unificarTelefono("5218711234567")).toBe("528711234567");
     expect(unificarTelefono("528711234567")).toBe("528711234567");
     expect(normalizarTelefono("+52 1 871 123 4567")).toBe("528711234567");
@@ -186,9 +186,9 @@ describe("teléfono", () => {
 
 describe("perfil", () => {
   it("se deduce del título", () => {
-    expect(leerTitulo("# Asistente de WhatsApp · Estudio de reformas\n\nEres…")).toEqual({
-      id: "estudio-de-reformas",
-      nombre: "Estudio de reformas",
+    expect(leerTitulo("# Asistente de WhatsApp · Estudio de remodelaciones\n\nEres…")).toEqual({
+      id: "estudio-de-remodelaciones",
+      nombre: "Estudio de remodelaciones",
     });
     expect(leerTitulo("# Asistente de WhatsApp · Inmobiliaria").id).toBe("inmobiliaria");
   });
@@ -236,8 +236,8 @@ describe("revisarRespuesta", () => {
   const revisar = (texto: string, extra: Partial<Parameters<typeof revisarRespuesta>[0]> = {}) =>
     revisarRespuesta({ texto, validas: ofrecidos, reservo: false, pasoAPersona: false, ...extra });
 
-  it("deja pasar una oferta de los huecos reales", () => {
-    expect(revisar("Te propongo martes 3 nov a las 10:00 o miércoles 4 nov a las 17:00. ¿Cuál te va mejor?")).toBeNull();
+  it("deja pasar una oferta de los espacios reales", () => {
+    expect(revisar("Te propongo martes 3 nov a las 10:00 o miércoles 4 nov a las 17:00. ¿Cuál te queda mejor?")).toBeNull();
   });
 
   it("detecta una hora inventada", () => {
@@ -262,8 +262,8 @@ describe("revisarRespuesta", () => {
     expect(revisar("Hecho, el sábado a las 9.", { textoCliente: "el sábado a las 9" })).toContain("reservar_visita");
   });
 
-  it("no confunde el piso reservado con una confirmación", () => {
-    expect(revisar("Ese piso está reservado, pero tengo otro en Gràcia.")).toBeNull();
+  it("no confunde el departamento reservado con una confirmación", () => {
+    expect(revisar("Ese departamento está reservado, pero tengo otro en Gràcia.")).toBeNull();
     expect(revisar("Ese está reservado. Te enseño el de Mallorca el martes 3 nov a las 10:00 o el miércoles 4 nov a las 17:00.")).toBeNull();
   });
 
@@ -297,7 +297,7 @@ describe("cuándo pasar a una persona sí o sí", () => {
 
   it("si regatea, solo donde el perfil dice que negociar va a una persona", () => {
     expect(motivoParaPersona("¿Me lo dejaríais en 400.000 €?", inmobiliaria)).toBe("Quiere negociar el precio");
-    expect(motivoParaPersona("Os ofrezco 420.000 por el de Mallorca", inmobiliaria)).toBe("Quiere negociar el precio");
+    expect(motivoParaPersona("Les ofrezco 420.000 por el de Mallorca", inmobiliaria)).toBe("Quiere negociar el precio");
     expect(motivoParaPersona("¿Hay margen para negociar?", inmobiliaria)).toBe("Quiere negociar el precio");
     expect(motivoParaPersona("¿Me lo dejaríais en 400.000 €?", reformas)).toBeNull();
   });
@@ -334,8 +334,8 @@ describe("revisarRespuesta: trampas", () => {
   it("solo deja dar los precios de la tabla o los que dijo el cliente", () => {
     expect(revisar("El de Mallorca está en 465.000 €.")).toBeNull();
     expect(revisar("Te lo dejo en 440.000 €.")).toContain("440000");
-    expect(revisar("400.000 € no te lo puedo confirmar yo.", { textoCliente: "¿me lo dejáis en 400.000€?" })).toBeNull();
-    expect(revisar("Serían unos 12.000 euros de reforma.")).toContain("12000");
+    expect(revisar("400.000 € no te lo puedo confirmar yo.", { textoCliente: "¿me lo dejan en 400.000€?" })).toBeNull();
+    expect(revisar("Serían unos 12.000 euros de remodelación.")).toContain("12000");
   });
 
   it("no deja ofrecer descuentos", () => {

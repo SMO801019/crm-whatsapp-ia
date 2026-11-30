@@ -35,7 +35,7 @@ const TEXTO_FRENO = "Hemos recibido muchas solicitudes. Inténtalo más tarde o 
 
 const url = new URL(APP);
 if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1") {
-  console.error(`Solo se prueba un servidor de este ordenador (localhost o 127.0.0.1), no ${url.hostname}.`);
+  console.error(`Solo se prueba un servidor de esta computadora (localhost o 127.0.0.1), no ${url.hostname}.`);
   process.exit(1);
 }
 const PUERTO = Number(url.port || 80);

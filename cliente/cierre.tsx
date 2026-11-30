@@ -295,7 +295,7 @@ function Formulario({ datos }: { datos: Abierto }) {
             </div>
             {citaFutura && (
               <p className="text-[13px] leading-[18px] text-secundario">
-                Si tenía {formas(cita).un} {cita.singular} pendiente, se anula y el hueco queda libre.
+                Si tenía {formas(cita).un} {cita.singular} pendiente, se anula y el espacio queda libre.
               </p>
             )}
           </div>

@@ -66,8 +66,8 @@ describe("traducción de un mensaje de Baileys al aviso de Meta", () => {
 
   it("un texto con formato, dentro de un mensaje temporal y con la hora como Long", () => {
     const largo = { toNumber: () => 1_800_000_001 };
-    const m = { ...base, messageTimestamp: largo, message: { ephemeralMessage: { message: { extendedTextMessage: { text: "¿Tenéis cita?" } } } } };
-    expect(mensajeMeta(m, "34600111222")).toMatchObject({ type: "text", text: { body: "¿Tenéis cita?" }, timestamp: "1800000001" });
+    const m = { ...base, messageTimestamp: largo, message: { ephemeralMessage: { message: { extendedTextMessage: { text: "¿Tienen cita?" } } } } };
+    expect(mensajeMeta(m, "34600111222")).toMatchObject({ type: "text", text: { body: "¿Tienen cita?" }, timestamp: "1800000001" });
   });
 
   it("una nota de voz lleva su id para descargarla, como Meta", () => {
@@ -179,7 +179,7 @@ describe("lista de números permitidos", () => {
     expect(permitidoEnElPuente("34612345678", [])).toBe(false);
   });
 
-  it("el móvil vinculado se enseña con la primera y la última cifra", () => {
+  it("el celular vinculado se enseña con la primera y la última cifra", () => {
     expect(enmascararVinculado("34612345678", "34")).toBe("+34 6•• ••• ••8");
   });
 });
@@ -371,7 +371,7 @@ describe("el puente con un WhatsApp de mentira", () => {
 
   it("entrante de un número permitido → al webhook firmado; de uno que no está → nada", async () => {
     await pedir("/falso/vincular", { cuerpo: { numero: "34600000001" } });
-    await pedir("/falso/entrante", { cuerpo: { de: "34699999999", texto: "Soy otro chat del móvil" } });
+    await pedir("/falso/entrante", { cuerpo: { de: "34699999999", texto: "Soy otro chat del celular" } });
     expect(recibidos).toHaveLength(0);
     await pedir("/falso/entrante", { cuerpo: { de: "34612345678", texto: "Hola", nombre: "Laura" } });
     expect(recibidos).toHaveLength(1);
@@ -415,7 +415,7 @@ describe("el puente con un WhatsApp de mentira", () => {
     expect(status).toBe(404);
   });
 
-  it("desvincular deja el puente sin móvil", async () => {
+  it("desvincular deja el puente sin celular", async () => {
     await pedir("/falso/vincular", { cuerpo: { numero: "34600000001" } });
     expect((await pedir("/desvincular", { cuerpo: {} })).status).toBe(200);
     expect(await (await pedir("/estado")).json()).toMatchObject({ fase: "parado", numero: null });

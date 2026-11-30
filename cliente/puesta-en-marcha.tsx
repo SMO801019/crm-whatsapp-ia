@@ -411,7 +411,7 @@ function Bienvenida(p: { empezar: () => void; probar: (() => void) | null; prueb
           <button type="button" onClick={p.probar} className={`${ESTILOS_TOQUE.botonSecundario} h-10 px-4 text-[14px]`}>
             Modo prueba
           </button>
-          <p className={ESTILOS.ayuda}>Sin Meta: conectas un móvil de pruebas escaneando un QR. No es la vía oficial.</p>
+          <p className={ESTILOS.ayuda}>Sin Meta: conectas un celular de pruebas escaneando un QR. No es la vía oficial.</p>
         </div>
       )}
       <LuegoBoton aplazar={p.aplazar} />
@@ -486,7 +486,7 @@ function AvisoPrueba(p: { seguir: () => void; volver: () => void; aplazar: () =>
 // ─── Paso 1 · ¿Qué negocio es? ───────────────────────────────────────────────────────────────────
 
 const TIPOS: { id: SectorPreset; nombre: string; Icono: LucideIcon }[] = [
-  { id: "reformas", nombre: "Reformas", Icono: Hammer },
+  { id: "reformas", nombre: "Remodelaciones", Icono: Hammer },
   { id: "inmobiliaria", nombre: "Inmobiliaria", Icono: Building2 },
   { id: "clinica", nombre: "Clínica", Icono: Stethoscope },
   { id: "generico", nombre: "Otro", Icono: Sparkles },
@@ -795,7 +795,7 @@ function etiquetaComprobacion(paso: PasoMeta, servidor: boolean): string {
     case "suscripcion":
       return "Tu app escucha esta cuenta";
     case "webhook":
-      return servidor ? "Meta avisa a tu servidor" : "Meta avisa a este ordenador";
+      return servidor ? "Meta avisa a tu servidor" : "Meta avisa a esta computadora";
     case "firma":
       return "Firma de los mensajes";
   }
@@ -1117,7 +1117,7 @@ function PasoWhatsApp(p: { estado: EstadoApp; hechos: PasoPuesta[]; aplazar: () 
                 <CampoDeMeta
                   id={`${id}-ngrok`}
                   etiqueta="Token de ngrok"
-                  ayuda="Si ya usabas ngrok en este ordenador, puedes dejarlo vacío."
+                  ayuda="Si ya usabas ngrok en esta computadora, puedes dejarlo vacío."
                   guardada={guardadas.ngrok}
                   abierto={abiertos.ngrok}
                   abrir={() => abrirCampo("ngrok")}
@@ -1365,7 +1365,7 @@ function PasoQr(p: { estado: EstadoApp; hechos: PasoPuesta[]; aplazar: () => voi
 // ─── Paso 4 · Tu primer WhatsApp ─────────────────────────────────────────────────────────────────
 
 const BD_VACIA: Bd = { leads: {}, reservas: [], ajustes: { leadsPrueba: false }, proyectos: [] };
-const SEGUNDOS = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const SEGUNDOS = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const ESPERA_PISTA_MS = 60_000;
 const RELEER_NUMERO_MS = 5_000;
 const MAXIMO_NUMERO_MS = 60_000;
@@ -1496,7 +1496,7 @@ function PasoPrimerPrueba(p: { estado: EstadoApp; hechos: PasoPuesta[]; aplazar:
   const permitidos = prueba?.permitidos.map((n) => formato.telefono(n)) ?? [];
   const pistaNodo = pista ? (
     <p className="text-[13px] leading-[18px] text-secundario">
-      ¿No llega? Escribe desde uno de los números de la lista, al móvil vinculado. Los demás chats no se leen.
+      ¿No llega? Escribe desde uno de los números de la lista, al celular vinculado. Los demás chats no se leen.
     </p>
   ) : null;
 
@@ -1506,7 +1506,7 @@ function PasoPrimerPrueba(p: { estado: EstadoApp; hechos: PasoPuesta[]; aplazar:
       <div className="mt-10 flex flex-col gap-5">
         <Tarjeta titulo="Tu «Hola»" idTitulo="titulo-hola">
           <div className="flex min-w-0 flex-col gap-1">
-            <p className="text-[32px] leading-10 font-medium tracking-[-0.01em] break-words text-tinta tabular-nums">{vinculado ?? "Móvil de pruebas"}</p>
+            <p className="text-[32px] leading-10 font-medium tracking-[-0.01em] break-words text-tinta tabular-nums">{vinculado ?? "Celular de pruebas"}</p>
             <p className="text-[14px] leading-5 text-secundario">
               {permitidos.length > 0 ? `Escríbele «Hola» desde ${permitidos.length === 1 ? permitidos[0] : "uno de tus números permitidos"}` : "Escríbele «Hola» desde un número de la lista"}
             </p>
@@ -1663,7 +1663,7 @@ function PasoPrimerOficial(p: { estado: EstadoApp; hechos: PasoPuesta[]; aplazar
     <p className="text-[13px] leading-[18px] text-secundario">
       {numeroDePrueba ? (
         <>
-          ¿No llega? {PISTA_PUBLICAR} Con el número de prueba de Meta, tu móvil tiene que estar en su lista (hasta 5).{" "}
+          ¿No llega? {PISTA_PUBLICAR} Con el número de prueba de Meta, tu celular tiene que estar en su lista (hasta 5).{" "}
           <a
             href="https://developers.facebook.com/apps/"
             target="_blank"
@@ -1701,7 +1701,7 @@ function PasoPrimerOficial(p: { estado: EstadoApp; hechos: PasoPuesta[]; aplazar
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="text-[32px] leading-10 font-medium tracking-[-0.01em] break-words text-tinta tabular-nums">{numero.texto}</p>
-                <p className="text-[14px] leading-5 text-secundario">Escríbele «Hola» desde tu móvil</p>
+                <p className="text-[14px] leading-5 text-secundario">Escríbele «Hola» desde tu celular</p>
               </div>
               {/* En el móvil, «Copiar» a todo el ancho y el enlace debajo. */}
               <div className="flex items-center gap-4 max-sm:w-full max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
@@ -1720,10 +1720,10 @@ function PasoPrimerOficial(p: { estado: EstadoApp; hechos: PasoPuesta[]; aplazar
           ) : buscandoNumero ? (
             <div className="flex min-w-0 flex-col gap-1" aria-busy="true">
               <p className="text-[32px] leading-10 font-medium tracking-[-0.01em] text-secundario/70">Buscando tu número…</p>
-              <p className="text-[14px] leading-5 text-secundario">Escríbele «Hola» desde tu móvil</p>
+              <p className="text-[14px] leading-5 text-secundario">Escríbele «Hola» desde tu celular</p>
             </div>
           ) : (
-            <p className="text-[15px] leading-6 text-tinta">Escríbele «Hola» al número de tu negocio desde tu móvil.</p>
+            <p className="text-[15px] leading-6 text-tinta">Escríbele «Hola» al número de tu negocio desde tu celular.</p>
           )}
           <div className="mt-5 border-t border-linea pt-4" aria-live="polite">
             <HolaEnDirecto alCambiar={alCambiar} pista={pistaNodo} />
@@ -1777,8 +1777,8 @@ function Final(p: { bienvenida: EstadoPlantilla["estado"] | null; conFormulario:
     : !p.conFormulario
     ? "Tu asistente ya contesta a quien te escriba por WhatsApp."
     : aprobada
-      ? "Tu asistente ya contesta a quien te escriba por WhatsApp y a quien rellene tu formulario."
-      : "Tu asistente ya contesta a quien te escriba por WhatsApp. Cuando Meta apruebe tu mensaje de bienvenida, también a quien rellene tu formulario.";
+      ? "Tu asistente ya contesta a quien te escriba por WhatsApp y a quien llene tu formulario."
+      : "Tu asistente ya contesta a quien te escriba por WhatsApp. Cuando Meta apruebe tu mensaje de bienvenida, también a quien llene tu formulario.";
   return (
     <div className="flex flex-col items-start">
       <Titulo>

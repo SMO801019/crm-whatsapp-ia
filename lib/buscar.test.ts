@@ -18,7 +18,7 @@ function lead(campos: Partial<Lead> = {}): Lead {
   });
 }
 
-const laura = lead({ nombre: "Laura Martínez", zona: "Gracia", telefono: "34612345678", email: "laura@correo.es", etiquetas: ["cocina"], datos: { tipo: "Reforma integral" } });
+const laura = lead({ nombre: "Laura Martínez", zona: "Gracia", telefono: "34612345678", email: "laura@correo.es", etiquetas: ["cocina"], datos: { tipo: "Remodelación integral" } });
 const jordi = lead({ nombre: "Jordi Vila", zona: "Gràcia", telefono: "34699111222", etiquetas: ["financiación"], datos: { metros: "6" } });
 const ana = lead({ nombre: "Ana Ruiz", zona: "Sants", telefono: "34655000333" });
 const TODOS = [laura, jordi, ana];

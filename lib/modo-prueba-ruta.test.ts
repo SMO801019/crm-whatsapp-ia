@@ -62,7 +62,7 @@ describe("/api/modo-prueba", () => {
     expect(modoWhatsApp()).toBe("oficial");
   });
 
-  it("con la casilla se activa, y el estado nunca lleva el secreto ni el móvil entero", async () => {
+  it("con la casilla se activa, y el estado nunca lleva el secreto ni el celular entero", async () => {
     const r = await POST(peticion({ accion: "activar", acepto: true }));
     expect(r.status).toBe(200);
     const texto = await r.text();

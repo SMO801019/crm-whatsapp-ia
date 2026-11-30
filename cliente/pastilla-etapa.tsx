@@ -246,8 +246,8 @@ export function PastillaEtapa({ lead, refrescar }: { lead: Lead; refrescar?: () 
                 {pregunta === "devolver"
                   ? "Tu asistente volverá a contestarle."
                   : pregunta === "anular"
-                    ? `¿Anular ${formas(sustantivo).el} ${cita} del ${lead.visita?.texto ?? ""}? El hueco queda libre.`
-                    : `Se anula su ${cita} del ${lead.visita?.texto ?? ""} y el hueco queda libre.`}
+                    ? `¿Anular ${formas(sustantivo).el} ${cita} del ${lead.visita?.texto ?? ""}? El espacio queda libre.`
+                    : `Se anula su ${cita} del ${lead.visita?.texto ?? ""} y el espacio queda libre.`}
               </p>
               {error && (
                 <p role="alert" className="mt-2 text-[12px] leading-4 text-error-texto">

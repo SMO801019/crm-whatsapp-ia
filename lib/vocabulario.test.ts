@@ -30,10 +30,10 @@ const COMISION: Sustantivo = { singular: "comisión", plural: "comisiones", gene
 const VOCABULARIO_TURNO: Vocabulario = { ...VOCABULARIO_REFORMAS, cita: TURNO };
 
 function lead(campos: Partial<Lead> = {}): Lead {
-  return crearLead({ telefono: "34612345678", perfilId: "estudio-de-reformas", perfilNombre: "Estudio de reformas", nombre: "Laura", origen: "formulario", ...campos });
+  return crearLead({ telefono: "34612345678", perfilId: "estudio-de-remodelaciones", perfilNombre: "Estudio de remodelaciones", nombre: "Laura", origen: "formulario", ...campos });
 }
 
-describe("frases de reformas", () => {
+describe("frases de remodelaciones", () => {
   const f = frases();
 
   it("cada clave tiene el texto de la tabla", () => {
@@ -197,7 +197,7 @@ describe("lineaMes", () => {
 });
 
 describe("nombres de etapa", () => {
-  it("los que ve el dueño en reformas", () => {
+  it("los que ve el dueño en remodelaciones", () => {
     expect(nombresEtapa()).toEqual({
       nuevo: { nombre: "Con tu asistente", tono: "gris" },
       conversacion: { nombre: "Con tu asistente", tono: "gris" },
@@ -359,7 +359,7 @@ describe("nombreDePila", () => {
 
 describe("secciones del prompt (lib/guion.ts)", () => {
   const PROMPT = [
-    "# Asistente de WhatsApp · Estudio de reformas",
+    "# Asistente de WhatsApp · Estudio de remodelaciones",
     "",
     "Eres el asistente.",
     "",
@@ -392,7 +392,7 @@ describe("secciones del prompt (lib/guion.ts)", () => {
     const nuevo = conSeccion(PROMPT, "Información que puedes dar tal cual", "- Aparcamiento en la calle.\n\n");
     expect(nuevo).toBe(
       [
-        "# Asistente de WhatsApp · Estudio de reformas",
+        "# Asistente de WhatsApp · Estudio de remodelaciones",
         "",
         "Eres el asistente.",
         "",
@@ -413,7 +413,7 @@ describe("secciones del prompt (lib/guion.ts)", () => {
     const texto = PROMPT.replace("## Información que puedes", "## INFORMACION que puedes");
     const nuevo = conSeccion(texto, "Información que puedes dar tal cual", "- Nada.");
     expect(nuevo).toContain("## INFORMACION que puedes dar tal cual\n- Nada.\n\n## Datos que guardas");
-    expect(nuevo.startsWith("# Asistente de WhatsApp · Estudio de reformas\n")).toBe(true);
+    expect(nuevo.startsWith("# Asistente de WhatsApp · Estudio de remodelaciones\n")).toBe(true);
   });
 
   it("una sección que falta se añade al final con una línea en blanco", () => {
@@ -429,10 +429,10 @@ describe("secciones del prompt (lib/guion.ts)", () => {
 
   it("sinSeccion quita la sección entera", () => {
     expect(sinSeccion(PROMPT, "Información que puedes dar tal cual")).toBe(
-      "# Asistente de WhatsApp · Estudio de reformas\n\nEres el asistente.\n\n## Cómo escribes\n- Corto.\n\n## Datos que guardas\nGuarda lo útil.\n",
+      "# Asistente de WhatsApp · Estudio de remodelaciones\n\nEres el asistente.\n\n## Cómo escribes\n- Corto.\n\n## Datos que guardas\nGuarda lo útil.\n",
     );
     expect(sinSeccion(PROMPT, "datos que guardas")).toBe(
-      "# Asistente de WhatsApp · Estudio de reformas\n\nEres el asistente.\n\n## Cómo escribes\n- Corto.\n\n## Información que puedes dar tal cual\n- La visita es gratis.\n\n### Horario\nDe lunes a viernes.\n",
+      "# Asistente de WhatsApp · Estudio de remodelaciones\n\nEres el asistente.\n\n## Cómo escribes\n- Corto.\n\n## Información que puedes dar tal cual\n- La visita es gratis.\n\n### Horario\nDe lunes a viernes.\n",
     );
     expect(sinSeccion(PROMPT, "No existe")).toBe(PROMPT);
   });

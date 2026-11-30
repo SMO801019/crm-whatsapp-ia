@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const config = await configuracionParaPintar();
   const prefijo = config.regional.prefijo;
   const telefono = telefonoComercial(config.sistema, process.env.TELEFONO_COMERCIAL, prefijo);
-  if (!telefono) return errorApi(409, "Pon antes tu móvil");
+  if (!telefono) return errorApi(409, "Pon antes tu celular");
   const prueba = modoWhatsApp() === "prueba";
   if (prueba && !aDondeAvisaElModoPrueba(telefono)) {
     return errorApi(409, "Modo prueba: los avisos solo llegan a un número de la lista de números permitidos. Añádelo en Ajustes → Conexiones.");
@@ -73,12 +73,12 @@ export async function POST(request: Request) {
     logError("al enviar el aviso de prueba", censurar(enviado.error));
     return errorApi(502, `No se ha enviado: ${frase(explicar("meta.otro"))}`, { codigo: "meta.otro" });
   }
-  const estado = await estadoPlantilla("aviso_comercial", "es_ES");
+  const estado = await estadoPlantilla("aviso_comercial", "es_MX");
   if (estado.estado !== "APROBADA") return errorApi(409, SIN_VENTANA);
   try {
     await enviarPlantillaConVariables(telefono, {
       nombre: "aviso_comercial",
-      idioma: "es_ES",
+      idioma: "es_MX",
       variables: [NOMBRE, MOTIVO, formatoTelefono(telefono, prefijo)],
     });
   } catch (error) {

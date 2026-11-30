@@ -22,7 +22,7 @@ const VIERNES = new Date("2026-11-13T09:00:00Z");
 const MISMO_DIA = [AHORA, TEMPRANO, NOCHE];
 const TODOS = [AHORA, TEMPRANO, NOCHE, LUNES, VIERNES];
 const ZONA = "Europe/Madrid";
-const NEGOCIO = "Estudio de reformas";
+const NEGOCIO = "Estudio de remodelaciones";
 
 const cache = new Map<number, SemillaGenerada>();
 function semilla(ahora: Date): SemillaGenerada {
@@ -90,7 +90,7 @@ for (let f = "2026-08-01"; f <= "2027-03-31"; f = sumarDias(f, 1)) {
 }
 const huecosDe = (texto: string) => [...texto.matchAll(HUECO)].map((m) => DE_TEXTO.get(m[0]) ?? `?${m[0]}`);
 
-describe("crearSemilla (reformas)", () => {
+describe("crearSemilla (remodelaciones)", () => {
   it("son todos de ejemplo, con canal de verdad y un mes de historia", () => {
     const lista = leadsDe(AHORA);
     expect(lista).toHaveLength(44);
@@ -391,13 +391,13 @@ describe("crearSemilla (reformas)", () => {
     }
   });
 
-  it("cada reserva sigue el patrón: dos huecos de la rejilla, el cliente elige y el asistente confirma ese", () => {
+  it("cada reserva sigue el patrón: dos espacios de la rejilla, el cliente elige y el asistente confirma ese", () => {
     for (const ahora of MISMO_DIA) {
       for (const l of leadsDe(ahora)) {
         const agente = l.mensajes.map((m, k) => ({ m, k })).filter(({ m }) => m.de === "agente" && !m.manual);
         for (const { m, k } of agente) {
           for (const id of huecosDe(m.texto)) {
-            expect(id.startsWith("?"), `${l.nombre}: hueco fuera de la rejilla en «${m.texto}»`).toBe(false);
+            expect(id.startsWith("?"), `${l.nombre}: espacio fuera de la rejilla en «${m.texto}»`).toBe(false);
             expect(laborable(id.slice(0, 10))).toBe(true);
           }
           if (!/visita reservada/i.test(m.texto)) continue;
@@ -461,7 +461,7 @@ describe("crearSemilla (reformas)", () => {
     }
   });
 
-  it("las visitas futuras dejan libres los primeros huecos, no se pisan y cuadran con los leads", () => {
+  it("las visitas futuras dejan libres los primeros espacios, no se pisan y cuadran con los leads", () => {
     for (const ahora of TODOS) {
       const { leads, reservas } = semilla(ahora);
       const ids = reservas.map((r) => r.huecoId);
@@ -474,7 +474,7 @@ describe("crearSemilla (reformas)", () => {
         expect(r.texto).toBe(textoHueco(r.huecoId));
         if (momentoHueco(r.huecoId) < ahora.getTime()) continue;
         const otras = reservas.filter((x) => x !== r);
-        expect(huecosProtegidos(otras, ahora, REGLAS_POR_DEFECTO).has(r.huecoId), `${r.nombre} ocupa uno de los primeros huecos`).toBe(false);
+        expect(huecosProtegidos(otras, ahora, REGLAS_POR_DEFECTO).has(r.huecoId), `${r.nombre} ocupa uno de los primeros espacios`).toBe(false);
       }
     }
     // Marta y Núria, en los días abiertos 1 y 2 a partir de mañana.
@@ -514,16 +514,16 @@ describe("crearSemilla (reformas)", () => {
     const formularios = lista.filter((l) => l.origen === "formulario");
     const meta = formularios.filter((l) => l.fuente?.tipo === "anuncio");
     expect(meta.length).toBe(Math.round(0.6 * formularios.length));
-    expect(meta.every((l) => l.fuente?.plataforma === "Meta" && l.fuente.campana === "Reformas Barcelona")).toBe(true);
+    expect(meta.every((l) => l.fuente?.plataforma === "Meta" && l.fuente.campana === "Remodelaciones Barcelona")).toBe(true);
     expect(formularios.filter((l) => l.fuente?.tipo === "buscador" && l.fuente.plataforma === "Google").length).toBe(Math.round(0.25 * formularios.length));
     const whatsapp = lista.filter((l) => l.origen === "whatsapp");
     const anuncios = whatsapp.filter((l) => l.fuente);
     expect(anuncios.length).toBe(Math.round(0.45 * whatsapp.length));
-    expect(anuncios.every((l) => l.fuente?.anuncio === "¿Reformas en casa? Pide tu visita sin compromiso")).toBe(true);
+    expect(anuncios.every((l) => l.fuente?.anuncio === "¿Remodelaciones en casa? Pide tu visita sin compromiso")).toBe(true);
     expect(leadsDe(AHORA).filter((l) => l.origen === "manual" || l.estado === "spam").every((l) => !l.fuente)).toBe(true);
   });
 
-  it("el dinero: sin importe antes de la visita, estimaciones redondas y la señal solo en los «sí»", () => {
+  it("el dinero: sin importe antes de la visita, estimaciones redondas y el anticipo solo en los «sí»", () => {
     const lista = leadsDe(AHORA);
     for (const l of lista) {
       if (l.estado === "nuevo" || l.estado === "conversacion" || l.estado === "spam") expect(l.presupuesto, l.nombre).toBeUndefined();
@@ -605,7 +605,7 @@ describe("crearSemilla (reformas)", () => {
 });
 
 describe("motor genérico", () => {
-  it("generadorDe da el de reformas y crearSemilla lo usa con las opciones por defecto", () => {
+  it("generadorDe da el de remodelaciones y crearSemilla lo usa con las opciones por defecto", () => {
     // Los demás sectores tienen su propio generador desde W10 (lib/presets.test.ts).
     expect(generadorDe("reformas")).toBe(generarReformas);
     expect(OPCIONES_POR_DEFECTO).toMatchObject({ sector: "reformas", base: "reformas", negocio: NEGOCIO, plantilla: CUERPO_GENERAL, moneda: "EUR" });
@@ -668,7 +668,7 @@ describe("motor genérico", () => {
       mensajes: [
         plantilla,
         { de: "cliente", texto: "Hola, quería pedir cita" },
-        { de: "agente", texto: "¡Hola! {presentacion}Te propongo el {hueco1} o el {hueco2}. ¿Cuál te va mejor?" },
+        { de: "agente", texto: "¡Hola! {presentacion}Te propongo el {hueco1} o el {hueco2}. ¿Cuál te queda mejor?" },
         { de: "cliente", texto: elige === 1 ? "El primero" : "El segundo" },
         { de: "agente", texto: "Hecho, visita reservada para el {hueco}. Si prefieres hablar con una persona, dímelo por aquí." },
       ],

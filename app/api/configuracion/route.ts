@@ -131,7 +131,7 @@ async function comprobar(archivo: unknown): Promise<Response> {
   // Regla E1: con PLANTILLA en .env, un negocio sobre reformas sin plantilla propia hereda solicitud_recibida.
   const e = entorno();
   if (base === "reformas" && !(esObjeto(configuracion) && configuracion.plantilla !== undefined) && (e.PLANTILLA || e.PLANTILLA_IDIOMA)) {
-    avisos.push("La plantilla es la de Reformas y pregunta qué reformar: crea la tuya en Meta");
+    avisos.push("La plantilla es la de Remodelaciones y pregunta qué remodelar: crea la tuya en Meta");
   }
   return Response.json({ ok: errores.length === 0, errores, avisos });
 }

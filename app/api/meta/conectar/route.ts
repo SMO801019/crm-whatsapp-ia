@@ -17,7 +17,7 @@ function errorApi(error: string, campo?: string): Response {
 }
 
 export async function POST(request: Request) {
-  if (modoWhatsApp() === "prueba") return errorApi("Estás en modo prueba: pulsa «Pasar a WhatsApp oficial» antes de conectar Meta");
+  if (modoWhatsApp() === "prueba") return errorApi("Estás en modo prueba: presiona «Pasar a WhatsApp oficial» antes de conectar Meta");
   const cuerpo = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const paso = cuerpo?.paso;
   if (typeof paso !== "string" || !(PASOS as readonly string[]).includes(paso)) return errorApi("Ese paso no existe", "paso");

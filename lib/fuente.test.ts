@@ -82,10 +82,10 @@ describe("fuenteDeUtm: los ejemplos", () => {
 
 describe("fuenteDeReferido", () => {
   it("un anuncio, una publicación o un clic de anuncio sin tipo", () => {
-    expect(fuenteDeReferido({ source_type: "ad", headline: "Reforma tu baño en 10 días", ctwa_clid: "c" })).toEqual({
+    expect(fuenteDeReferido({ source_type: "ad", headline: "Remodela tu baño en 10 días", ctwa_clid: "c" })).toEqual({
       tipo: "anuncio",
       plataforma: "Meta",
-      anuncio: "Reforma tu baño en 10 días",
+      anuncio: "Remodela tu baño en 10 días",
     });
     expect(fuenteDeReferido({ source_type: "post", headline: "Nuestro último proyecto" })).toEqual({ tipo: "redes", plataforma: "Meta", anuncio: "Nuestro último proyecto" });
     expect(fuenteDeReferido({ ctwa_clid: "c" })).toEqual({ tipo: "anuncio", plataforma: "Meta" });
@@ -101,7 +101,7 @@ describe("fuenteDeReferido", () => {
 describe("textoFuente", () => {
   it("cada tipo en una línea legible", () => {
     expect(textoFuente({ tipo: "anuncio", plataforma: "Meta", campana: "otoño" })).toBe("Anuncio de Meta · otoño");
-    expect(textoFuente({ tipo: "anuncio", plataforma: "Meta", anuncio: "Reforma tu baño" })).toBe("Anuncio de Meta · Reforma tu baño");
+    expect(textoFuente({ tipo: "anuncio", plataforma: "Meta", anuncio: "Remodela tu baño" })).toBe("Anuncio de Meta · Remodela tu baño");
     expect(textoFuente({ tipo: "anuncio", plataforma: "Meta", campana: "c", anuncio: "a" })).toBe("Anuncio de Meta · c");
     expect(textoFuente({ tipo: "anuncio", plataforma: "Google" })).toBe("Anuncio de Google");
     expect(textoFuente({ tipo: "buscador", plataforma: "Google" })).toBe("Google");
@@ -116,17 +116,17 @@ describe("textoFuente", () => {
 });
 
 describe("el mensaje del botón de WhatsApp de la web", () => {
-  const MENSAJE = "Hola, quiero pedir presupuesto para una reforma.";
+  const MENSAJE = "Hola, quiero pedir presupuesto para una remodelación.";
 
   it("el mismo texto, aunque cambien signos, mayúsculas, tildes o lleve un emoji al final", () => {
     expect(esMensajeDeLaWeb(MENSAJE, MENSAJE)).toBe(true);
-    expect(esMensajeDeLaWeb("hola quiero pedir presupuesto para una reforma", MENSAJE)).toBe(true);
-    expect(esMensajeDeLaWeb("  HOLA, quiero pedir presupuesto para una reforma!!! 😊🙏 ", MENSAJE)).toBe(true);
+    expect(esMensajeDeLaWeb("hola quiero pedir presupuesto para una remodelación", MENSAJE)).toBe(true);
+    expect(esMensajeDeLaWeb("  HOLA, quiero pedir presupuesto para una remodelación!!! 😊🙏 ", MENSAJE)).toBe(true);
     expect(esMensajeDeLaWeb("Hola, quiero información sobre un inmueble", "Hola, quiero informacion sobre un inmueble.")).toBe(true);
   });
 
   it("un texto editado es un WhatsApp normal", () => {
-    expect(esMensajeDeLaWeb("Hola, quiero pedir presupuesto para una reforma del baño.", MENSAJE)).toBe(false);
+    expect(esMensajeDeLaWeb("Hola, quiero pedir presupuesto para una remodelación del baño.", MENSAJE)).toBe(false);
     expect(esMensajeDeLaWeb("Hola", MENSAJE)).toBe(false);
     expect(esMensajeDeLaWeb("", MENSAJE)).toBe(false);
     expect(esMensajeDeLaWeb(undefined, MENSAJE)).toBe(false);

@@ -26,7 +26,7 @@ export const PRESET_CLINICA: Preset = {
     importe: { singular: "presupuesto", plural: "presupuestos", genero: "m" },
     zona: null,
     equipo: "recepción",
-    catalogo: { singular: "piso", plural: "pisos", genero: "m" },
+    catalogo: { singular: "departamento", plural: "departamentos", genero: "m" },
     ejemplos: { etiquetas: "ortodoncia, financiación", dato: "seguro" },
   },
   campos: [
@@ -81,12 +81,12 @@ export const PRESET_CLINICA: Preset = {
       urlPrivacidad: null,
       marcado: false,
       boton: "Enviar solicitud",
-      enviado: ["Hecho", "Busca el mensaje de {negocio} en tu móvil"],
+      enviado: ["Hecho", "Busca el mensaje de {negocio} en tu celular"],
     },
     proceso: {
       titular: "Cómo funciona",
       foto: null,
-      boton: "Rellenar el formulario",
+      boton: "Llenar el formulario",
       pasos: [
         { titulo: "Envías la solicitud", detalle: "Con tu nombre y tu WhatsApp es suficiente." },
         { titulo: "Te escribimos en segundos", detalle: "Por WhatsApp te preguntamos qué necesitas y si ya eres paciente." },

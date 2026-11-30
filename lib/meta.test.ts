@@ -29,11 +29,11 @@ vi.mock("@ngrok/ngrok", () => ngrok);
 
 vi.mock("./configuracion-servidor", () => ({
   configuracionActiva: vi.fn(async () => ({
-    perfil: { id: "reformas", nombre: "Reformas" },
+    perfil: { id: "reformas", nombre: "Remodelaciones" },
     config: {
       negocio: { nombre: "Estudio de prueba" },
-      perfil: { id: "reformas", nombre: "Reformas", hash: "x" },
-      plantilla: { nombre: "solicitud_recibida", idioma: "es_ES", texto: "Hola {{1}}, soy el asistente de {{2}}." },
+      perfil: { id: "reformas", nombre: "Remodelaciones", hash: "x" },
+      plantilla: { nombre: "solicitud_recibida", idioma: "es_MX", texto: "Hola {{1}}, soy el asistente de {{2}}." },
       calendario: { zona: "Europe/Madrid" },
       sistema: { asistente: {} },
     },
@@ -73,7 +73,7 @@ function metaNormal(o: { cuentas?: string[]; numeros?: object[]; caduca?: number
   let suscrita = false;
   let callback: string | null = null;
   const plantillas: Record<string, unknown>[] = [
-    { name: "solicitud_recibida", language: "es_ES", status: "APPROVED", category: "UTILITY", components: [{ type: "BODY", text: "Hola {{1}}, soy de {{2}}." }], rejected_reason: "NONE" },
+    { name: "solicitud_recibida", language: "es_MX", status: "APPROVED", category: "UTILITY", components: [{ type: "BODY", text: "Hola {{1}}, soy de {{2}}." }], rejected_reason: "NONE" },
   ];
   en("GET", "/app", (l) => (l.auth === TOKEN ? bien({ id: APP }) : errorMeta(190, "Invalid OAuth access token.", 401)));
   en("GET", "/me", (l) => {
@@ -331,7 +331,7 @@ describe("plantillas", () => {
   it("mapea los estados de Meta, con el motivo del rechazo y la que no existe", async () => {
     conClaves();
     metaNormal();
-    const fila = (name: string, status: string, extra: object = {}) => ({ name, language: "es_ES", status, category: "UTILITY", components: [{ type: "BODY", text: `Cuerpo de ${name}` }], ...extra });
+    const fila = (name: string, status: string, extra: object = {}) => ({ name, language: "es_MX", status, category: "UTILITY", components: [{ type: "BODY", text: `Cuerpo de ${name}` }], ...extra });
     en("GET", "/987654321/message_templates", bien({
       data: [
         fila("aprobada", "APPROVED", { rejected_reason: "NONE" }),
@@ -349,13 +349,13 @@ describe("plantillas", () => {
       ["aprobada", "APPROVED"], ["pendiente", "PENDING"], ["apelada", "PENDING"], ["rechazada", "REJECTED"], ["pausada", "PAUSED"], ["desactivada", "DISABLED"], ["ingles", "APPROVED"],
     ]);
     expect(lista![0].motivo).toBeUndefined();
-    expect(await estadoPlantilla("aprobada", "es_ES")).toEqual({ nombre: "aprobada", idioma: "es_ES", estado: "APROBADA", categoria: "UTILITY", texto: "Cuerpo de aprobada" });
-    expect((await estadoPlantilla("pendiente", "es_ES")).estado).toBe("EN_REVISION");
-    expect(await estadoPlantilla("rechazada", "es_ES")).toMatchObject({ estado: "RECHAZADA", motivo: "INVALID_FORMAT" });
-    expect((await estadoPlantilla("pausada", "es_ES")).estado).toBe("PAUSADA");
-    expect((await estadoPlantilla("desactivada", "es_ES")).estado).toBe("PAUSADA");
-    expect((await estadoPlantilla("borrada", "es_ES")).estado).toBe("NO_EXISTE");
-    expect((await estadoPlantilla("ingles", "es_ES")).estado).toBe("NO_EXISTE");
+    expect(await estadoPlantilla("aprobada", "es_MX")).toEqual({ nombre: "aprobada", idioma: "es_MX", estado: "APROBADA", categoria: "UTILITY", texto: "Cuerpo de aprobada" });
+    expect((await estadoPlantilla("pendiente", "es_MX")).estado).toBe("EN_REVISION");
+    expect(await estadoPlantilla("rechazada", "es_MX")).toMatchObject({ estado: "RECHAZADA", motivo: "INVALID_FORMAT" });
+    expect((await estadoPlantilla("pausada", "es_MX")).estado).toBe("PAUSADA");
+    expect((await estadoPlantilla("desactivada", "es_MX")).estado).toBe("PAUSADA");
+    expect((await estadoPlantilla("borrada", "es_MX")).estado).toBe("NO_EXISTE");
+    expect((await estadoPlantilla("ingles", "es_MX")).estado).toBe("NO_EXISTE");
     const q = llamadas[0].consulta;
     expect(q.get("fields")).toBe("name,status,category,language,components,rejected_reason");
     expect(q.get("limit")).toBe("200");
@@ -387,28 +387,28 @@ describe("plantillas", () => {
     metaNormal();
     en("GET", "/987654321/message_templates", (l) =>
       l.consulta.get("after") === "2"
-        ? bien({ data: [{ name: "dos", language: "es_ES", status: "APPROVED", category: "UTILITY", components: [] }], paging: { next: "https://malo.ejemplo/robar" } })
-        : bien({ data: [{ name: "uno", language: "es_ES", status: "APPROVED", category: "UTILITY", components: [] }], paging: { next: `${GRAPH}/987654321/message_templates?after=2` } }),
+        ? bien({ data: [{ name: "dos", language: "es_MX", status: "APPROVED", category: "UTILITY", components: [] }], paging: { next: "https://malo.ejemplo/robar" } })
+        : bien({ data: [{ name: "uno", language: "es_MX", status: "APPROVED", category: "UTILITY", components: [] }], paging: { next: `${GRAPH}/987654321/message_templates?after=2` } }),
     );
     expect((await listarPlantillas())!.map((p) => p.nombre)).toEqual(["uno", "dos"]);
     expect(contar("GET", "/987654321/message_templates")).toBe(2);
   });
 
-  it("crearPlantilla manda UTILITY, es_ES y los ejemplos y vacía la caché", async () => {
+  it("crearPlantilla manda UTILITY, es_MX y los ejemplos y vacía la caché", async () => {
     conClaves();
     metaNormal();
     await listarPlantillas();
     const r = await crearPlantilla(PLANTILLA_AVISO);
-    expect(r).toEqual({ id: "aviso", nombre: "aviso_comercial", idioma: "es_ES", estado: "EN_REVISION", categoria: "UTILITY", texto: PLANTILLA_AVISO.texto });
+    expect(r).toEqual({ id: "aviso", nombre: "aviso_comercial", idioma: "es_MX", estado: "EN_REVISION", categoria: "UTILITY", texto: PLANTILLA_AVISO.texto });
     const alta = llamadas.find((l) => l.metodo === "POST")!;
     expect(alta.cuerpo).toEqual({
       name: "aviso_comercial",
-      language: "es_ES",
+      language: "es_MX",
       category: "UTILITY",
       components: [{ type: "BODY", text: PLANTILLA_AVISO.texto, example: { body_text: [PLANTILLA_AVISO.ejemplos] } }],
     });
     expect(salida.join("\n")).toContain("Mensaje para Meta enviado a revisión: aviso_comercial");
-    expect((await estadoPlantilla("aviso_comercial", "es_ES")).estado).toBe("EN_REVISION");
+    expect((await estadoPlantilla("aviso_comercial", "es_MX")).estado).toBe("EN_REVISION");
     expect(contar("GET", "/987654321/message_templates")).toBe(2);
     // Meta la pasa a MARKETING o la rechaza: se cuenta lo que dice.
     en("POST", "/987654321/message_templates", errorMeta(100, "Message template already exists in this language"));
@@ -418,7 +418,7 @@ describe("plantillas", () => {
   it("plantillasAprobadas devuelve el texto y sus variables", async () => {
     conClaves();
     metaNormal();
-    expect(await plantillasAprobadas()).toEqual([{ nombre: "solicitud_recibida", idioma: "es_ES", categoria: "UTILITY", texto: "Hola {{1}}, soy de {{2}}.", variables: [1, 2] }]);
+    expect(await plantillasAprobadas()).toEqual([{ nombre: "solicitud_recibida", idioma: "es_MX", categoria: "UTILITY", texto: "Hola {{1}}, soy de {{2}}.", variables: [1, 2] }]);
     en("GET", "/987654321/message_templates", errorMeta(190, "token caducado", 401));
     delete (globalThis as { __meta?: unknown }).__meta;
     expect(await plantillasAprobadas()).toEqual([]);
@@ -427,8 +427,8 @@ describe("plantillas", () => {
   it("sin claves: SIN_CLAVES, null y []", async () => {
     metaNormal();
     expect(await listarPlantillas()).toBeNull();
-    expect(await estadoPlantilla("aviso_comercial", "es_ES")).toEqual({ nombre: "aviso_comercial", idioma: "es_ES", estado: "SIN_CLAVES" });
-    expect(await crearPlantilla(PLANTILLA_AVISO)).toEqual({ id: "aviso", nombre: "aviso_comercial", idioma: "es_ES", estado: "SIN_CLAVES" });
+    expect(await estadoPlantilla("aviso_comercial", "es_MX")).toEqual({ nombre: "aviso_comercial", idioma: "es_MX", estado: "SIN_CLAVES" });
+    expect(await crearPlantilla(PLANTILLA_AVISO)).toEqual({ id: "aviso", nombre: "aviso_comercial", idioma: "es_MX", estado: "SIN_CLAVES" });
     expect(await plantillasAprobadas()).toEqual([]);
     expect(llamadas).toHaveLength(0);
   });
@@ -458,7 +458,7 @@ describe("conectarPaso", () => {
       ["numero", true, `${formatoTelefono("34600000000")} · Estudio de prueba`, "tunel"],
       ["tunel", true, `Los mensajes llegan a ${CRM}`, "suscripcion"],
       ["suscripcion", true, "Tu app escucha esta cuenta", "webhook"],
-      ["webhook", true, "Meta avisa a este ordenador", "firma"],
+      ["webhook", true, "Meta avisa a esta computadora", "firma"],
       ["firma", true, "Firma comprobada", null],
     ]);
     expect(pasos.every((p) => p.error === undefined)).toBe(true);
@@ -590,7 +590,7 @@ describe("conectarPaso", () => {
 // ---- Estado guardado ----
 
 describe("estado guardado", () => {
-  it("numeroDelNegocio y estadoConexionMeta empiezan vacíos y se rellenan en segundo plano una sola vez", async () => {
+  it("numeroDelNegocio y estadoConexionMeta empiezan vacíos y se llenan en segundo plano una sola vez", async () => {
     conClaves();
     vi.stubEnv("WHATSAPP_PHONE_NUMBER_ID", "123456789");
     const meta = metaNormal();
@@ -813,7 +813,7 @@ describe("/api/claves: los códigos de Meta se guardan uno a uno", () => {
     expect((await guardadas()).NGROK_AUTHTOKEN).toBe(false);
     ngrok.forward.mockResolvedValueOnce({ url: () => "https://mi-crm.ngrok.app", close: vi.fn(async () => {}) });
     const buena = await pegar("NGROK_AUTHTOKEN", "ngrok-de-prueba-1");
-    expect(buena).toEqual({ status: 200, json: { ok: true, terminaEn: "…ba-1", nota: "Túnel abierto: los mensajes llegan a este ordenador" } });
+    expect(buena).toEqual({ status: 200, json: { ok: true, terminaEn: "…ba-1", nota: "Túnel abierto: los mensajes llegan a esta computadora" } });
     expect((await guardadas()).NGROK_AUTHTOKEN).toBe(true);
   });
 
@@ -837,7 +837,7 @@ describe("/api/claves: los códigos de Meta se guardan uno a uno", () => {
       ["numero", true, `${formatoTelefono("34600000000")} · Estudio de prueba`],
       ["tunel", true, `Los mensajes llegan a ${CRM}`],
       ["suscripcion", true, "Tu app escucha esta cuenta"],
-      ["webhook", true, "Meta avisa a este ordenador"],
+      ["webhook", true, "Meta avisa a esta computadora"],
       ["firma", true, "Firma comprobada"],
     ]);
     expect(process.env.WEBHOOK_VERIFY_TOKEN).toMatch(/^[0-9a-f]{32}$/);

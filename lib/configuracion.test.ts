@@ -146,7 +146,7 @@ const FILAS: Fila[] = [
   ["portada.formulario.zona", x(30), x(31), "La etiqueta de la zona, de 1 a 30 caracteres"],
   ["portada.formulario.consentimiento", "{negocio}x", "{negocio}", "De 10 a 200 caracteres"],
   ["portada.formulario.consentimiento", `{negocio}${x(191)}`, `{negocio}${x(192)}`, "De 10 a 200 caracteres"],
-  ["portada.formulario.consentimiento", "Acepto que {negocio} me escriba.", "Acepto que me escribáis por WhatsApp.", "El texto de la casilla tiene que nombrar al negocio: pon {negocio}"],
+  ["portada.formulario.consentimiento", "Acepto que {negocio} me escriba.", "Acepto que me escriban por WhatsApp.", "El texto de la casilla tiene que nombrar al negocio: pon {negocio}"],
   ["portada.formulario.urlPrivacidad", "https://ejemplo.es/privacidad", "http://ejemplo.es/privacidad", "La política de privacidad tiene que empezar por https://"],
   ["portada.formulario.urlPrivacidad", `https://ejemplo.es/${x(181)}`, `https://ejemplo.es/${x(182)}`, "La política de privacidad tiene que empezar por https://"],
   ["portada.formulario.urlPrivacidad", "https://ejemplo.es", "https://ana:clave@ejemplo.es", "La política de privacidad tiene que empezar por https://"],
@@ -300,21 +300,21 @@ describe("revisarCambios: lista blanca, null y casos raros", () => {
     expect(revisarCambios({ calendario: { diasVista: 20 } }, { ahora: AHORA, calendario: actual })).toEqual({ cambios: { calendario: { diasVista: 20 } } });
   });
 
-  describe("sin huecos libres", () => {
+  describe("sin espacios libres", () => {
     afterEach(() => {
       estado.sinHuecos = false;
     });
 
     it("avisa con los días que mira", () => {
       estado.sinHuecos = true;
-      expect(revisar({ calendario: { diasVista: 5 } })).toEqual({ error: "Con estas reglas no hay ningún hueco libre en los próximos 5 días", campo: "calendario" });
+      expect(revisar({ calendario: { diasVista: 5 } })).toEqual({ error: "Con estas reglas no hay ningún espacio libre en los próximos 5 días", campo: "calendario" });
       expect(revisar({ calendario: { horas: ["10:00"] } })).toEqual({
-        error: "Con estas reglas no hay ningún hueco libre en los próximos 60 días",
+        error: "Con estas reglas no hay ningún espacio libre en los próximos 60 días",
         campo: "calendario",
       });
     });
 
-    it("borrar un campo del calendario no mira los huecos", () => {
+    it("borrar un campo del calendario no mira los espacios", () => {
       estado.sinHuecos = true;
       expect(revisar({ calendario: { diasVista: null } })).toEqual({ cambios: { calendario: { diasVista: null } } });
     });
@@ -357,25 +357,25 @@ describe("revisarPlantilla", () => {
   it("acepta las conocidas y la normaliza", () => {
     expect(revisarPlantilla(PLANTILLA_GENERAL)).toEqual({ plantilla: PLANTILLA_GENERAL });
     expect(p({ nombre: " solicitud_recibida ", texto: ` ${CUERPO_POR_DEFECTO} ` })).toEqual({
-      plantilla: { nombre: "solicitud_recibida", idioma: "es_ES", texto: CUERPO_POR_DEFECTO },
+      plantilla: { nombre: "solicitud_recibida", idioma: "es_MX", texto: CUERPO_POR_DEFECTO },
     });
     expect(p({ idioma: "es" })).not.toHaveProperty("error");
   });
 
   it("cada mensaje, con su campo", () => {
     const NOMBRE = { error: "El nombre de la plantilla solo lleva minúsculas, números y _", campo: "nombre" };
-    const IDIOMA = { error: "El idioma va como es_ES", campo: "idioma" };
+    const IDIOMA = { error: "El idioma va como es_MX", campo: "idioma" };
     const VARIABLES = { error: "El texto necesita {{1}} (el nombre) y {{2}} (el negocio), una vez cada uno", campo: "texto" };
     expect(p({ nombre: "Solicitud-General" })).toEqual(NOMBRE);
     expect(p({ nombre: "" })).toEqual(NOMBRE);
-    expect(revisarPlantilla({ idioma: "es_ES", texto: CUERPO_GENERAL })).toEqual(NOMBRE);
+    expect(revisarPlantilla({ idioma: "es_MX", texto: CUERPO_GENERAL })).toEqual(NOMBRE);
     expect(revisarPlantilla("hola")).toEqual(NOMBRE);
     expect(p({ idioma: "español" })).toEqual(IDIOMA);
     expect(p({ idioma: "es_es" })).toEqual(IDIOMA);
     expect(p({ texto: "Hola {{1}}, gracias." })).toEqual(VARIABLES);
     expect(p({ texto: "Hola {{1}} de {{2}} y {{3}}." })).toEqual(VARIABLES);
     expect(p({ texto: "Hola {{1}} y {{1}} de {{2}}." })).toEqual(VARIABLES);
-    expect(revisarPlantilla({ nombre: "a", idioma: "es_ES" })).toEqual(VARIABLES);
+    expect(revisarPlantilla({ nombre: "a", idioma: "es_MX" })).toEqual(VARIABLES);
     expect(p({ texto: "{{1}}, soy de {{2}}." })).toEqual({ error: "Meta no deja empezar ni acabar con una variable", campo: "texto" });
     expect(p({ texto: "Hola {{1}}, soy de {{2}}" })).toEqual({ error: "Meta no deja empezar ni acabar con una variable", campo: "texto" });
     expect(p({ texto: "Hola {{1}} {{2}}." })).toEqual({ error: "Pon texto entre {{1}} y {{2}}", campo: "texto" });
@@ -399,7 +399,7 @@ describe("revisarSistema", () => {
     expect(revisarSistema({ asistente: { modelo: "gpt" } })).toEqual({ error: "Elige «Rápido (recomendado)» o «Más cuidadoso, más caro»", campo: "sistema.asistente.modelo" });
   });
 
-  it("el móvil del aviso en sus tres estados", () => {
+  it("el celular del aviso en sus tres estados", () => {
     const tel = (telefono: unknown) => revisarSistema({ avisos: { comercial: { telefono } } });
     expect(tel(null)).toEqual({ cambios: { avisos: { comercial: { telefono: null } } } });
     expect(tel("  ")).toEqual({ cambios: { avisos: { comercial: { telefono: "" } } } });
@@ -409,7 +409,7 @@ describe("revisarSistema", () => {
     expect(tel("612345678")).toEqual({ cambios: { avisos: { comercial: { telefono: normalizarTelefono("612345678") } } } });
     expect(tel("+52 55 1234 5678")).toEqual({ cambios: { avisos: { comercial: { telefono: normalizarTelefono("+52 55 1234 5678") } } } });
     expect(normalizarTelefono("+52 55 1234 5678")).toMatch(/^52\d+$/);
-    const MOVIL = { error: "Revisa el móvil: con prefijo, como +34 612 345 678", campo: "sistema.avisos.comercial.telefono" };
+    const MOVIL = { error: "Revisa el celular: con prefijo, como +34 612 345 678", campo: "sistema.avisos.comercial.telefono" };
     expect(tel("12")).toEqual(MOVIL);
     expect(tel(612345678)).toEqual(MOVIL);
     // Con «+» y más de 15 cifras: no se podría leer después, así que no se acepta.
@@ -456,7 +456,7 @@ describe("slugPerfil", () => {
       expect(slugPerfil(leerTitulo(titulo).nombre, new Set()).id).not.toBe(reservado);
     }
     expect(slugPerfil("Clínica", new Set())).toEqual({ id: "clinica-2", titulo: "# Asistente de WhatsApp · Clínica (2)" });
-    expect(slugPerfil("Estudio de reformas", new Set()).id).toBe("estudio-de-reformas-2");
+    expect(slugPerfil("Estudio de remodelaciones", new Set()).id).toBe("estudio-de-remodelaciones-2");
     expect(slugPerfil("Ejemplo", new Set()).id).toBe("ejemplo-2");
     expect(slugPerfil("Lola", new Set(["lola", "lola-2"]))).toEqual({ id: "lola-3", titulo: "# Asistente de WhatsApp · Lola (3)" });
     const largo = slugPerfil("y".repeat(60), new Set(["y".repeat(60)]));
@@ -521,7 +521,7 @@ describe("normalizarGuardada", () => {
     ]);
   });
 
-  it("el calendario guardado se revisa sin mirar los huecos", () => {
+  it("el calendario guardado se revisa sin mirar los espacios", () => {
     const descartadas: string[] = [];
     const g = normalizarGuardada({ perfiles: { a: { calendario: { horas: [] } }, b: { calendario: { diasVista: 9 } } } }, (r) => descartadas.push(r));
     expect(g.perfiles).toEqual({ a: {}, b: { calendario: { diasVista: 9 } } });
@@ -572,7 +572,7 @@ describe("normalizarGuardada", () => {
 });
 
 describe("generarPistaDatos", () => {
-  it("reformas: los campos de siempre", () => {
+  it("remodelaciones: los campos de siempre", () => {
     expect(generarPistaDatos(CAMPOS_REFORMAS, VOCABULARIO_REFORMAS)).toEqual({
       descripcion: "Guarda un dato útil del cliente: tipo, metros, plazo…",
       campo: PISTA_DATOS_REFORMAS.campo,
@@ -625,14 +625,14 @@ describe("revisarInstrucciones: cada comprobación", () => {
   const BASE = [
     "# Asistente de WhatsApp · Prueba",
     "",
-    "Eres el asistente virtual de {{negocio}}. Escribes en español de España.",
+    "Eres el asistente virtual de {{negocio}}. Escribes en español de México.",
     "",
     "## Qué preguntas, en este orden",
     "1. Qué necesita, en una frase.",
     "2. Para cuándo.",
     "",
     "## La visita",
-    "Cuando sepas qué necesita, usa ver_huecos y ofrece los dos huecos.",
+    "Cuando sepas qué necesita, usa ver_huecos y ofrece los dos espacios.",
     "",
     "## Pasar a una persona",
     "Si pide hablar con alguien, usa pasar_a_persona.",
@@ -696,7 +696,7 @@ describe("revisarInstrucciones: cada comprobación", () => {
   });
 
   it("horas fuera de «Información que puedes dar tal cual»", () => {
-    expect(avisos(con("ofrece los dos huecos.", "ofrece los dos huecos. Abrimos a las 17:30."))).toEqual([
+    expect(avisos(con("ofrece los dos espacios.", "ofrece los dos espacios. Abrimos a las 17:30."))).toEqual([
       "Escribes las 17:30 fuera de «Información que puedes dar tal cual»: el asistente no podrá decirla",
     ]);
   });
@@ -723,9 +723,9 @@ describe("revisarInstrucciones: cada comprobación", () => {
   });
 
   it("catálogo y negociación contra las reglas", () => {
-    const tabla = "\n## Los pisos\n| Ref | Calle | Estado |\n|---|---|---|\n| P-1 | Mallorca | Disponible |\n| P-2 | Verdi | Reservado |\n";
+    const tabla = "\n## Los departamentos\n| Ref | Calle | Estado |\n|---|---|---|\n| P-1 | Mallorca | Disponible |\n| P-2 | Verdi | Reservado |\n";
     const conTabla = BASE + tabla;
-    expect(avisos(conTabla, { agente: { ...AGENTE, catalogo: "no" } })).toEqual(["Hay una tabla de pisos pero el catálogo está apagado"]);
+    expect(avisos(conTabla, { agente: { ...AGENTE, catalogo: "no" } })).toEqual(["Hay una tabla de departamentos pero el catálogo está apagado"]);
     expect(avisos(BASE, { agente: { ...AGENTE, catalogo: "si" } })).toEqual(["El catálogo está en Sí pero no hay tabla con columnas Ref y Estado"]);
     const negociar = con("Si pide hablar con alguien,", "Si quiere negociar el precio o pide hablar con alguien,");
     expect(avisos(negociar, { agente: { ...AGENTE, negociar: "no" } })).toEqual(["Dices que negociar pasa a una persona, pero la regla está en No"]);
@@ -744,7 +744,7 @@ describe("revisarInstrucciones: cada comprobación", () => {
   });
 
   it("prometer que alguien escribe sin pasar a una persona", () => {
-    expect(avisos(con("ofrece los dos huecos.", "ofrece los dos huecos. Un compañero te escribe hoy mismo."))).toEqual([
+    expect(avisos(con("ofrece los dos espacios.", "ofrece los dos espacios. Un compañero te escribe hoy mismo."))).toEqual([
       "El asistente no puede prometer que alguien llame o escriba sin pasar a una persona: el código lo bloquea",
     ]);
     // Dentro de «Pasar a una persona» es lo que toca.
@@ -758,13 +758,13 @@ describe("revisarInstrucciones: cada comprobación", () => {
   });
 
   it("negar que es un asistente virtual", () => {
-    expect(avisos(con("Escribes en español de España.", "Escribes en español de España. No digas que eres una IA."))).toEqual([
+    expect(avisos(con("Escribes en español de México.", "Escribes en español de México. No digas que eres una IA."))).toEqual([
       "El asistente tiene que poder decir que es un asistente virtual: quita «No digas que eres una IA»",
     ]);
   });
 
   it("ganchos de publicidad en las instrucciones o en el nombre", () => {
-    expect(avisos(BASE, { negocio: "Bitcoin Reformas" })).toEqual([
+    expect(avisos(BASE, { negocio: "Bitcoin Remodelaciones" })).toEqual([
       "«bitcoin» cuenta como publicidad para el filtro de spam: quítalo de las instrucciones o del nombre del negocio",
     ]);
     expect(avisos(con("- Abrimos de 10:00 a 14:00.", "- Abrimos de 10:00 a 14:00.\n- Hacemos marketing digital."))).toEqual([
@@ -803,7 +803,7 @@ describe("la entrada de la web: botón de WhatsApp o formulario", () => {
 
   it("enlaceWhatsApp: solo cifras y el mensaje codificado; sin número, ningún enlace", () => {
     expect(enlaceWhatsApp("+34 600 000 000", "Hola, quiero pedir cita.")).toBe("https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita.");
-    expect(enlaceWhatsApp("34600000000", "¿Tenéis hueco? & más")).toBe(`https://wa.me/34600000000?text=${encodeURIComponent("¿Tenéis hueco? & más")}`);
+    expect(enlaceWhatsApp("34600000000", "¿Tienen espacio? & más")).toBe(`https://wa.me/34600000000?text=${encodeURIComponent("¿Tienen espacio? & más")}`);
     expect(enlaceWhatsApp(null, "Hola")).toBeNull();
     expect(enlaceWhatsApp("", "Hola")).toBeNull();
     expect(enlaceWhatsApp("12345", "Hola")).toBeNull();

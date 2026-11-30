@@ -111,7 +111,7 @@ function Mensaje({ datos, recargar }: PropsBloque): JSX.Element {
       />
       <ErrorCampo id={g.idError} error={g.error} />
       <Ayuda id={idAyuda} className="mt-2">
-        Al pulsar el botón se abre WhatsApp con: «{vista}»
+        Al presionar el botón se abre WhatsApp con: «{vista}»
       </Ayuda>
       <Ayuda className="mt-1">Puedes poner {"{negocio}"} y se cambia por el nombre de tu negocio.</Ayuda>
     </Fila>

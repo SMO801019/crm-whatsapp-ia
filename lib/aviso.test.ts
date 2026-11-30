@@ -19,16 +19,16 @@ const { configuracionActiva } = await import("./configuracion-servidor");
 const MOVIL_DUENO = "34600999999";
 
 function configuracion(telefono: string | null = MOVIL_DUENO): ConfiguracionResuelta {
-  const config = resolver({ perfil: { id: "estudio-de-reformas", nombre: "Estudio de reformas", hash: "" }, guardada: GUARDADA_VACIA, entorno: { NOMBRE_NEGOCIO: "Estudio de reformas" } });
+  const config = resolver({ perfil: { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", hash: "" }, guardada: GUARDADA_VACIA, entorno: { NOMBRE_NEGOCIO: "Estudio de remodelaciones" } });
   config.sistema.avisos.comercial.telefono = telefono;
   return config;
 }
 
 const lead: Lead = {
-  id: "34612345678:estudio-de-reformas",
+  id: "34612345678:estudio-de-remodelaciones",
   telefono: "34612345678",
-  perfilId: "estudio-de-reformas",
-  perfilNombre: "Estudio de reformas",
+  perfilId: "estudio-de-remodelaciones",
+  perfilNombre: "Estudio de remodelaciones",
   nombre: "Laura Martínez",
   origen: "whatsapp",
   estado: "persona",
@@ -45,7 +45,7 @@ const lineasDelRegistro = () => vi.mocked(console.log).mock.calls.map((c) => Str
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.mocked(configuracionActiva).mockImplementation(async () => ({ perfil: { id: "estudio-de-reformas", nombre: "Estudio de reformas", instrucciones: "", hash: "" }, config: configuracion() }));
+  vi.mocked(configuracionActiva).mockImplementation(async () => ({ perfil: { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", instrucciones: "", hash: "" }, config: configuracion() }));
   vi.mocked(enviarTexto).mockResolvedValue("wamid.aviso");
   vi.spyOn(console, "log").mockImplementation(() => {});
   delete process.env.TELEFONO_COMERCIAL;
@@ -68,7 +68,7 @@ describe("textoAviso", () => {
         "Quiere: Cocina · 12 m²",
         "Último mensaje: «Quiero hablar con alguien de verdad»",
         "",
-        "Tu asistente ya no le contesta. Contéstale desde el panel del ordenador o llámale.",
+        "Tu asistente ya no le contesta. Contéstale desde el panel de la computadora o llámale.",
       ].join("\n"),
     );
     expect(texto).not.toContain("metros:");
@@ -87,7 +87,7 @@ describe("textoAviso", () => {
 });
 
 describe("avisarComercial", () => {
-  it("manda el texto completo al móvil de los avisos", async () => {
+  it("manda el texto completo al celular de los avisos", async () => {
     await avisarComercial(lead, "Pide hablar con una persona", "Quiero hablar con alguien", configuracion());
     expect(enviarTexto).toHaveBeenCalledTimes(1);
     const [telefono, texto] = vi.mocked(enviarTexto).mock.calls[0];
@@ -96,7 +96,7 @@ describe("avisarComercial", () => {
     expect(lineasDelRegistro().some((l) => l.includes("Aviso enviado por WhatsApp (+34 6•• ••• •••)"))).toBe(true);
   });
 
-  it("sin móvil no hace nada", async () => {
+  it("sin celular no hace nada", async () => {
     await avisarComercial(lead, "Pide hablar con una persona", "Hola", configuracion(""));
     await avisarComercial(lead, "Pide hablar con una persona", "Hola", configuracion(null));
     expect(enviarTexto).not.toHaveBeenCalled();
@@ -104,8 +104,8 @@ describe("avisarComercial", () => {
     expect(estadoPlantilla).not.toHaveBeenCalled();
   });
 
-  it("sin configuración la lee y usa TELEFONO_COMERCIAL si no hay móvil guardado", async () => {
-    vi.mocked(configuracionActiva).mockImplementation(async () => ({ perfil: { id: "estudio-de-reformas", nombre: "Estudio de reformas", instrucciones: "", hash: "" }, config: configuracion(null) }));
+  it("sin configuración la lee y usa TELEFONO_COMERCIAL si no hay celular guardado", async () => {
+    vi.mocked(configuracionActiva).mockImplementation(async () => ({ perfil: { id: "estudio-de-remodelaciones", nombre: "Estudio de remodelaciones", instrucciones: "", hash: "" }, config: configuracion(null) }));
     process.env.TELEFONO_COMERCIAL = "600 111 222";
     await avisarComercial(lead, "Pide hablar con una persona", "Hola");
     expect(vi.mocked(enviarTexto).mock.calls[0][0]).toBe("34600111222");
@@ -113,12 +113,12 @@ describe("avisarComercial", () => {
 
   it("131047 con el aviso aprobado: sale la plantilla con nombre, motivo y teléfono", async () => {
     vi.mocked(enviarTexto).mockRejectedValue(fueraDeVentana());
-    vi.mocked(estadoPlantilla).mockResolvedValue({ nombre: "aviso_comercial", idioma: "es_ES", estado: "APROBADA" });
+    vi.mocked(estadoPlantilla).mockResolvedValue({ nombre: "aviso_comercial", idioma: "es_MX", estado: "APROBADA" });
     await avisarComercial(lead, "Pide hablar con una persona", "Hola", configuracion());
-    expect(estadoPlantilla).toHaveBeenCalledWith("aviso_comercial", "es_ES");
+    expect(estadoPlantilla).toHaveBeenCalledWith("aviso_comercial", "es_MX");
     expect(enviarPlantillaConVariables).toHaveBeenCalledWith(MOVIL_DUENO, {
       nombre: "aviso_comercial",
-      idioma: "es_ES",
+      idioma: "es_MX",
       variables: ["Laura Martínez", "Pide hablar con una persona", "+34 612 345 678"],
     });
     expect(lineasDelRegistro().some((l) => l.includes("Aviso enviado con el mensaje aprobado «aviso_comercial»"))).toBe(true);
@@ -126,7 +126,7 @@ describe("avisarComercial", () => {
 
   it("131047 sin aviso aprobado: solo el registro en rojo", async () => {
     vi.mocked(enviarTexto).mockRejectedValue(fueraDeVentana());
-    vi.mocked(estadoPlantilla).mockResolvedValue({ nombre: "aviso_comercial", idioma: "es_ES", estado: "EN_REVISION" });
+    vi.mocked(estadoPlantilla).mockResolvedValue({ nombre: "aviso_comercial", idioma: "es_MX", estado: "EN_REVISION" });
     await avisarComercial(lead, "Pide hablar con una persona", "Hola", configuracion());
     expect(enviarPlantillaConVariables).not.toHaveBeenCalled();
     const rojo = lineasDelRegistro().find((l) => l.includes("No se ha podido avisarte por WhatsApp"));
@@ -143,7 +143,7 @@ describe("avisarComercial", () => {
     vi.mocked(estadoPlantilla).mockRejectedValue(new Error("Meta no responde"));
     await expect(avisarComercial(lead, "Motivo", "Hola", configuracion())).resolves.toBeUndefined();
 
-    vi.mocked(estadoPlantilla).mockResolvedValue({ nombre: "aviso_comercial", idioma: "es_ES", estado: "APROBADA" });
+    vi.mocked(estadoPlantilla).mockResolvedValue({ nombre: "aviso_comercial", idioma: "es_MX", estado: "APROBADA" });
     vi.mocked(enviarPlantillaConVariables).mockRejectedValue(new Error("plantilla pausada"));
     await expect(avisarComercial(lead, "Motivo", "Hola", configuracion())).resolves.toBeUndefined();
 
