@@ -12,10 +12,23 @@ Funciona con la API oficial de WhatsApp de Meta, sin intermediarios. Tu web tien
 
 ## Instálalo
 
+### En Windows
+
+1. Instala Node.js LTS (22 o superior) desde [nodejs.org](https://nodejs.org/es/download).
+2. Abre **PowerShell** (tecla Windows, escribe «PowerShell», Enter) y pega:
+
+```powershell
+irm https://raw.githubusercontent.com/SMO801019/crm-whatsapp-ia/main/instalar.ps1 | iex
+```
+
+Se instala en la carpeta `crm-whatsapp` de tu usuario y deja en tu Escritorio el acceso **«Abrir CRM WhatsApp»** para los días siguientes. Pegar el comando otra vez actualiza el CRM sin tocar tus datos.
+
+### En Mac
+
 Pega esto en la app Terminal de tu Mac:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/cuentas-Ailink/crm-whatsapp-ia/main/instalar.sh | bash
+curl -fsSL https://raw.githubusercontent.com/SMO801019/crm-whatsapp-ia/main/instalar.sh | bash
 ```
 
 Funciona en un Mac con Node.js 22.13 o superior: si no lo tienes, el instalador te da el enlace.
@@ -34,7 +47,7 @@ Abriendo tu CRM en el navegador… Deja esta ventana abierta; para pararlo, Ctrl
 - Se instala en la carpeta `crm-whatsapp` de tu usuario.
 - Deja ahí «Abrir CRM»: es lo que usarás los días siguientes.
 - Pegar el comando otra vez actualiza el CRM sin tocar tus datos, tus claves ni tu `agente.md`.
-- Probado en Mac.
+- Probado en Mac. En Windows, con `instalar.ps1`.
 
 Más detalle, paso a paso: [INSTALAR.md](INSTALAR.md).
 
